@@ -162,3 +162,9 @@ function getMockTests() {
 }
 
 document.addEventListener("DOMContentLoaded", updateNavbarUser);
+// Secret Admin Trigger: Press Ctrl + Shift + A anywhere on the site
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
+    window.location.href = "admin.html";
+  }
+});
