@@ -23,4 +23,4 @@ Allow: /
 Disallow: /admin.html
 
 # Sitemap Location
-Sitemap: https://sparsh-boardprep.onrender.com/sitemap.xml
+Sitemap: https://boards-prep-1cm1.onrender.com//sitemap.xml
