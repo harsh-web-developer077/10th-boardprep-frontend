@@ -1,9 +1,9 @@
 const CONFIG = {
-  API_BASE_URL: "https://sparsh-boardprep-api.onrender.com/api", // Apna Render Backend URL
+  API_BASE_URL: "https://one0th-boardprep-backend.onrender.com", // Apna Render Backend URL
   ADMIN_EMAIL: "harshjaju07@gmail.com",                          // FormSubmit Instant Email Receiver
   UPI_ID: "your-upi-id@upi",                                     // Apna UPI ID Placeholder
   MERCHANT_NAME: "Sparsh Digital Engineering",
-  ADMIN_PIN: "sparsh2026"
+  ADMIN_PIN: "sonujaju"
 };
 
 const DEFAULT_OFFERS = [
