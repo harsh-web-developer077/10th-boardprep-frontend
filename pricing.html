@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pro (₹29) & Topper VIP (₹49) Plans + Coupon Discount | Sparsh BoardPrep</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="electric-waves"></canvas>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-badge">S</div>
+      <div>Sparsh BoardPrep <small style="display:block;font-size:0.7rem;color:#00f2fe;">PLANS & COUPONS</small></div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Study Hub</a>
+      <a href="vault.html">Vault & Mock Tests</a>
+      <a href="notes.html">My Notes</a>
+      <a href="pricing.html" class="active">Plans & Coupons</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">✦ Minimal Cost · Instant Unlock</span>
+      <h1>Choose Your <span class="gradient-text">Board Topper Plan.</span></h1>
+      <p>Have a promo coupon code? Apply it at checkout to get an instant percentage discount on your UPI QR payment!</p>
+    </section>
+
+    <section class="grid-3">
+      <!-- Free Plan -->
+      <div class="card">
+        <span class="badge badge-free">STARTER</span>
+        <h2 style="margin:12px 0;">Free Edition</h2>
+        <div style="font-size:2.4rem;font-weight:900;margin-bottom:14px;">₹0</div>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">
+          ✓ Custom Subject & Date Sheet Setup<br>
+          ✓ Full NCERT Chapter Checklist<br>
+          ✓ Personal Revision Notepad<br>
+          ✓ Target Score Calculator
+        </p>
+        <a href="index.html" class="btn btn-outline" style="width:100%;">Included Free</a>
+      </div>
+
+      <!-- Pro Plan ₹29 -->
+      <div class="card" style="border-color:#00f2fe;">
+        <span class="badge badge-pro">MOST POPULAR</span>
+        <h2 style="margin:12px 0;">Pro Scholar</h2>
+        <div style="font-size:2.4rem;font-weight:900;color:var(--cyan-electric);margin-bottom:14px;">₹29 <small style="font-size:0.85rem;color:var(--text-muted);">/ one-time</small></div>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">
+          ✓ <strong>25-Min Electric Pomodoro Timer</strong><br>
+          ✓ <strong>All-Subject Master Cheat Sheets (PDF)</strong><br>
+          ✓ <strong>10-Mark Live MCQ Mock Tests</strong><br>
+          ✓ WhatsApp Study Streak Sharing
+        </p>
+        <button class="btn btn-electric" style="width:100%;" onclick="openPaymentModal('pro', 29)">Upgrade to Pro (₹29) ⚡</button>
+      </div>
+
+      <!-- Topper VIP Plan ₹49 -->
+      <div class="card" style="border-color:#fbbf24;">
+        <span class="badge badge-topper">95%+ TOPPER VIP</span>
+        <h2 style="margin:12px 0;">Topper VIP Edition</h2>
+        <div style="font-size:2.4rem;font-weight:900;color:#fbbf24;margin-bottom:14px;">₹49 <small style="font-size:0.85rem;color:var(--text-muted);">/ one-time</small></div>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">
+          ✓ Everything in Pro Scholar<br>
+          ✓ <strong>5-Minute Before Exam Revision Notes</strong><br>
+          ✓ <strong>Solved Sample Papers (Maths, Sci, SST)</strong><br>
+          ✓ <strong>Guaranteed 5-Mark SST Map Vault</strong>
+        </p>
+        <button class="btn btn-electric" style="width:100%;" onclick="openPaymentModal('topper', 49)">Unlock Topper VIP (₹49) 👑</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- UPI QR + Coupon Code Modal -->
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal-box" style="max-width:460px;text-align:center;">
+      <span class="badge badge-pro" id="payBadge">PRO PLAN</span>
+      <h3 style="margin-top:8px;">Pay <span id="payPriceText" style="color:var(--cyan-electric);">₹29</span> via UPI</h3>
+
+      <!-- Coupon Input Row -->
+      <div style="display:flex;gap:8px;margin:12px 0;">
+        <input type="text" id="couponInput" placeholder="Have a Coupon Code? (e.g. SPARSH20)" style="margin:0;text-transform:uppercase;" />
+        <button type="button" class="btn btn-outline" onclick="applyCouponCode()">Apply</button>
+      </div>
+      <div id="couponMsg" style="font-size:0.82rem;margin-bottom:10px;color:#10b981;"></div>
+
+      <img id="upiQrImg" src="" alt="UPI QR" style="width:175px;height:175px;border-radius:12px;border:3px solid #00f2fe;margin:0 auto 10px;display:block;background:#fff;padding:6px;" />
+      <div style="font-size:0.8rem;color:#a5f3fc;margin-bottom:12px;">UPI ID: <strong id="upiIdText">your-upi-id@upi</strong></div>
+
+      <form onsubmit="submitPaymentOrder(event)" style="text-align:left;">
+        <label>Full Name</label>
+        <input type="text" id="payName" required placeholder="Student Name" />
+        <label>Email Address</label>
+        <input type="email" id="payEmail" required placeholder="student@gmail.com" />
+        <label>WhatsApp Number</label>
+        <input type="tel" id="payPhone" required placeholder="+91 9876543210" />
+        <label id="utrLabel">12-Digit UPI Ref / UTR Number</label>
+        <input type="text" id="payUtr" required minlength="4" placeholder="Enter 12-Digit UPI Transaction ID" />
+
+        <div style="display:flex;gap:10px;">
+          <button type="submit" id="paySubmitBtn" class="btn btn-electric" style="flex:1;">Confirm & Unlock Now →</button>
+          <button type="button" class="btn btn-outline" onclick="closePayModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/waves.js"></script>
+  <script src="js/study-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let basePlan = "pro", baseAmount = 29, finalAmount = 29, appliedCoupon = "";
+
+    function updateQrImage() {
+      document.getElementById("payPriceText").textContent = `₹${finalAmount}`;
+      document.getElementById("upiIdText").textContent = CONFIG.UPI_ID;
+      const upiUri = `upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.MERCHANT_NAME)}&am=${finalAmount}&cu=INR`;
+      document.getElementById("upiQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+    }
+
+    function openPaymentModal(plan, amt) {
+      basePlan = plan;
+      baseAmount = amt;
+      finalAmount = amt;
+      appliedCoupon = "";
+      document.getElementById("couponInput").value = "";
+      document.getElementById("couponMsg").textContent = "";
+      document.getElementById("payBadge").textContent = `${plan.toUpperCase()} EDITION`;
+      updateQrImage();
+
+      const u = getCurrentUser();
+      if (u) {
+        document.getElementById("payName").value = u.name || "";
+        document.getElementById("payEmail").value = u.email || "";
+        document.getElementById("payPhone").value = u.phone || "";
+      }
+      document.getElementById("payModal").classList.add("active");
+    }
+
+    function applyCouponCode() {
+      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      const coupons = getActiveCoupons();
+      const found = coupons.find(c => c.code.toUpperCase() === code && c.active !== false);
+      const msg = document.getElementById("couponMsg");
+
+      if (!found) {
+        msg.style.color = "#f43f5e";
+        msg.textContent = "❌ Invalid or expired coupon code.";
+        return;
+      }
+
+      const discount = Math.round((baseAmount * found.discountPercent) / 100);
+      finalAmount = Math.max(0, baseAmount - discount);
+      appliedCoupon = `${found.code} (${found.discountPercent}% OFF)`;
+      msg.style.color = "#10b981";
+      msg.textContent = `🎉 Coupon ${found.code} applied! ${found.discountPercent}% OFF — New Price: ₹${finalAmount}`;
+      if (finalAmount === 0) {
+        document.getElementById("payUtr").value = "FREE100COUPON";
+      }
+      updateQrImage();
+    }
+
+    function closePayModal() {
+      document.getElementById("payModal").classList.remove("active");
+    }
+
+    async function submitPaymentOrder(e) {
+      e.preventDefault();
+      const btn = document.getElementById("paySubmitBtn");
+      btn.textContent = "Verifying & Sending Email...";
+      btn.disabled = true;
+
+      const name = document.getElementById("payName").value.trim();
+      const email = document.getElementById("payEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("payPhone").value.trim();
+      const utr = document.getElementById("payUtr").value.trim();
+
+      // 1. Instant Email Notification via FormSubmit
+      await sendInstantEmail(`💰 NEW ₹${finalAmount} ${basePlan.toUpperCase()} ORDER from ${name}!`, {
+        Order_Alert: "New Membership Purchase on Sparsh BoardPrep",
+        Student_Name: name,
+        Email: email,
+        WhatsApp: phone,
+        Plan_Unlocked: basePlan.toUpperCase(),
+        Original_Price: `₹${baseAmount}`,
+        Coupon_Used: appliedCoupon || "NONE",
+        Final_Amount_Paid: `₹${finalAmount}`,
+        UPI_UTR_Number: utr
+      });
+
+      // 2. Sync to MongoDB Backend
+      fetch(`${CONFIG.API_BASE_URL}/payment/record`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone, plan: basePlan, utr, couponUsed: appliedCoupon, paidAmount: finalAmount })
+      }).catch(() => {});
+
+      // 3. Instant Local Unlock
+      const u = getCurrentUser() || { name, email, phone, studyMinutes: 0, completedChapters: [] };
+      u.tier = basePlan;
+      u.lastPaymentUTR = utr;
+      u.couponUsed = appliedCoupon;
+      u.paidAmount = finalAmount;
+      saveCurrentUser(u);
+
+      btn.textContent = "Confirm & Unlock Now →";
+      btn.disabled = false;
+      closePayModal();
+      alert(`🎉 Unlocked! Your ${basePlan.toUpperCase()} features are now active.`);
+      window.location.href = "vault.html";
+    }
+  </script>
+</body>
+</html>

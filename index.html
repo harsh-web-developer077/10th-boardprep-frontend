@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sparsh BoardPrep 10th | Custom Date Sheet, Syllabus & Pro Pomodoro</title>
+  <meta name="description" content="Class 10th Board Exam Study Hub by Sparsh Digital Engineering. Customize your subjects, build your exam date sheet, and track 100% of your syllabus." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="electric-waves"></canvas>
+
+  <div class="agency-strip">
+    ⚡ Built by <strong>Sparsh Digital Engineering</strong> — Want a custom AI website or business portal?
+    <a href="https://sparsh-portfolio-ihrz.onrender.com/booking.html" target="_blank" rel="noopener">Get 20% OFF Today ↗</a>
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-badge">S</div>
+      <div>Sparsh BoardPrep <small style="display:block;font-size:0.7rem;color:#00f2fe;">CLASS 10TH ELECTRIC OS</small></div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Study Hub</a>
+      <a href="vault.html">Vault & Mock Tests</a>
+      <a href="notes.html">My Notes</a>
+      <a href="pricing.html">Plans & Coupons</a>
+      <a href="admin.html">Admin</a>
+      <button id="navUserBtn" class="btn btn-electric" onclick="openLoginModal()">Sign In / Register</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow" id="nextExamBadge">✦ Next Exam Countdown</span>
+      <h1>Your Personal <span class="gradient-text">Class 10th Command Center.</span></h1>
+      <p>Select your own subjects, set your own board exam dates, and track every chapter in real time.</p>
+
+      <!-- Live Countdown synced to user's earliest upcoming exam date -->
+      <div class="countdown-grid">
+        <div class="time-box"><span id="cdDays">00</span><small>Days</small></div>
+        <div class="time-box"><span id="cdHours">00</span><small>Hours</small></div>
+        <div class="time-box"><span id="cdMins">00</span><small>Minutes</small></div>
+        <div class="time-box"><span id="cdSecs">00</span><small>Seconds</small></div>
+      </div>
+    </section>
+
+    <!-- Custom Subject Selector & Personal Date Sheet Builder -->
+    <section class="grid-2" style="margin-bottom:24px;">
+      <div class="card">
+        <span class="badge badge-free">STEP 1: CUSTOMIZE SUBJECTS</span>
+        <h3 style="margin:10px 0;">📚 Select Your Class 10th Subjects</h3>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:12px;">Tick the subjects you have opted for—your syllabus & date sheet will adapt automatically:</p>
+        <div id="subjectCheckboxes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;"></div>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-free">STEP 2: MY EXAM DATE SHEET</span>
+        <h3 style="margin:10px 0;">🗓️ Set Your Exam Dates & Time</h3>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:10px;">Set your exact board dates below (the top countdown automatically tracks your next exam):</p>
+        <div id="dateSheetInputs" style="max-height:210px;overflow-y:auto;padding-right:6px;"></div>
+      </div>
+    </section>
+
+    <!-- Pro Pomodoro & Full Multi-Subject Syllabus Tracker -->
+    <section class="grid-2">
+      <!-- PRO ₹29 FEATURE: 25-Min Electric Pomodoro -->
+      <div class="card">
+        <span class="badge badge-pro">🔒 PRO ₹29 FEATURE</span>
+        <h2 style="margin-top:10px;">⚡ 25-Min Electric Pomodoro</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Run focused 25-min study sprints & share your live streak card on WhatsApp.</p>
+
+        <div id="pomoUnlockedBox" style="display:none;">
+          <div class="timer-display" id="pomoDisplay">25:00</div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn btn-electric" onclick="startPomodoro()">▶ Start Sprint</button>
+            <button class="btn btn-outline" onclick="resetPomodoro()">↺ Reset</button>
+            <button class="btn btn-outline" onclick="shareStreakWhatsApp()">📲 Share Streak on WhatsApp</button>
+          </div>
+        </div>
+
+        <div id="pomoLockedBox" class="lock-overlay">
+          <div style="font-size:2rem;margin-bottom:6px;">🔒</div>
+          <h3 style="color:var(--cyan-electric);margin-bottom:6px;">Pro Study Sprint Timer</h3>
+          <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px;">
+            Upgrade to <strong>Pro Scholar (₹29)</strong> to unlock the 25-Min Pomodoro Timer, automatic study-minute tracking, and WhatsApp Streak Cards!
+          </p>
+          <a href="pricing.html" class="btn btn-electric">Unlock in Pro (₹29) →</a>
+        </div>
+      </div>
+
+      <!-- Complete Multi-Subject Syllabus Tracker -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="badge badge-free">COMPLETE SYLLABUS</span>
+          <strong id="syllabusProgressText" style="color:var(--cyan-electric);font-size:0.9rem;">0% Done</strong>
+        </div>
+        <h2 style="margin:10px 0;">📋 Subject-Wise Chapter Checklist</h2>
+        <div class="tab-bar" id="subjectTabBar"></div>
+        <div id="chapterListContainer" style="max-height:260px;overflow-y:auto;display:grid;gap:8px;padding-right:6px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sign-In Modal -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-box" style="max-width:440px;">
+      <h3>⚡ Student Sign-In / Register</h3>
+      <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:14px;">Save your custom subjects, date sheet, notes & unlock Pro/Topper tools.</p>
+      <form onsubmit="handleStudentSignIn(event)">
+        <label>Full Name</label>
+        <input type="text" id="loginName" required placeholder="e.g. Aarav Sharma" />
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" required placeholder="aarav@gmail.com" />
+        <label>WhatsApp Number</label>
+        <input type="tel" id="loginPhone" required placeholder="+91 9876543210" />
+        <div style="display:flex;gap:10px;">
+          <button type="submit" class="btn btn-electric" style="flex:1;">Sync Profile →</button>
+          <button type="button" class="btn btn-outline" onclick="closeLoginModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 <strong>Sparsh Digital Engineering</strong> · <a href="https://sparsh-portfolio-ihrz.onrender.com" style="color:var(--cyan-electric);">Visit Main Company Website ↗</a></p>
+  </footer>
+
+  <script src="js/waves.js"></script>
+  <script src="js/study-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentSubKey = "Maths";
+
+    function getUserPreferences() {
+      const u = getCurrentUser();
+      const selectedSubjects = u?.selectedSubjects?.length
+        ? u.selectedSubjects
+        : JSON.parse(localStorage.getItem("bp_subjects") || '["Maths","Science","SST","English","Hindi","IT_AI"]');
+      const completedChapters = u?.completedChapters || JSON.parse(localStorage.getItem("bp_chapters") || "[]");
+      const examDates = u?.examDates || JSON.parse(localStorage.getItem("bp_examdates") || "{}");
+      return { selectedSubjects, completedChapters, examDates };
+    }
+
+    function saveUserPreferences(selectedSubjects, completedChapters, examDates) {
+      localStorage.setItem("bp_subjects", JSON.stringify(selectedSubjects));
+      localStorage.setItem("bp_chapters", JSON.stringify(completedChapters));
+      localStorage.setItem("bp_examdates", JSON.stringify(examDates));
+      const u = getCurrentUser();
+      if (u) {
+        u.selectedSubjects = selectedSubjects;
+        u.completedChapters = completedChapters;
+        u.examDates = examDates;
+        saveCurrentUser(u);
+        syncUserToBackend();
+      }
+    }
+
+    function renderSubjectSetup() {
+      const { selectedSubjects, completedChapters, examDates } = getUserPreferences();
+      if (!selectedSubjects.includes(currentSubKey)) currentSubKey = selectedSubjects[0] || "Maths";
+
+      // 1. Checkboxes
+      const box = document.getElementById("subjectCheckboxes");
+      box.innerHTML = Object.keys(STUDY_DATA.subjects).map(key => `
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;cursor:pointer;">
+          <input type="checkbox" style="width:auto;margin:0;" value="${key}" ${selectedSubjects.includes(key) ? "checked" : ""} onchange="toggleSubjectChoice('${key}', this.checked)" />
+          ${STUDY_DATA.subjects[key].name}
+        </label>
+      `).join("");
+
+      // 2. Date Sheet Inputs
+      const dsBox = document.getElementById("dateSheetInputs");
+      dsBox.innerHTML = selectedSubjects.map(key => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+          <span style="font-size:0.86rem;font-weight:700;">${key}</span>
+          <input type="datetime-local" style="margin:0;max-width:210px;padding:6px 10px;" value="${examDates[key] || '2027-02-15T10:30'}" onchange="updateExamDate('${key}', this.value)" />
+        </div>
+      `).join("");
+
+      // 3. Syllabus Tabs
+      const tabBar = document.getElementById("subjectTabBar");
+      tabBar.innerHTML = selectedSubjects.map(key => `
+        <button class="tab-btn ${key === currentSubKey ? 'active' : ''}" onclick="switchSubjectTab('${key}')">${key}</button>
+      `).join("");
+
+      // 4. Chapters List
+      const chList = STUDY_DATA.subjects[currentSubKey]?.chapters || [];
+      document.getElementById("chapterListContainer").innerHTML = chList.map(ch => {
+        const id = `${currentSubKey}::${ch}`;
+        return `
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;cursor:pointer;padding:6px;background:rgba(0,242,254,0.04);border-radius:8px;">
+            <input type="checkbox" style="width:auto;margin:0;" ${completedChapters.includes(id) ? "checked" : ""} onchange="toggleChapterDone('${id}', this.checked)" />
+            ${ch}
+          </label>
+        `;
+      }).join("");
+
+      // 5. Total Progress %
+      let totalCh = 0;
+      selectedSubjects.forEach(k => totalCh += (STUDY_DATA.subjects[k]?.chapters.length || 0));
+      const pct = totalCh ? Math.round((completedChapters.length / totalCh) * 100) : 0;
+      document.getElementById("syllabusProgressText").textContent = `${Math.min(100, pct)}% Completed (${completedChapters.length}/${totalCh})`;
+    }
+
+    function toggleSubjectChoice(key, isChecked) {
+      let { selectedSubjects, completedChapters, examDates } = getUserPreferences();
+      if (isChecked && !selectedSubjects.includes(key)) selectedSubjects.push(key);
+      if (!isChecked && selectedSubjects.length > 1) selectedSubjects = selectedSubjects.filter(k => k !== key);
+      saveUserPreferences(selectedSubjects, completedChapters, examDates);
+      renderSubjectSetup();
+    }
+
+    function updateExamDate(key, val) {
+      let { selectedSubjects, completedChapters, examDates } = getUserPreferences();
+      examDates[key] = val;
+      saveUserPreferences(selectedSubjects, completedChapters, examDates);
+    }
+
+    function switchSubjectTab(key) {
+      currentSubKey = key;
+      renderSubjectSetup();
+    }
+
+    function toggleChapterDone(id, isDone) {
+      let { selectedSubjects, completedChapters, examDates } = getUserPreferences();
+      if (isDone && !completedChapters.includes(id)) completedChapters.push(id);
+      if (!isDone) completedChapters = completedChapters.filter(c => c !== id);
+      saveUserPreferences(selectedSubjects, completedChapters, examDates);
+      renderSubjectSetup();
+    }
+
+    // Check Pro/Topper Unlock for Pomodoro
+    const currentUser = getCurrentUser();
+    if (currentUser && (currentUser.tier === "pro" || currentUser.tier === "topper")) {
+      document.getElementById("pomoUnlockedBox").style.display = "block";
+      document.getElementById("pomoLockedBox").style.display = "none";
+    }
+
+    // Pomodoro Timer Engine
+    let pomoSeconds = 25 * 60, pomoInterval = null;
+    function startPomodoro() {
+      if (pomoInterval) return;
+      pomoInterval = setInterval(() => {
+        pomoSeconds--;
+        const m = String(Math.floor(pomoSeconds / 60)).padStart(2, "0");
+        const s = String(pomoSeconds % 60).padStart(2, "0");
+        document.getElementById("pomoDisplay").textContent = `${m}:${s}`;
+        if (pomoSeconds <= 0) {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+          pomoSeconds = 25 * 60;
+          const u = getCurrentUser();
+          if (u) {
+            u.studyMinutes = (u.studyMinutes || 0) + 25;
+            u.pomodoroSessions = (u.pomodoroSessions || 0) + 1;
+            saveCurrentUser(u);
+            syncUserToBackend({ addMinutes: 25 });
+          }
+          alert("🔥 25-Min Pro Study Sprint Completed! +25 mins added to your profile.");
+        }
+      }, 1000);
+    }
+    function resetPomodoro() {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoSeconds = 25 * 60;
+      document.getElementById("pomoDisplay").textContent = "25:00";
+    }
+    function shareStreakWhatsApp() {
+      const u = getCurrentUser();
+      const mins = u ? u.studyMinutes : 25;
+      const msg = encodeURIComponent(`⚡ I completed ${mins} mins of Class 10th Board Study Sprints on Sparsh BoardPrep OS! Join here: ${window.location.href}`);
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    }
+
+    // Dynamic Countdown to Next Upcoming User Exam
+    setInterval(() => {
+      const { selectedSubjects, examDates } = getUserPreferences();
+      const now = Date.now();
+      let nextSub = "Board Exams", minTime = new Date("2027-02-15T10:30:00").getTime();
+
+      const upcoming = selectedSubjects
+        .map(k => ({ k, t: examDates[k] ? new Date(examDates[k]).getTime() : 0 }))
+        .filter(x => x.t > now)
+        .sort((a, b) => a.t - b.t);
+
+      if (upcoming.length > 0) {
+        nextSub = `${upcoming[0].k} Exam`;
+        minTime = upcoming[0].t;
+      }
+
+      document.getElementById("nextExamBadge").textContent = `✦ Countdown to ${nextSub}`;
+      const diff = Math.max(0, minTime - now);
+      document.getElementById("cdDays").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("cdHours").textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById("cdMins").textContent = Math.floor((diff / 1000 / 60) % 60);
+      document.getElementById("cdSecs").textContent = Math.floor((diff / 1000) % 60);
+    }, 1000);
+
+    renderSubjectSetup();
+  </script>
+</body>
+</html>

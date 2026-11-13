@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cheat Sheets, 10-Mark Mock Tests, Sample Papers & 5-Min Notes | Sparsh BoardPrep</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="electric-waves"></canvas>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-badge">S</div>
+      <div>Sparsh BoardPrep <small style="display:block;font-size:0.7rem;color:#00f2fe;">VAULT & MOCK TESTS</small></div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Study Hub</a>
+      <a href="vault.html" class="active">Vault & Mock Tests</a>
+      <a href="notes.html">My Notes</a>
+      <a href="pricing.html">Plans & Coupons</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">✦ AI-Generated Study Vault & Live Testing</span>
+      <h1>Cheat Sheets, <span class="gradient-text">Mock Tests & Topper Papers.</span></h1>
+      <p>Unlock Pro Cheat Sheets & 10-Mark Rapid Mock Tests (₹29), or go Topper VIP (₹49) for Solved Sample Papers & 5-Minute Exam Center Notes.</p>
+    </section>
+
+    <!-- Target Percentage Calculator (Free for All) -->
+    <section class="card" style="margin-bottom:28px;">
+      <h2>🎯 Class 10th Target Percentage Calculator (Free Tool)</h2>
+      <div class="grid-2" style="margin-top:12px;align-items:center;">
+        <div>
+          <label>Your Pre-Board Percentage (%)</label>
+          <input type="number" id="prePct" value="76" oninput="calcGoal()" />
+          <label>Your Dream Board Target (%)</label>
+          <input type="number" id="goalPct" value="95" oninput="calcGoal()" />
+        </div>
+        <div style="text-align:center;padding:18px;background:rgba(0,242,254,0.06);border-radius:14px;border:1px solid var(--border-cyan);">
+          <div style="font-size:0.82rem;color:var(--text-muted);">MARKS NEEDED OUT OF 500</div>
+          <div id="marksNeededOut" style="font-size:2.5rem;font-weight:900;color:var(--cyan-electric);">475 / 500</div>
+          <p id="jumpTextOut" style="font-size:0.88rem;color:#a5f3fc;">You need +19 marks per subject to hit your goal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: PRO TIER (₹29) - 10-MARK MCQ MOCK TESTS -->
+    <h2 style="margin-bottom:14px;">📝 Pro 10-Mark Rapid MCQ Mock Tests <span class="badge badge-pro">PRO ₹29 FEATURE</span></h2>
+    <section class="grid-2" id="mockTestGrid" style="margin-bottom:36px;"></section>
+
+    <!-- SECTION 2: PRO TIER (₹29) - MASTER CHEAT SHEETS -->
+    <h2 style="margin-bottom:14px;">⚡ All-Subject Master Cheat Sheets <span class="badge badge-pro">PRO ₹29 FEATURE</span></h2>
+    <section class="grid-3" id="cheatSheetGrid" style="margin-bottom:36px;"></section>
+
+    <!-- SECTION 3: TOPPER VIP TIER (₹49) - 5-MINUTE EXAM CENTER REVISION NOTES -->
+    <h2 style="margin-bottom:14px;">⏱️ 5-Minute Before Exam Rapid Revision Notes <span class="badge badge-topper">TOPPER VIP ₹49</span></h2>
+    <section class="grid-2" id="fiveMinNotesGrid" style="margin-bottom:36px;"></section>
+
+    <!-- SECTION 4: TOPPER VIP TIER (₹49) - FULL SOLVED SAMPLE PAPERS -->
+    <h2 style="margin-bottom:14px;">🏆 Full Solved Sample Papers & Map Vault <span class="badge badge-topper">TOPPER VIP ₹49</span></h2>
+    <section class="grid-3" id="samplePaperGrid" style="margin-bottom:36px;"></section>
+
+    <!-- SECTION 5: AFFILIATE BOOK STORE -->
+    <h2 style="margin-bottom:14px;">📚 Topper's Book & Gear Store (Special Deals)</h2>
+    <section class="grid-3" id="bookOffersGrid"></section>
+  </main>
+
+  <!-- Interactive Reader / PDF Print Modal + Mock Test Runner Modal -->
+  <div class="modal-backdrop" id="readerModal">
+    <div class="modal-box">
+      <div id="printableReaderArea">
+        <div id="readerBody"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:18px;">
+        <button class="btn btn-electric" id="printPdfBtn" onclick="window.print()">📥 Save / Print as PDF</button>
+        <button class="btn btn-outline" onclick="closeReaderModal()">Close Window</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/waves.js"></script>
+  <script src="js/study-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const user = getCurrentUser();
+    const isPro = user && (user.tier === "pro" || user.tier === "topper");
+    const isTopper = user && user.tier === "topper";
+
+    function calcGoal() {
+      const pre = Number(document.getElementById("prePct").value || 0);
+      const goal = Number(document.getElementById("goalPct").value || 0);
+      document.getElementById("marksNeededOut").textContent = `${Math.round((goal / 100) * 500)} / 500`;
+      document.getElementById("jumpTextOut").textContent = `You need +${Math.max(0, goal - pre)} marks per subject to hit your goal.`;
+    }
+
+    // 1. Render 10-Mark MCQ Mock Tests (Pro Feature)
+    function renderMockTests() {
+      const tests = getMockTests();
+      document.getElementById("mockTestGrid").innerHTML = tests.map((t, idx) => `
+        <div class="card">
+          <span class="badge badge-pro">${t.subject} · 10 MARKS MCQ</span>
+          <h3 style="margin:10px 0;">${t.title}</h3>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;">10 Board-level MCQs with instant auto-grading & answer explanations.</p>
+          ${isPro
+            ? `<button class="btn btn-electric" onclick="startMockTest(${idx})">▶ Start 10-Mark Test</button>`
+            : `<a href="pricing.html" class="btn btn-outline">🔒 Unlock in Pro (₹29) →</a>`}
+        </div>
+      `).join("");
+    }
+
+    // 2. Render Pro Cheat Sheets
+    document.getElementById("cheatSheetGrid").innerHTML = STUDY_DATA.cheatSheets.map((cs, i) => `
+      <div class="card">
+        <span class="badge badge-pro">${cs.badge}</span>
+        <h3 style="margin:10px 0;">${cs.title}</h3>
+        ${isPro
+          ? `<button class="btn btn-electric" onclick="openDocReader('cs', ${i})">📖 Read & Download PDF</button>`
+          : `<a href="pricing.html" class="btn btn-outline">🔒 Unlock in Pro (₹29) →</a>`}
+      </div>
+    `).join("");
+
+    // 3. Render Topper 5-Minute Before Exam Notes
+    document.getElementById("fiveMinNotesGrid").innerHTML = STUDY_DATA.fiveMinNotes.map((n, i) => `
+      <div class="card">
+        <span class="badge badge-topper">TOPPER VIP · 5-MIN REVISION</span>
+        <h3 style="margin:10px 0;">${n.title}</h3>
+        ${isTopper
+          ? `<ul style="padding-left:18px;font-size:0.88rem;color:#e2e8f0;margin-bottom:12px;">${n.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+             <button class="btn btn-outline" onclick="openDocReader('5min', ${i})">📥 Print Pocket Note</button>`
+          : `<p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:12px;">🔒 Ultra-crisp 5-minute exam-center revision points unlocked in Topper VIP (₹49).</p>
+             <a href="pricing.html" class="btn btn-electric">Unlock VIP (₹49) →</a>`}
+      </div>
+    `).join("");
+
+    // 4. Render Topper Solved Sample Papers
+    document.getElementById("samplePaperGrid").innerHTML = STUDY_DATA.samplePapers.map((sp, i) => `
+      <div class="card">
+        <span class="badge badge-topper">${sp.badge}</span>
+        <h3 style="margin:10px 0;">${sp.title}</h3>
+        ${isTopper
+          ? `<button class="btn btn-electric" onclick="openDocReader('sp', ${i})">🏆 Open Solved Paper & PDF</button>`
+          : `<a href="pricing.html" class="btn btn-electric">🔒 Unlock in Topper VIP (₹49) →</a>`}
+      </div>
+    `).join("");
+
+    // Reader Modal Logic
+    function openDocReader(type, idx) {
+      document.getElementById("printPdfBtn").style.display = "inline-flex";
+      let html = "";
+      if (type === "cs") html = STUDY_DATA.cheatSheets[idx].content;
+      if (type === "sp") html = STUDY_DATA.samplePapers[idx].content;
+      if (type === "5min") {
+        const n = STUDY_DATA.fiveMinNotes[idx];
+        html = `<h2>${n.title}</h2><ul>${n.bullets.map(b => `<li style="margin:8px 0;">${b}</li>`).join("")}</ul>`;
+      }
+      document.getElementById("readerBody").innerHTML = html;
+      document.getElementById("readerModal").classList.add("active");
+    }
+
+    // Interactive 10-Mark Mock Test Engine
+    let activeTest = null;
+    function startMockTest(idx) {
+      activeTest = getMockTests()[idx];
+      document.getElementById("printPdfBtn").style.display = "none";
+      const qHtml = activeTest.questions.map((qObj, qIdx) => `
+        <div style="margin-bottom:16px;padding:12px;background:rgba(0,242,254,0.05);border-radius:10px;">
+          <p style="font-weight:700;margin-bottom:8px;">${qObj.q}</p>
+          ${qObj.options.map((opt, oIdx) => `
+            <label style="display:block;font-size:0.88rem;cursor:pointer;margin:4px 0;">
+              <input type="radio" name="mcq_${qIdx}" value="${oIdx}" style="width:auto;margin-right:8px;" /> ${opt}
+            </label>
+          `).join("")}
+        </div>
+      `).join("");
+
+      document.getElementById("readerBody").innerHTML = `
+        <h2>📝 ${activeTest.title} (10 Marks)</h2>
+        <div style="margin-top:14px;">${qHtml}</div>
+        <button class="btn btn-electric" style="width:100%;" onclick="submitMockTest()">Submit Test & Check Score →</button>
+        <div id="mockResultBox" style="margin-top:14px;"></div>
+      `;
+      document.getElementById("readerModal").classList.add("active");
+    }
+
+    function submitMockTest() {
+      let score = 0;
+      activeTest.questions.forEach((qObj, qIdx) => {
+        const chosen = document.querySelector(`input[name="mcq_${qIdx}"]:checked`);
+        if (chosen && Number(chosen.value) === Number(qObj.ans)) score++;
+      });
+      document.getElementById("mockResultBox").innerHTML = `
+        <div style="padding:16px;border-radius:12px;background:rgba(16,185,129,0.18);border:1px solid #10b981;text-align:center;">
+          <h3>🎉 You Scored ${score} / ${activeTest.questions.length} Marks!</h3>
+        </div>
+      `;
+      if (user) {
+        user.mockScores = user.mockScores || [];
+        user.mockScores.push({ title: activeTest.title, score: `${score}/10`, date: new Date().toLocaleDateString() });
+        saveCurrentUser(user);
+        syncUserToBackend({ mockScore: { title: activeTest.title, score: `${score}/10` } });
+      }
+    }
+
+    function closeReaderModal() {
+      document.getElementById("readerModal").classList.remove("active");
+    }
+
+    // Load Affiliate Books & Sync Public Data from Backend
+    async function initPublicData() {
+      let offers = JSON.parse(localStorage.getItem("bp_offers") || "null") || DEFAULT_OFFERS;
+      try {
+        const res = await fetch(`${CONFIG.API_BASE_URL}/public/data`);
+        const data = await res.json();
+        if (data.success) {
+          if (data.offers?.length) offers = data.offers;
+          if (data.mockTests?.length) localStorage.setItem("bp_mocktests", JSON.stringify(data.mockTests));
+          if (data.coupons?.length) localStorage.setItem("bp_coupons", JSON.stringify(data.coupons));
+        }
+      } catch (e) {}
+
+      renderMockTests();
+      document.getElementById("bookOffersGrid").innerHTML = offers.map(o => `
+        <div class="card">
+          <span class="badge badge-pro">${o.badge || 'DEAL'}</span>
+          <h3 style="margin:10px 0;">${o.title}</h3>
+          <p style="color:#00f2fe;font-weight:800;margin-bottom:14px;">${o.priceText}</p>
+          <a href="${o.link}" target="_blank" rel="noopener" class="btn btn-electric">Check Best Price ↗</a>
+        </div>
+      `).join("");
+    }
+    initPublicData();
+  </script>
+</body>
+</html>

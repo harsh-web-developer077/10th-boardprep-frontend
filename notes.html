@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Personal Board Revision Notepad | Sparsh BoardPrep 10th</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="electric-waves"></canvas>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-badge">S</div>
+      <div>Sparsh BoardPrep <small style="display:block;font-size:0.7rem;color:#00f2fe;">PERSONAL NOTEPAD</small></div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Study Hub</a>
+      <a href="vault.html">Vault & Mock Tests</a>
+      <a href="notes.html" class="active">My Notes</a>
+      <a href="pricing.html">Plans & Coupons</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">✦ Write, Save & Export Your Own Notes</span>
+      <h1>Personal <span class="gradient-text">Revision Notepad.</span></h1>
+      <p>Jot down your own formulas, mistakes, and summary points. Automatically synced to your profile & downloadable as PDF.</p>
+    </section>
+
+    <section class="grid-2">
+      <!-- Note Editor -->
+      <div class="card">
+        <h3>✍️ Write a New Revision Note</h3>
+        <form onsubmit="savePersonalNote(event)" style="margin-top:12px;">
+          <label>Subject</label>
+          <select id="noteSubject">
+            <option value="Maths">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="SST">Social Science (SST)</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="IT / AI">IT / AI / Sanskrit</option>
+          </select>
+          <label>Chapter / Topic Title</label>
+          <input type="text" id="noteTitle" required placeholder="e.g. Trigonometry Tough Identities to Remember" />
+          <label>Your Revision Points</label>
+          <textarea id="noteBody" rows="6" required placeholder="Write your key points, formulas, or exam mistakes here..."></textarea>
+          <button type="submit" class="btn btn-electric" style="width:100%;">💾 Save Note to My Vault →</button>
+        </form>
+      </div>
+
+      <!-- Saved Notes List -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3>📂 My Saved Notes</h3>
+          <button class="btn btn-outline" style="padding:6px 12px;" onclick="window.print()">📥 Print All Notes</button>
+        </div>
+        <div id="printableReaderArea">
+          <div id="savedNotesList" style="margin-top:14px;display:grid;gap:12px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/waves.js"></script>
+  <script src="js/study-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function getMyNotes() {
+      const u = getCurrentUser();
+      if (u && u.personalNotes?.length) return u.personalNotes;
+      return JSON.parse(localStorage.getItem("bp_personal_notes") || "[]");
+    }
+
+    function renderMyNotes() {
+      const notes = getMyNotes();
+      const box = document.getElementById("savedNotesList");
+      box.innerHTML = notes.length ? notes.map((n, idx) => `
+        <div style="padding:14px;background:rgba(0,242,254,0.05);border:1px solid var(--border-cyan);border-radius:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-pro">${n.subject}</span>
+            <button class="btn btn-outline" style="padding:4px 10px;font-size:0.75rem;" onclick="deleteMyNote(${idx})">Delete</button>
+          </div>
+          <h4 style="margin:8px 0 4px;">${n.title}</h4>
+          <p style="font-size:0.88rem;color:#cbd5e1;white-space:pre-wrap;">${n.body}</p>
+          <small style="color:var(--text-muted);font-size:0.74rem;">Saved on ${n.date}</small>
+        </div>
+      `).join("") : `<p style="color:var(--text-muted);font-size:0.9rem;">No notes written yet. Create your first note on the left!</p>`;
+    }
+
+    function savePersonalNote(e) {
+      e.preventDefault();
+      const notes = getMyNotes();
+      notes.unshift({
+        subject: document.getElementById("noteSubject").value,
+        title: document.getElementById("noteTitle").value.trim(),
+        body: document.getElementById("noteBody").value.trim(),
+        date: new Date().toLocaleString()
+      });
+      localStorage.setItem("bp_personal_notes", JSON.stringify(notes));
+      const u = getCurrentUser();
+      if (u) {
+        u.personalNotes = notes;
+        saveCurrentUser(u);
+        syncUserToBackend();
+      }
+      e.target.reset();
+      renderMyNotes();
+    }
+
+    function deleteMyNote(idx) {
+      const notes = getMyNotes();
+      notes.splice(idx, 1);
+      localStorage.setItem("bp_personal_notes", JSON.stringify(notes));
+      const u = getCurrentUser();
+      if (u) {
+        u.personalNotes = notes;
+        saveCurrentUser(u);
+        syncUserToBackend();
+      }
+      renderMyNotes();
+    }
+
+    renderMyNotes();
+  </script>
+</body>
+</html>
