@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- 1. Main Study Hub & Exam Countdown (Highest Priority) -->
+  <url>
+    <loc>https://sparsh-boardprep.onrender.com/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- 2. Formula Vault, 10-Mark Mock Tests, Sample Papers & Books -->
+  <url>
+    <loc>https://sparsh-boardprep.onrender.com/vault.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 3. Pro (Rs 29) & Topper VIP (Rs 49) Membership Pricing -->
+  <url>
+    <loc>https://sparsh-boardprep.onrender.com/pricing.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 4. Personal Student Revision Notepad -->
+  <url>
+    <loc>https://sparsh-boardprep.onrender.com/notes.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+</urlset>

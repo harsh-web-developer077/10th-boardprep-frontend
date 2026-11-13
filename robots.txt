@@ -1,0 +1,26 @@
+# Sparsh BoardPrep 10th - Robots.txt
+# Engineered by Sparsh Digital Engineering
+
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /vault.html
+Allow: /notes.html
+Allow: /pricing.html
+Allow: /css/
+Allow: /js/
+
+# Block Secret Admin Panel from Google Indexing
+Disallow: /admin.html
+
+# AI Search & Answer Engine Bots (Allowed for GEO / AI Overviews)
+User-agent: GPTBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin.html
+
+# Sitemap Location
+Sitemap: https://sparsh-boardprep.onrender.com/sitemap.xml
