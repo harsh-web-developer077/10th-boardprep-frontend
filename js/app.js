@@ -160,7 +160,10 @@ function getMockTests() {
   const custom = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
   return [...custom, ...STUDY_DATA.defaultMockTests];
 }
-
+function getTopperNotes() {
+  const custom = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
+  return [...custom, ...STUDY_DATA.fiveMinNotes];
+}
 document.addEventListener("DOMContentLoaded", updateNavbarUser);
 // Secret Admin Trigger: Press Ctrl + Shift + A anywhere on the site
 document.addEventListener("keydown", (e) => {
