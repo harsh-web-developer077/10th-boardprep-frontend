@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Strictly prevent Google & Search Bots from indexing Admin Page -->
-<meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>Sparsh Admin OS | Mock Test Builder, Coupon Manager & Student Tracker</title>
+  <title>Sparsh Admin OS | Command Center</title>
+  <!-- Strictly block search engines from indexing Admin Panel -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -21,24 +21,47 @@
       <a href="vault.html">Vault & Mock Tests</a>
       <a href="notes.html">My Notes</a>
       <a href="pricing.html">Plans & Coupons</a>
-          </nav>
+    </nav>
   </header>
 
   <main class="container">
-    <!-- Admin PIN Gate -->
-    <div class="card" id="adminGate" style="max-width:420px;margin:40px auto;text-align:center;">
-      <h3>🔐 Enter Sparsh Admin PIN</h3>
-      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">Authorized Person Only</p>
-      <input type="password" id="pinInput" placeholder="Admin PIN" />
-      <button class="btn btn-electric" style="width:100%;" onclick="unlockAdminOS()">Unlock Admin Panel →</button>
+    <!-- Admin PIN Security Gate -->
+    <div class="card" id="adminGate" style="max-width:420px;margin:48px auto;text-align:center;">
+      <div style="font-size:2.2rem;margin-bottom:8px;">🔐</div>
+      <h3>Sparsh Admin Authorization</h3>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:14px;">Authorized Sparsh Personnel Only</p>
+      <form onsubmit="event.preventDefault(); unlockAdminOS();">
+        <input type="password" id="pinInput" placeholder="Enter Secret Admin PIN" required />
+        <button type="submit" class="btn btn-electric" style="width:100%;">Unlock Command Center →</button>
+      </form>
     </div>
 
-    <!-- Admin Dashboard -->
+    <!-- Main Admin Dashboard (Hidden until PIN verified) -->
     <div id="adminMain" style="display:none;">
+      
+      <!-- Top Stats Summary Bar -->
       <div class="grid-3" style="margin-bottom:24px;">
+        <div class="card" style="text-align:center;padding:18px;">
+          <small style="color:var(--text-muted);text-transform:uppercase;font-size:0.75rem;">Total Registered Students</small>
+          <div id="statTotalStudents" style="font-size:2.2rem;font-weight:900;color:var(--cyan-electric);">0</div>
+        </div>
+        <div class="card" style="text-align:center;padding:18px;">
+          <small style="color:var(--text-muted);text-transform:uppercase;font-size:0.75rem;">Pro & Topper VIP Members</small>
+          <div id="statPremiumStudents" style="font-size:2.2rem;font-weight:900;color:#fbbf24;">0</div>
+        </div>
+        <div class="card" style="text-align:center;padding:18px;">
+          <small style="color:var(--text-muted);text-transform:uppercase;font-size:0.75rem;">Active Coupons & Tests</small>
+          <div id="statActiveItems" style="font-size:2.2rem;font-weight:900;color:#10b981;">0</div>
+        </div>
+      </div>
+
+      <!-- 4-Card Control Grid (2x2 Layout) -->
+      <div class="grid-2" style="margin-bottom:28px;">
+
         <!-- 1. Discount Coupon Creator -->
         <div class="card">
-          <h3>🎟️ Create Discount Coupon</h3>
+          <span class="badge badge-pro">PRICING & DISCOUNTS</span>
+          <h3 style="margin:8px 0;">🎟️ Create Discount Coupon</h3>
           <form onsubmit="createCoupon(event)" style="margin-top:10px;">
             <label>Coupon Code</label>
             <input type="text" id="cpCode" required placeholder="e.g. TOPPER40" style="text-transform:uppercase;" />
@@ -46,27 +69,31 @@
             <input type="number" id="cpPct" required min="1" max="100" placeholder="e.g. 40" />
             <button type="submit" class="btn btn-electric" style="width:100%;">Activate Coupon →</button>
           </form>
-          <div id="couponListAdmin" style="margin-top:14px;display:grid;gap:8px;"></div>
+          <div id="couponListAdmin" style="margin-top:14px;display:grid;gap:8px;max-height:180px;overflow-y:auto;"></div>
         </div>
 
         <!-- 2. Book / Affiliate Offer Publisher -->
         <div class="card">
-          <h3>📢 Add Book / Promo Link</h3>
+          <span class="badge badge-free">PROMOTIONS & AFFILIATE</span>
+          <h3 style="margin:8px 0;">📢 Add Book / Promo Link</h3>
           <form onsubmit="createBookOffer(event)" style="margin-top:10px;">
             <label>Book or Offer Title</label>
             <input type="text" id="offTitle" required placeholder="e.g. Oswaal Class 10 Maths Sample Paper" />
             <label>Price / Discount Text</label>
             <input type="text" id="offPrice" required placeholder="e.g. ₹269 (40% OFF)" />
+            <label>Highlight Badge</label>
+            <input type="text" id="offBadge" value="TOPPER DEAL" required />
             <label>Affiliate / Website Link</label>
             <input type="url" id="offLink" required placeholder="https://..." />
             <button type="submit" class="btn btn-electric" style="width:100%;">Publish Offer →</button>
           </form>
-          <div id="offerListAdmin" style="margin-top:14px;display:grid;gap:8px;"></div>
+          <div id="offerListAdmin" style="margin-top:14px;display:grid;gap:8px;max-height:180px;overflow-y:auto;"></div>
         </div>
 
-        <!-- 3. 10-Mark MCQ Mock Test Builder (For Pro Tier) -->
+        <!-- 3. 10-Mark MCQ Mock Test Builder (For Pro ₹29 Tier) -->
         <div class="card">
-          <h3>📝 Add 10-Mark MCQ Mock Test</h3>
+          <span class="badge badge-pro">PRO ₹29 TIER CONTENT</span>
+          <h3 style="margin:8px 0;">📝 Add 10-Mark MCQ Mock Test</h3>
           <form onsubmit="createMockTest(event)" style="margin-top:10px;">
             <label>Mock Test Title</label>
             <input type="text" id="mtTitle" required placeholder="e.g. SST Nationalism 10-Mark Sprint" />
@@ -76,33 +103,64 @@
               <option value="Maths">Maths</option>
               <option value="SST">SST</option>
               <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
               <option value="IT / AI">IT / AI</option>
             </select>
-            <button type="button" class="btn btn-outline" style="width:100%;margin-bottom:10px;" onclick="openMcqBuilderModal()">+ Fill 10 Questions</button>
-            <button type="submit" class="btn btn-electric" style="width:100%;">Publish 10-Mark Test →</button>
+            <button type="button" class="btn btn-outline" style="width:100%;margin-bottom:10px;" onclick="openMcqBuilderModal()">✏️ Fill / Edit 10 MCQ Questions</button>
+            <button type="submit" class="btn btn-electric" style="width:100%;">Publish 10-Mark Test to Pro →</button>
           </form>
+          <div id="mockTestListAdmin" style="margin-top:14px;display:grid;gap:8px;max-height:180px;overflow-y:auto;"></div>
         </div>
+
+        <!-- 4. Topper VIP 5-Minute Revision Notes Publisher (For Topper ₹49 Tier) -->
+        <div class="card">
+          <span class="badge badge-topper">TOPPER VIP ₹49 CONTENT</span>
+          <h3 style="margin:8px 0;">👑 Add 5-Min Before Exam Note</h3>
+          <form onsubmit="createTopperNote(event)" style="margin-top:10px;">
+            <label>Subject</label>
+            <select id="tnSubject">
+              <option value="Maths">Maths</option>
+              <option value="Science">Science</option>
+              <option value="SST">SST</option>
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="IT / AI">IT / AI</option>
+              <option value="Sanskrit">Sanskrit</option>
+            </select>
+            <label>Chapter / Rapid Note Title</label>
+            <input type="text" id="tnTitle" required placeholder="e.g. ⚡ Carbon & Compounds 5-Min Exam Flash" />
+            <label>Revision Bullet Points (Write 1 point per line)</label>
+            <textarea id="tnBullets" rows="4" required placeholder="Point 1: Functional groups table&#10;Point 2: Esterification & Saponification equations&#10;Point 3: Soap micelle mechanism"></textarea>
+            <button type="submit" class="btn btn-electric" style="width:100%;">Publish to Topper VIP →</button>
+          </form>
+          <div id="topperNotesListAdmin" style="margin-top:14px;display:grid;gap:8px;max-height:180px;overflow-y:auto;"></div>
+        </div>
+
       </div>
 
-      <!-- 4. Live Student Activity, Payments & Tier Control -->
+      <!-- 5. Live Student Activity, Payments & Tier Control Table -->
       <div class="card">
-        <h3>👥 Registered Students, Study Activity, Coupons Used & Tier Upgrades</h3>
-        <div style="overflow-x:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <h3>👥 Registered Students, Study Activity, Coupons Used & Tier Upgrades</h3>
+          <button class="btn btn-outline" onclick="loadAdminDashboard()">🔄 Refresh Live Data</button>
+        </div>
+        <div style="overflow-x:auto;margin-top:10px;">
           <table>
             <thead>
               <tr>
-                <th>Student</th>
-                <th>Contact</th>
-                <th>Study / Chapters</th>
-                <th>Coupon & UTR</th>
-                <th>Tier</th>
-                <th>Upgrade Tier</th>
+                <th>Student Name</th>
+                <th>Email & WhatsApp</th>
+                <th>Study / Progress</th>
+                <th>Coupon & UPI UTR</th>
+                <th>Current Tier</th>
+                <th>Upgrade / Change Tier</th>
               </tr>
             </thead>
             <tbody id="studentRows"></tbody>
           </table>
         </div>
       </div>
+
     </div>
   </main>
 
@@ -110,8 +168,9 @@
   <div class="modal-backdrop" id="mcqBuilderModal">
     <div class="modal-box">
       <h3>📝 Enter 10 MCQ Questions (1 Mark Each)</h3>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">Fill all 10 questions and choose the correct option (A, B, C, or D):</p>
       <div id="tenQuestionsContainer" style="margin-top:12px;"></div>
-      <button class="btn btn-electric" style="width:100%;margin-top:12px;" onclick="document.getElementById('mcqBuilderModal').classList.remove('active')">Save Questions & Close ✓</button>
+      <button class="btn btn-electric" style="width:100%;margin-top:12px;" onclick="closeMcqBuilderModal()">Save 10 Questions & Close ✓</button>
     </div>
   </div>
 
@@ -119,18 +178,18 @@
   <script src="js/study-data.js"></script>
   <script src="js/app.js"></script>
   <script>
-    // Pre-build 10 question inputs inside modal
+    // 1. Pre-build 10 MCQ question inputs inside modal
     document.getElementById("tenQuestionsContainer").innerHTML = Array.from({ length: 10 }).map((_, i) => `
-      <div style="padding:12px;background:rgba(0,242,254,0.05);border-radius:10px;margin-bottom:10px;">
+      <div style="padding:12px;background:rgba(0,242,254,0.05);border:1px solid var(--border-cyan);border-radius:10px;margin-bottom:10px;">
         <label><strong>Question ${i + 1}</strong></label>
-        <input type="text" id="q_text_${i}" placeholder="Question ${i + 1} text" value="Sample Question ${i + 1}?" />
+        <input type="text" id="q_text_${i}" placeholder="Enter Question ${i + 1}" value="Question ${i + 1}?" />
         <div class="grid-2" style="gap:8px;">
           <input type="text" id="q_${i}_opt0" placeholder="Option A" value="Option A" />
           <input type="text" id="q_${i}_opt1" placeholder="Option B" value="Option B" />
           <input type="text" id="q_${i}_opt2" placeholder="Option C" value="Option C" />
           <input type="text" id="q_${i}_opt3" placeholder="Option D" value="Option D" />
         </div>
-        <label>Correct Option</label>
+        <label>Correct Answer</label>
         <select id="q_ans_${i}">
           <option value="0">Option A</option>
           <option value="1">Option B</option>
@@ -143,18 +202,29 @@
     function openMcqBuilderModal() {
       document.getElementById("mcqBuilderModal").classList.add("active");
     }
+    function closeMcqBuilderModal() {
+      document.getElementById("mcqBuilderModal").classList.remove("active");
+    }
 
+    // 2. Unlock Admin Panel with PIN
     function unlockAdminOS() {
-      if (document.getElementById("pinInput").value.trim() !== CONFIG.ADMIN_PIN) return alert("Wrong Admin PIN!");
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered !== CONFIG.ADMIN_PIN) {
+        alert("❌ Invalid Admin PIN!");
+        return;
+      }
       document.getElementById("adminGate").style.display = "none";
       document.getElementById("adminMain").style.display = "block";
       loadAdminDashboard();
     }
 
+    // 3. Load & Sync All Data from MongoDB Backend + Local Storage Fallback
     async function loadAdminDashboard() {
       let students = JSON.parse(localStorage.getItem("bp_all_students") || "[]");
       let offers = JSON.parse(localStorage.getItem("bp_offers") || "null") || DEFAULT_OFFERS;
       let coupons = getActiveCoupons();
+      let customTests = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
+      let customTopperNotes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
 
       try {
         const res = await fetch(`${CONFIG.API_BASE_URL}/admin/dashboard`, {
@@ -162,163 +232,80 @@
         });
         const data = await res.json();
         if (data.success) {
-          if (data.students?.length) students = data.students;
-          if (data.offers?.length) offers = data.offers;
-          if (data.coupons?.length) coupons = data.coupons;
+          if (data.students) {
+            students = data.students;
+            localStorage.setItem("bp_all_students", JSON.stringify(students));
+          }
+          if (data.offers?.length) {
+            offers = data.offers;
+            localStorage.setItem("bp_offers", JSON.stringify(offers));
+          }
+          if (data.coupons?.length) {
+            coupons = data.coupons;
+            localStorage.setItem("bp_coupons", JSON.stringify(coupons));
+          }
+          if (data.mockTests?.length) {
+            customTests = data.mockTests;
+            localStorage.setItem("bp_mocktests", JSON.stringify(customTests));
+          }
+          if (data.topperNotes?.length) {
+            customTopperNotes = data.topperNotes;
+            localStorage.setItem("bp_toppernotes", JSON.stringify(customTopperNotes));
+          }
         }
-      } catch (e) {}
+      } catch (e) {
+        console.warn("Using local storage cache while backend wakes up:", e);
+      }
+
+      // Update Top Stats
+      document.getElementById("statTotalStudents").textContent = students.length;
+      document.getElementById("statPremiumStudents").textContent = students.filter(s => s.tier === "pro" || s.tier === "topper").length;
+      document.getElementById("statActiveItems").textContent = coupons.length + customTests.length + customTopperNotes.length;
 
       // Render Coupons
       document.getElementById("couponListAdmin").innerHTML = coupons.map(c => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,242,254,0.06);border-radius:8px;">
-          <span><strong>${c.code}</strong> (${c.discountPercent}% OFF)</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,242,254,0.06);border:1px solid var(--border-cyan);border-radius:8px;">
+          <span style="font-size:0.85rem;"><strong>${c.code}</strong> —${c.discountPercent}% OFF</span>
           <button class="btn btn-outline" style="padding:4px 10px;font-size:0.75rem;" onclick="deleteCoupon('${c.code}')">Delete</button>
         </div>
       `).join("");
 
-      // Render Offers
+      // Render Book Offers
       document.getElementById("offerListAdmin").innerHTML = offers.map((o, idx) => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,242,254,0.06);border-radius:8px;">
-          <span style="font-size:0.84rem;"><strong>${o.title.slice(0, 26)}...</strong> (${o.priceText})</span>
-          <button class="btn btn-outline" style="padding:4px 10px;font-size:0.75rem;" onclick="deleteOffer('${o._id}', ${idx})">Delete</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,242,254,0.06);border:1px solid var(--border-cyan);border-radius:8px;">
+          <span style="font-size:0.84rem;"><strong>${o.title.slice(0, 28)}...</strong> (${o.priceText} ·${o.clicks || 0} clicks)</span>
+          <button class="btn btn-outline" style="padding:4px 10px;font-size:0.75rem;" onclick="deleteOffer('${o._id}',${idx})">Delete</button>
         </div>
       `).join("");
 
-      // Render Students
+      // Render Custom Mock Tests
+      document.getElementById("mockTestListAdmin").innerHTML = customTests.length ? customTests.map((t, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,242,254,0.06);border:1px solid var(--border-cyan);border-radius:8px;">
+          <span style="font-size:0.84rem;"><strong>[${t.subject}]</strong>${t.title}</span>
+          <button class="btn btn-outline" style="padding:4px 10px;font-size:0.75rem;" onclick="deleteMockTest('${t._id}',${idx})">Delete</button>
+        </div>
+      `).join("") : `<small style="color:var(--text-muted);">Default Science & Maths tests active. Add more above!</small>`;
+
+      // Render Custom Topper VIP 5-Min Notes
+      document.getElementById("topperNotesListAdmin").innerHTML = customTopperNotes.length ? customTopperNotes.map((n, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.3);border-radius:8px;">
+          <span style="font-size:0.84rem;"><strong>[${n.subject}]</strong>${n.title}</span>
+          <button class="btn btn-outline" style="padding:4px 10px;font-size:0.75rem;" onclick="deleteTopperNote('${n._id}',${idx})">Delete</button>
+        </div>
+      `).join("") : `<small style="color:var(--text-muted);">4 Built-in Topper Notes active. Publish more above!</small>`;
+
+      // Render Students Table
       document.getElementById("studentRows").innerHTML = students.length ? students.map(s => `
         <tr>
           <td><strong>${s.name}</strong></td>
-          <td>${s.email}<br><small style="color:var(--text-muted);">${s.phone || ''}</small></td>
-          <td>⚡ ${s.studyMinutes || 0}m · ${(s.completedChapters || []).length} ch</td>
-          <td><small>Coupon: ${s.couponUsed || '—'}<br>UTR: <code>${s.lastPaymentUTR || '—'}</code></small></td>
-          <td><span class="badge badge-${s.tier || 'free'}">${(s.tier || 'free').toUpperCase()}</span></td>
+          <td>${s.email}<br><small style="color:var(--text-muted);">${s.phone || '—'}</small></td>
+          <td>⚡ ${s.studyMinutes || 0} mins<br><small style="color:#a5f3fc;">${(s.completedChapters || []).length} chapters done</small></td>
           <td>
-            <select onchange="changeStudentTier('${s.email}', this.value)" style="margin:0;padding:6px;">
-              <option value="free" ${s.tier === 'free' ? 'selected' : ''}>Free (₹0)</option>
-              <option value="pro" ${s.tier === 'pro' ? 'selected' : ''}>Pro (₹29)</option>
-              <option value="topper" ${s.tier === 'topper' ? 'selected' : ''}>Topper VIP (₹49)</option>
-            </select>
+            <small>Coupon: <strong>${s.couponUsed || 'NONE'}</strong></small><br>
+            <small>UTR: <code style="color:#fbbf24;">${s.lastPaymentUTR || '—'}</code></small>
           </td>
-        </tr>
-      `).join("") : `<tr><td colspan="6">No students registered yet.</td></tr>`;
-    }
-
-    function createCoupon(e) {
-      e.preventDefault();
-      const code = document.getElementById("cpCode").value.trim().toUpperCase();
-      const discountPercent = Number(document.getElementById("cpPct").value);
-      const coupons = getActiveCoupons().filter(c => c.code !== code);
-      coupons.unshift({ code, discountPercent, active: true });
-      localStorage.setItem("bp_coupons", JSON.stringify(coupons));
-
-      fetch(`${CONFIG.API_BASE_URL}/admin/coupons`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-admin-key": CONFIG.ADMIN_PIN },
-        body: JSON.stringify({ code, discountPercent })
-      }).catch(() => {});
-
-      e.target.reset();
-      loadAdminDashboard();
-    }
-
-    function deleteCoupon(code) {
-      const coupons = getActiveCoupons().filter(c => c.code !== code);
-      localStorage.setItem("bp_coupons", JSON.stringify(coupons));
-      fetch(`${CONFIG.API_BASE_URL}/admin/coupons/${code}`, {
-        method: "DELETE",
-        headers: { "x-admin-key": CONFIG.ADMIN_PIN }
-      }).catch(() => {});
-      loadAdminDashboard();
-    }
-
-    function createBookOffer(e) {
-      e.preventDefault();
-      const newOffer = {
-        _id: "off_" + Date.now(),
-        title: document.getElementById("offTitle").value.trim(),
-        priceText: document.getElementById("offPrice").value.trim(),
-        badge: "TOPPER DEAL",
-        link: document.getElementById("offLink").value.trim(),
-        clicks: 0
-      };
-      const offers = JSON.parse(localStorage.getItem("bp_offers") || "null") || DEFAULT_OFFERS;
-      offers.unshift(newOffer);
-      localStorage.setItem("bp_offers", JSON.stringify(offers));
-
-      fetch(`${CONFIG.API_BASE_URL}/admin/offers`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-admin-key": CONFIG.ADMIN_PIN },
-        body: JSON.stringify(newOffer)
-      }).catch(() => {});
-
-      e.target.reset();
-      loadAdminDashboard();
-    }
-
-    function deleteOffer(id, idx) {
-      const offers = JSON.parse(localStorage.getItem("bp_offers") || "null") || DEFAULT_OFFERS;
-      offers.splice(idx, 1);
-      localStorage.setItem("bp_offers", JSON.stringify(offers));
-      fetch(`${CONFIG.API_BASE_URL}/admin/offers/${id}`, {
-        method: "DELETE",
-        headers: { "x-admin-key": CONFIG.ADMIN_PIN }
-      }).catch(() => {});
-      loadAdminDashboard();
-    }
-
-    function createMockTest(e) {
-      e.preventDefault();
-      const questions = Array.from({ length: 10 }).map((_, i) => ({
-        q: `${i + 1}. ` + document.getElementById(`q_text_${i}`).value.trim(),
-        options: [
-          document.getElementById(`q_${i}_opt0`).value.trim(),
-          document.getElementById(`q_${i}_opt1`).value.trim(),
-          document.getElementById(`q_${i}_opt2`).value.trim(),
-          document.getElementById(`q_${i}_opt3`).value.trim()
-        ],
-        ans: Number(document.getElementById(`q_ans_${i}`).value)
-      }));
-
-      const newTest = {
-        _id: "mt_" + Date.now(),
-        title: document.getElementById("mtTitle").value.trim(),
-        subject: document.getElementById("mtSubject").value,
-        questions
-      };
-
-      const customTests = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
-      customTests.unshift(newTest);
-      localStorage.setItem("bp_mocktests", JSON.stringify(customTests));
-
-      fetch(`${CONFIG.API_BASE_URL}/admin/mocktests`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-admin-key": CONFIG.ADMIN_PIN },
-        body: JSON.stringify(newTest)
-      }).catch(() => {});
-
-      alert("✅ 10-Mark MCQ Mock Test Published to Pro Tier!");
-      e.target.reset();
-    }
-
-    function changeStudentTier(email, tier) {
-      let students = JSON.parse(localStorage.getItem("bp_all_students") || "[]");
-      students = students.map(s => s.email === email ? { ...s, tier } : s);
-      localStorage.setItem("bp_all_students", JSON.stringify(students));
-
-      const curr = getCurrentUser();
-      if (curr && curr.email === email) {
-        curr.tier = tier;
-        localStorage.setItem("bp_user", JSON.stringify(curr));
-      }
-
-      fetch(`${CONFIG.API_BASE_URL}/admin/student-tier`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json", "x-admin-key": CONFIG.ADMIN_PIN },
-        body: JSON.stringify({ email, tier })
-      }).catch(() => {});
-
-      loadAdminDashboard();
-    }
-  </script>
-</body>
-</html>
+          <td><span class="badge badge-${s.tier \vert{}\vert{} 'free'}">${(s.tier || 'free').toUpperCase()}</span></td>
+          <td>
+            <select onchange="changeStudentTier('${s.email}', this.value)" style="margin:0;padding:6px 10px;">
+              <option value="free" ${s.tier === 'free' ? 'selected' : ''}>Free (₹0)</option>
+              <option value="pro" ${s.tier === '
