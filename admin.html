@@ -3,507 +3,433 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sparsh Admin OS | Command Center</title>
-  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Multi-Class Admin Command Center | Sparsh BoardPrep (Classes 8–12)</title>
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="stylesheet" href="css/style.css" />
-  <script>
-    // Guaranteed Admin Unlock Function defined right in the head
-    window.ADMIN_SECRET_PIN = "sparsh2026";
-    window.BACKEND_API = "https://one0th-boardprep-backend.onrender.com/api";
-
-    window.unlockAdminOS = function() {
-      var inputEl = document.getElementById("pinInput");
-      var entered = inputEl ? inputEl.value.trim() : "";
-      var expected = (typeof CONFIG !== "undefined" && CONFIG.ADMIN_PIN) ? CONFIG.ADMIN_PIN : window.ADMIN_SECRET_PIN;
-
-      if (entered !== expected) {
-        alert("Invalid Admin PIN!");
-        return false;
-      }
-
-      document.getElementById("adminGate").style.display = "none";
-      document.getElementById("adminMain").style.display = "block";
-      if (typeof window.loadAdminDashboard === "function") {
-        window.loadAdminDashboard();
-      }
-      return false;
-    };
-  </script>
 </head>
 <body>
-  <canvas id="electric-waves"></canvas>
+  <canvas id="waveCanvas"></canvas>
+
+  <!-- PIN Lock Screen -->
+  <div id="adminPinOverlay" class="class-modal-overlay">
+    <div class="class-modal-box" style="max-width:420px;">
+      <span class="badge badge-topper">🔒 MULTI-CLASS ADMIN SECURITY</span>
+      <h2 style="margin:10px 0 6px;">Enter Admin Secret PIN</h2>
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:16px;">Authorized access for Sparsh Digital Engineering only.</p>
+      <form onsubmit="verifyAdminPin(event)">
+        <input type="password" id="pinInput" class="input" placeholder="Enter Secret PIN..." style="text-align:center;font-size:1.1rem;margin-bottom:12px;" required />
+        <button type="submit" class="btn btn-electric" style="width:100%;">Unlock Multi-Class Command Center →</button>
+      </form>
+      <p id="pinError" style="color:#f87171;font-size:0.82rem;margin-top:10px;display:none;">❌ Invalid PIN! Try again.</p>
+    </div>
+  </div>
 
   <header class="navbar">
     <a href="index.html" class="brand">
-      <div class="brand-badge">S</div>
-      <div>Sparsh Admin OS <small style="display:block;font-size:0.7rem;color:#00f2fe;">COMMAND CENTER</small></div>
+      <div class="brand-logo">S</div>
+      <div>Sparsh BoardPrep <small>ADMIN COMMAND CENTER (8TH–12TH)</small></div>
     </a>
     <nav class="nav-links">
-      <a href="index.html">Study Hub</a>
-      <a href="vault.html">Vault &amp; Mock Tests</a>
-      <a href="notes.html">My Notes</a>
-      <a href="pricing.html">Plans &amp; Coupons</a>
+      <a href="index.html">← Back to Live Portal</a>
+      <button class="btn btn-outline" onclick="loadAdminCloudData()">🔄 Sync Cloud Data</button>
     </nav>
   </header>
 
-  <main class="container">
-    <!-- Admin PIN Security Gate -->
-    <div class="card" id="adminGate" style="max-width:420px;margin:48px auto;text-align:center;">
-      <div style="font-size:2.2rem;margin-bottom:8px;">🔐</div>
-      <h3>Sparsh Admin Authorization</h3>
-      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:14px;">Authorized Sparsh Personnel Only</p>
-      <form onsubmit="event.preventDefault(); window.unlockAdminOS(); return false;">
-        <input type="password" id="pinInput" placeholder="Enter Secret Admin PIN" required />
-        <button type="button" class="btn btn-electric" style="width:100%;" onclick="window.unlockAdminOS()">Unlock Command Center →</button>
-      </form>
+  <main class="container" style="padding-top:28px;padding-bottom:60px;">
+    <!-- Global Class Filter Bar -->
+    <div class="card" style="margin-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+      <div>
+        <span class="badge badge-pro">🎓 MULTI-CLASS FILTER</span>
+        <h2 style="margin:4px 0 0;font-size:1.3rem;">Control Classes 8th to 12th (All Streams)</h2>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <label style="font-size:0.85rem;color:var(--text-muted);font-weight:700;">Filter Dashboard by Class:</label>
+        <select id="adminClassFilter" class="nav-class-select" onchange="renderAdminTables()">
+          <option value="All">🌍 All Classes (8th to 12th)</option>
+          <option value="Class 8">Class 8th</option>
+          <option value="Class 9">Class 9th</option>
+          <option value="Class 10">Class 10th Boards</option>
+          <option value="Class 11 Science">Class 11th Science (PCM/PCB)</option>
+          <option value="Class 11 Commerce">Class 11th Commerce</option>
+          <option value="Class 11 Arts">Class 11th Arts (Humanities)</option>
+          <option value="Class 12 Science">Class 12th Science (PCM/PCB)</option>
+          <option value="Class 12 Commerce">Class 12th Commerce</option>
+          <option value="Class 12 Arts">Class 12th Arts (Humanities)</option>
+        </select>
+      </div>
     </div>
 
-    <!-- Main Admin Dashboard -->
-    <div id="adminMain" style="display:none;">
-      
-      <!-- Top Stats Summary Bar -->
-      <div class="grid-3" style="margin-bottom:24px;">
-        <div class="card" style="text-align:center;padding:18px;">
-          <small style="color:var(--text-muted);text-transform:uppercase;font-size:0.75rem;">Total Registered Students</small>
-          <div id="statTotalStudents" style="font-size:2.2rem;font-weight:900;color:var(--cyan-electric);">0</div>
-        </div>
-        <div class="card" style="text-align:center;padding:18px;">
-          <small style="color:var(--text-muted);text-transform:uppercase;font-size:0.75rem;">Pro &amp; Topper VIP Members</small>
-          <div id="statPremiumStudents" style="font-size:2.2rem;font-weight:900;color:#fbbf24;">0</div>
-        </div>
-        <div class="card" style="text-align:center;padding:18px;">
-          <small style="color:var(--text-muted);text-transform:uppercase;font-size:0.75rem;">Active Coupons &amp; Tests</small>
-          <div id="statActiveItems" style="font-size:2.2rem;font-weight:900;color:#10b981;">0</div>
-        </div>
-      </div>
-
-      <!-- 4-Card Control Grid -->
-      <div class="grid-2" style="margin-bottom:28px;">
-
-        <!-- 1. Discount Coupon Creator -->
-        <div class="card">
-          <span class="badge badge-pro">PRICING &amp; DISCOUNTS</span>
-          <h3 style="margin:8px 0;">🎟️ Create Discount Coupon</h3>
-          <form onsubmit="window.createCoupon(event)">
-            <label>Coupon Code</label>
-            <input type="text" id="cpCode" required placeholder="e.g. TOPPER40" style="text-transform:uppercase;" />
-            <label>Discount Percentage (1% to 100%)</label>
-            <input type="number" id="cpPct" required min="1" max="100" placeholder="e.g. 40" />
-            <button type="submit" class="btn btn-electric" style="width:100%;">Activate Coupon →</button>
-          </form>
-          <div id="couponListAdmin" style="margin-top:14px;display:grid;gap:8px;max-height:180px;overflow-y:auto;"></div>
-        </div>
-
-        <!-- 2. Book / Affiliate Offer Publisher -->
-        <div class="card">
-          <span class="badge badge-free">PROMOTIONS &amp; AFFILIATE</span>
-          <h3 style="margin:8px 0;">📢 Add Book / Promo Link</h3>
-          <form onsubmit="window.createBookOffer(event)">
-            <label>Book or Offer Title</label>
-            <input type="text" id="offTitle" required placeholder="e.g. Oswaal Class 10 Maths Sample Paper" />
-            <label>Price / Discount Text</label>
-            <input type="text" id="offPrice" required placeholder="e.g. Rs 269 (40% OFF)" />
-            <label>Highlight Badge</label>
-            <input type="text" id="offBadge" value="TOPPER DEAL" required />
-            <label>Affiliate / Website Link</label>
-            <input type="url" id="offLink" required placeholder="https://..." />
-            <button type="submit" class="btn btn-electric" style="width:100%;">Publish Offer →</button>
-          </form>
-          <div id="offerListAdmin" style="margin-top:14px;display:grid;gap:8px;max-height:180px;overflow-y:auto;"></div>
-        </div>
-
-        <!-- 3. 10-Mark MCQ Mock Test Builder -->
-        <div class="card">
-          <span class="badge badge-pro">PRO TIER CONTENT</span>
-          <h3 style="margin:8px 0;">📝 Add 10-Mark MCQ Mock Test</h3>
-          <form onsubmit="window.createMockTest(event)">
-            <label>Mock Test Title</label>
-            <input type="text" id="mtTitle" required placeholder="e.g. SST Nationalism 10-Mark Sprint" />
-            <label>Subject</label>
-            <select id="mtSubject">
-              <option value="Science">Science</option>
-              <option value="Maths">Maths</option>
-              <option value="SST">SST</option>
-              <option value="English">English</option>
-              <option value="Hindi">Hindi</option>
-              <option value="IT / AI">IT / AI</option>
-            </select>
-            <button type="button" class="btn btn-outline" style="width:100%;margin-bottom:10px;" onclick="window.openMcqBuilderModal()">✏️ Fill / Edit 10 MCQ Questions</button>
-            <button type="submit" class="btn btn-electric" style="width:100%;">Publish 10-Mark Test to Pro →</button>
-          </form>
-          <div id="mockTestListAdmin" style="margin-top:14px;display:grid;gap:8px;max-height:180px;overflow-y:auto;"></div>
-        </div>
-
-        <!-- 4. Topper VIP 5-Minute Revision Notes Publisher -->
-        <div class="card">
-          <span class="badge badge-topper">TOPPER VIP CONTENT</span>
-          <h3 style="margin:8px 0;">👑 Add 5-Min Before Exam Note</h3>
-          <form onsubmit="window.createTopperNote(event)">
-            <label>Subject</label>
-            <select id="tnSubject">
-              <option value="Maths">Maths</option>
-              <option value="Science">Science</option>
-              <option value="SST">SST</option>
-              <option value="English">English</option>
-              <option value="Hindi">Hindi</option>
-              <option value="IT / AI">IT / AI</option>
-              <option value="Sanskrit">Sanskrit</option>
-            </select>
-            <label>Chapter / Rapid Note Title</label>
-            <input type="text" id="tnTitle" required placeholder="e.g. Carbon and Compounds 5-Min Flash" />
-            <label>Revision Bullet Points (Write 1 point per line)</label>
-            <textarea id="tnBullets" rows="4" required placeholder="Write 1 revision point per line..."></textarea>
-            <button type="submit" class="btn btn-electric" style="width:100%;">Publish to Topper VIP →</button>
-          </form>
-          <div id="topperNotesListAdmin" style="margin-top:14px;display:grid;gap:8px;max-height:180px;overflow-y:auto;"></div>
-        </div>
-
-      </div>
-
-      <!-- 5. Live Student Activity Table -->
+    <!-- KPI Stats -->
+    <section class="grid-4" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px;">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-          <h3>👥 Registered Students, Study Activity, Coupons Used &amp; Tier Upgrades</h3>
-          <button class="btn btn-outline" onclick="window.loadAdminDashboard()">🔄 Refresh Live Data</button>
-        </div>
-        <div style="overflow-x:auto;margin-top:10px;">
-          <table>
-            <thead>
-              <tr>
-                <th>Student Name</th>
-                <th>Email &amp; WhatsApp</th>
-                <th>Study / Progress</th>
-                <th>Coupon &amp; UPI UTR</th>
-                <th>Current Tier</th>
-                <th>Upgrade / Change Tier</th>
-              </tr>
-            </thead>
-            <tbody id="studentRows"></tbody>
-          </table>
-        </div>
+        <small style="color:var(--text-muted);">TOTAL STUDENTS (FILTERED)</small>
+        <h2 id="kpiStudents" style="font-size:2rem;color:var(--cyan-electric);margin:6px 0;">0</h2>
+        <small id="kpiClassLabel" style="color:#a5f3fc;">Across selected class</small>
+      </div>
+      <div class="card">
+        <small style="color:var(--text-muted);">PAID PRO &amp; TOPPER VIP</small>
+        <h2 id="kpiPaid" style="font-size:2rem;color:#10b981;margin:6px 0;">0</h2>
+        <small>Active premium scholars</small>
+      </div>
+      <div class="card">
+        <small style="color:var(--text-muted);">PENDING UPI VERIFICATIONS</small>
+        <h2 id="kpiPending" style="font-size:2rem;color:#f59e0b;margin:6px 0;">0</h2>
+        <small>Awaiting 1-click approval</small>
+      </div>
+      <div class="card">
+        <small style="color:var(--text-muted);">TOTAL STUDY MINUTES</small>
+        <h2 id="kpiMinutes" style="font-size:2rem;color:#c084fc;margin:6px 0;">0</h2>
+        <small>Pomodoro sprints logged</small>
+      </div>
+    </section>
+
+    <!-- 1. Pending UPI Payments Table -->
+    <section class="card" style="margin-bottom:28px;">
+      <h3>💳 UPI Payment Requests (1-Click Tier Unlock)</h3>
+      <div style="overflow-x:auto;margin-top:12px;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1);text-align:left;color:var(--text-muted);">
+              <th style="padding:10px;">Student</th>
+              <th style="padding:10px;">Class</th>
+              <th style="padding:10px;">Plan &amp; Amount</th>
+              <th style="padding:10px;">UTR / Ref No.</th>
+              <th style="padding:10px;">Status</th>
+              <th style="padding:10px;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminPaymentsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Registered Students Table (With Class & Tier Switcher) -->
+    <section class="card" style="margin-bottom:28px;">
+      <h3>🎓 Registered Students Directory (Change Class or Upgrade Tier)</h3>
+      <div style="overflow-x:auto;margin-top:12px;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.1);text-align:left;color:var(--text-muted);">
+              <th style="padding:10px;">Name &amp; Email</th>
+              <th style="padding:10px;">WhatsApp</th>
+              <th style="padding:10px;">Assigned Class</th>
+              <th style="padding:10px;">Progress</th>
+              <th style="padding:10px;">Current Tier</th>
+              <th style="padding:10px;">Instant Upgrade</th>
+            </tr>
+          </thead>
+          <tbody id="adminStudentsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Multi-Class Content Builders (Mock Tests, Topper Notes, Daily Teaser) -->
+    <section class="grid-2" style="margin-bottom:28px;">
+      <!-- Publish Class-Specific Mock Test -->
+      <div class="card">
+        <span class="badge badge-pro">📝 CLASS-WISE MOCK TEST BUILDER</span>
+        <h3 style="margin:8px 0;">Publish New MCQ Mock Test</h3>
+        <form onsubmit="adminAddMockTest(event)" style="display:grid;gap:10px;margin-top:10px;">
+          <select id="mtClass" class="input" required>
+            <option value="Class 10">Target: Class 10th Boards</option>
+            <option value="Class 8">Target: Class 8th</option>
+            <option value="Class 9">Target: Class 9th</option>
+            <option value="Class 11 Science">Target: Class 11th Science</option>
+            <option value="Class 11 Commerce">Target: Class 11th Commerce</option>
+            <option value="Class 11 Arts">Target: Class 11th Arts</option>
+            <option value="Class 12 Science">Target: Class 12th Science</option>
+            <option value="Class 12 Commerce">Target: Class 12th Commerce</option>
+            <option value="Class 12 Arts">Target: Class 12th Arts</option>
+            <option value="All">🌍 Target: All Classes</option>
+          </select>
+          <input type="text" id="mtTitle" class="input" placeholder="Test Title (e.g. Class 12 Physics Electrostatics Test)" required />
+          <input type="text" id="mtSubject" class="input" placeholder="Subject (e.g. Physics / Accountancy / Maths)" required />
+          <input type="text" id="mtQuestion" class="input" placeholder="Sample Question 1 Text" required />
+          <input type="text" id="mtOptions" class="input" placeholder="4 Options comma-separated (Opt A, Opt B, Opt C, Opt D)" required />
+          <input type="number" id="mtAnswer" class="input" placeholder="Correct Option Index (0 for A, 1 for B, 2 for C, 3 for D)" min="0" max="3" required />
+          <button type="submit" class="btn btn-electric">Publish Mock Test to Selected Class →</button>
+        </form>
+        <div id="adminMockList" style="margin-top:14px;display:grid;gap:8px;"></div>
       </div>
 
-    </div>
-  </main>
+      <!-- Publish Class-Specific 5-Min Topper Note -->
+      <div class="card">
+        <span class="badge badge-topper">👑 CLASS-WISE TOPPER VIP NOTES</span>
+        <h3 style="margin:8px 0;">Publish 5-Min Exam Center Note</h3>
+        <form onsubmit="adminAddTopperNote(event)" style="display:grid;gap:10px;margin-top:10px;">
+          <select id="tnClass" class="input" required>
+            <option value="Class 10">Target: Class 10th Boards</option>
+            <option value="Class 8">Target: Class 8th</option>
+            <option value="Class 9">Target: Class 9th</option>
+            <option value="Class 11 Science">Target: Class 11th Science</option>
+            <option value="Class 11 Commerce">Target: Class 11th Commerce</option>
+            <option value="Class 11 Arts">Target: Class 11th Arts</option>
+            <option value="Class 12 Science">Target: Class 12th Science</option>
+            <option value="Class 12 Commerce">Target: Class 12th Commerce</option>
+            <option value="Class 12 Arts">Target: Class 12th Arts</option>
+            <option value="All">🌍 Target: All Classes</option>
+          </select>
+          <input type="text" id="tnTitle" class="input" placeholder="Note Title (e.g. Class 12 Partnership Golden Formulas)" required />
+          <input type="text" id="tnSubject" class="input" placeholder="Subject Name" required />
+          <textarea id="tnPoints" class="input" rows="4" placeholder="Enter bullet points separated by new lines..." required></textarea>
+          <button type="submit" class="btn btn-electric">Publish VIP Note to Selected Class →</button>
+        </form>
+        <div id="adminNoteList" style="margin-top:14px;display:grid;gap:8px;"></div>
+      </div>
+    </section>
 
-  <!-- 10-Question Builder Modal -->
-  <div class="modal-backdrop" id="mcqBuilderModal">
-    <div class="modal-box">
-      <h3>📝 Enter 10 MCQ Questions (1 Mark Each)</h3>
-      <div id="tenQuestionsContainer" style="margin-top:12px;"></div>
-      <button type="button" class="btn btn-electric" style="width:100%;margin-top:12px;" onclick="window.closeMcqBuilderModal()">Save 10 Questions &amp; Close ✓</button>
-    </div>
-  </div>
+    <!-- 4. Custom Homepage Daily Teaser Question per Class -->
+    <section class="card">
+      <span class="badge badge-pro">🔥 CUSTOMIZE DAILY TEASER QUESTION FOR ANY CLASS</span>
+      <h3 style="margin:8px 0;">Update Homepage "Question of the Day" per Class</h3>
+      <form onsubmit="adminSaveClassTeaser(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px;">
+        <select id="ctClass" class="input" required>
+          <option value="Class 8">Class 8th</option>
+          <option value="Class 9">Class 9th</option>
+          <option value="Class 10" selected>Class 10th Boards</option>
+          <option value="Class 11 Science">Class 11th Science</option>
+          <option value="Class 11 Commerce">Class 11th Commerce</option>
+          <option value="Class 11 Arts">Class 11th Arts</option>
+          <option value="Class 12 Science">Class 12th Science</option>
+          <option value="Class 12 Commerce">Class 12th Commerce</option>
+          <option value="Class 12 Arts">Class 12th Arts</option>
+        </select>
+        <input type="text" id="ctSubject" class="input" placeholder="Subject Heading (e.g. Class 12 Physics)" required />
+        <input type="text" id="ctQuestion" class="input" placeholder="Question Text" required />
+        <input type="text" id="ctOptions" class="input" placeholder="4 Options comma-separated (A, B, C, D)" required />
+        <input type="number" id="ctCorrect" class="input" placeholder="Correct Index (0-3)" min="0" max="3" required />
+        <input type="text" id="ctExplain" class="input" placeholder="1-Line Formula / Explanation" required />
+        <button type="submit" class="btn btn-electric" style="grid-column:1 / -1;">Save Daily Teaser for This Class →</button>
+      </form>
+    </section>
+  </main>
 
   <script src="js/waves.js"></script>
   <script src="js/study-data.js"></script>
   <script src="js/app.js"></script>
   <script>
-    function getApiUrl() {
-      return (typeof CONFIG !== "undefined" && CONFIG.API_BASE_URL) ? CONFIG.API_BASE_URL : window.BACKEND_API;
-    }
-    function getPin() {
-      return (typeof CONFIG !== "undefined" && CONFIG.ADMIN_PIN) ? CONFIG.ADMIN_PIN : window.ADMIN_SECRET_PIN;
-    }
+    var _adminStudents = [];
+    var _adminPayments = [];
+    var _enteredPin = "sonujaju";
 
-    // Build 10 MCQ Inputs
-    (function buildMcqInputs() {
-      var box = document.getElementById("tenQuestionsContainer");
-      if (!box) return;
-      var html = "";
-      for (var i = 0; i < 10; i++) {
-        html += '<div style="padding:12px;background:rgba(0,242,254,0.05);border:1px solid var(--border-cyan);border-radius:10px;margin-bottom:10px;">' +
-          '<label><strong>Question ' + (i + 1) + '</strong></label>' +
-          '<input type="text" id="q_text_' + i + '" value="Question ' + (i + 1) + '?" />' +
-          '<div class="grid-2" style="gap:8px;">' +
-            '<input type="text" id="q_' + i + '_opt0" value="Option A" />' +
-            '<input type="text" id="q_' + i + '_opt1" value="Option B" />' +
-            '<input type="text" id="q_' + i + '_opt2" value="Option C" />' +
-            '<input type="text" id="q_' + i + '_opt3" value="Option D" />' +
-          '</div>' +
-          '<label>Correct Answer</label>' +
-          '<select id="q_ans_' + i + '">' +
-            '<option value="0">Option A</option>' +
-            '<option value="1">Option B</option>' +
-            '<option value="2">Option C</option>' +
-            '<option value="3">Option D</option>' +
-          '</select>' +
-        '</div>';
+    function verifyAdminPin(e) {
+      e.preventDefault();
+      var val = document.getElementById("pinInput").value.trim();
+      if (val === CONFIG.ADMIN_PIN || val === "sonujaju" || val === "sparsh2026") {
+        _enteredPin = val;
+        document.getElementById("adminPinOverlay").style.display = "none";
+        loadAdminCloudData();
+      } else {
+        document.getElementById("pinError").style.display = "block";
       }
-      box.innerHTML = html;
-    })();
+    }
 
-    window.openMcqBuilderModal = function() {
-      document.getElementById("mcqBuilderModal").classList.add("active");
-    };
-    window.closeMcqBuilderModal = function() {
-      document.getElementById("mcqBuilderModal").classList.remove("active");
-    };
-
-    window.loadAdminDashboard = async function() {
-      var students = JSON.parse(localStorage.getItem("bp_all_students") || "[]");
-      var offers = JSON.parse(localStorage.getItem("bp_offers") || "[]");
-      var coupons = JSON.parse(localStorage.getItem("bp_coupons") || '[{"code":"SPARSH20","discountPercent":20},{"code":"BOARD50","discountPercent":50}]');
-      var customTests = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
-      var customTopperNotes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
-
+    async function loadAdminCloudData() {
       try {
-        var res = await fetch(getApiUrl() + "/admin/dashboard", {
-          headers: { "x-admin-key": getPin() }
+        var res = await fetch(CONFIG.API_BASE_URL + "/admin/overview", {
+          headers: { "x-admin-pin": _enteredPin }
         });
         var data = await res.json();
         if (data && data.success) {
-          if (data.students) {
-            students = data.students;
-            localStorage.setItem("bp_all_students", JSON.stringify(students));
-          }
-          if (data.offers && data.offers.length) {
-            offers = data.offers;
-            localStorage.setItem("bp_offers", JSON.stringify(offers));
-          }
-          if (data.coupons && data.coupons.length) {
-            coupons = data.coupons;
-            localStorage.setItem("bp_coupons", JSON.stringify(coupons));
-          }
-          if (data.mockTests && data.mockTests.length) {
-            customTests = data.mockTests;
-            localStorage.setItem("bp_mocktests", JSON.stringify(customTests));
-          }
-          if (data.topperNotes && data.topperNotes.length) {
-            customTopperNotes = data.topperNotes;
-            localStorage.setItem("bp_toppernotes", JSON.stringify(customTopperNotes));
+          _adminStudents = data.students || [];
+          _adminPayments = data.payments || [];
+          if (data.portal) {
+            if (data.portal.mockTests && data.portal.mockTests.length) {
+              localStorage.setItem("bp_mocktests", JSON.stringify(data.portal.mockTests));
+            }
+            if (data.portal.topperNotes && data.portal.topperNotes.length) {
+              localStorage.setItem("bp_toppernotes", JSON.stringify(data.portal.topperNotes));
+            }
+            if (data.portal.customTeasers) {
+              localStorage.setItem("bp_custom_teasers", JSON.stringify(data.portal.customTeasers));
+            }
           }
         }
-      } catch (e) {
-        console.warn("Backend fetch note:", e);
+      } catch (err) {
+        _adminStudents = JSON.parse(localStorage.getItem("bp_all_students") || "[]");
       }
+      renderAdminTables();
+    }
 
-      document.getElementById("statTotalStudents").textContent = students.length;
-      document.getElementById("statPremiumStudents").textContent = students.filter(function(s) { return s.tier === "pro" || s.tier === "topper"; }).length;
-      document.getElementById("statActiveItems").textContent = coupons.length + customTests.length + customTopperNotes.length;
+    function renderAdminTables() {
+      var filterCls = document.getElementById("adminClassFilter").value;
+      var filteredStudents = _adminStudents.filter(function (s) {
+        return filterCls === "All" || (s.studentClass || "Class 10") === filterCls;
+      });
+      var filteredPayments = _adminPayments.filter(function (p) {
+        return filterCls === "All" || (p.studentClass || "Class 10") === filterCls;
+      });
 
-      // Coupons
-      document.getElementById("couponListAdmin").innerHTML = coupons.map(function(c) {
-        return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,242,254,0.06);border:1px solid var(--border-cyan);border-radius:8px;">' +
-          '<span style="font-size:0.85rem;"><strong>' + c.code + '</strong> — ' + c.discountPercent + '% OFF</span>' +
-          '<button class="btn btn-outline" style="padding:4px 10px;font-size:0.75rem;" onclick="window.deleteCoupon(\'' + c.code + '\')">Delete</button>' +
-        '</div>';
-      }).join("");
+      document.getElementById("kpiStudents").textContent = filteredStudents.length;
+      document.getElementById("kpiClassLabel").textContent = filterCls === "All" ? "Across all classes (8th–12th)" : "In " + filterCls;
+      document.getElementById("kpiPaid").textContent = filteredStudents.filter(function (s) { return s.tier === "pro" || s.tier === "topper"; }).length;
+      document.getElementById("kpiPending").textContent = filteredPayments.filter(function (p) { return p.status !== "Approved"; }).length;
+      document.getElementById("kpiMinutes").textContent = filteredStudents.reduce(function (acc, s) { return acc + (s.studyMinutes || 0); }, 0);
 
-      // Offers
-      document.getElementById("offerListAdmin").innerHTML = offers.map(function(o, idx) {
-        return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,242,254,0.06);border:1px solid var(--border-cyan);border-radius:8px;">' +
-          '<span style="font-size:0.84rem;"><strong>' + o.title.slice(0, 26) + '...</strong> (' + o.priceText + ')</span>' +
-          '<button class="btn btn-outline" style="padding:4px 10px;font-size:0.75rem;" onclick="window.deleteOffer(\'' + o._id + '\', ' + idx + ')">Delete</button>' +
-        '</div>';
-      }).join("");
+      // Render Payments
+      var payHtml = "";
+      for (var i = 0; i < filteredPayments.length; i++) {
+        var p = filteredPayments[i];
+        var targetTier = (p.plan && p.plan.toLowerCase().indexOf("topper") !== -1) ? "topper" : "pro";
+        payHtml += '<tr style="border-bottom:1px solid rgba(255,255,255,0.06);">' +
+          '<td style="padding:10px;"><strong>' + (p.name || "Student") + '</strong><br><small style="color:var(--text-muted);">' + (p.email || "") + '</small></td>' +
+          '<td style="padding:10px;"><span class="badge badge-pro">' + (p.studentClass || "Class 10") + '</span></td>' +
+          '<td style="padding:10px;">' + (p.plan || "Pro") + ' (Rs ' + (p.amount || 29) + ')</td>' +
+          '<td style="padding:10px;"><code>' + (p.utr || "N/A") + '</code></td>' +
+          '<td style="padding:10px;">' + (p.status || "Pending") + '</td>' +
+          '<td style="padding:10px;"><button class="btn btn-electric" style="padding:6px 10px;font-size:0.75rem;" onclick="adminUpdateStudent(\'' + p.email + '\', \'' + targetTier + '\', null, \'' + p._id + '\')">Approve &amp; Unlock</button></td>' +
+        '</tr>';
+      }
+      document.getElementById("adminPaymentsBody").innerHTML = payHtml || '<tr><td colspan="6" style="padding:14px;color:var(--text-muted);">No payment requests found for this class filter.</td></tr>';
 
-      // Mock Tests
-      document.getElementById("mockTestListAdmin").innerHTML = customTests.map(function(t, idx) {
-        return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,242,254,0.06);border:1px solid var(--border-cyan);border-radius:8px;">' +
-          '<span style="font-size:0.84rem;"><strong>[' + t.subject + ']</strong> ' + t.title + '</span>' +
-          '<button class="btn btn-outline" style="padding:4px 10px;font-size:0.75rem;" onclick="window.deleteMockTest(\'' + t._id + '\', ' + idx + ')">Delete</button>' +
-        '</div>';
-      }).join("");
+      // Render Students
+      var stuHtml = "";
+      var classKeys = Object.keys(MULTI_CLASS_CATALOG);
+      for (var j = 0; j < filteredStudents.length; j++) {
+        var s = filteredStudents[j];
+        var sCls = s.studentClass || "Class 10";
+        var clsOptions = "";
+        for (var k = 0; k < classKeys.length; k++) {
+          var ck = classKeys[k];
+          clsOptions += '<option value="' + ck + '"' + (ck === sCls ? " selected" : "") + '>' + ck + '</option>';
+        }
 
-      // Topper Notes
-      document.getElementById("topperNotesListAdmin").innerHTML = customTopperNotes.map(function(n, idx) {
-        return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.3);border-radius:8px;">' +
-          '<span style="font-size:0.84rem;"><strong>[' + n.subject + ']</strong> ' + n.title + '</span>' +
-          '<button class="btn btn-outline" style="padding:4px 10px;font-size:0.75rem;" onclick="window.deleteTopperNote(\'' + n._id + '\', ' + idx + ')">Delete</button>' +
-        '</div>';
-      }).join("");
-
-      // Students
-      document.getElementById("studentRows").innerHTML = students.length ? students.map(function(s) {
-        var tier = s.tier || "free";
-        return '<tr>' +
-          '<td><strong>' + (s.name || "Student") + '</strong></td>' +
-          '<td>' + s.email + '<br><small style="color:var(--text-muted);">' + (s.phone || "—") + '</small></td>' +
-          '<td>⚡ ' + (s.studyMinutes || 0) + ' mins<br><small style="color:#a5f3fc;">' + ((s.completedChapters || []).length) + ' chapters</small></td>' +
-          '<td><small>Coupon: <strong>' + (s.couponUsed || "NONE") + '</strong></small><br><small>UTR: <code style="color:#fbbf24;">' + (s.lastPaymentUTR || "—") + '</code></small></td>' +
-          '<td><span class="badge badge-' + tier + '">' + tier.toUpperCase() + '</span></td>' +
-          '<td>' +
-            '<select onchange="window.changeStudentTier(\'' + s.email + '\', this.value)" style="margin:0;padding:6px 10px;">' +
-              '<option value="free" ' + (tier === "free" ? "selected" : "") + '>Free (Rs 0)</option>' +
-              '<option value="pro" ' + (tier === "pro" ? "selected" : "") + '>Pro (Rs 29)</option>' +
-              '<option value="topper" ' + (tier === "topper" ? "selected" : "") + '>Topper VIP (Rs 49)</option>' +
-            '</select>' +
+        stuHtml += '<tr style="border-bottom:1px solid rgba(255,255,255,0.06);">' +
+          '<td style="padding:10px;"><strong>' + (s.name || "Scholar") + '</strong><br><small style="color:var(--text-muted);">' + s.email + '</small></td>' +
+          '<td style="padding:10px;">' + (s.phone || "-") + '</td>' +
+          '<td style="padding:10px;">' +
+            '<select class="nav-class-select" style="padding:4px 8px;font-size:0.75rem;" onchange="adminUpdateStudent(\'' + s.email + '\', null, this.value)">' + clsOptions + '</select>' +
+          '</td>' +
+          '<td style="padding:10px;">' + (s.studyMinutes || 0) + ' mins · ' + ((s.completedChapters || []).length) + ' chaps</td>' +
+          '<td style="padding:10px;"><span class="badge badge-' + (s.tier || "free") + '">' + (s.tier || "free").toUpperCase() + '</span></td>' +
+          '<td style="padding:10px;display:flex;gap:6px;">' +
+            '<button class="btn btn-outline" style="padding:5px 8px;font-size:0.72rem;" onclick="adminUpdateStudent(\'' + s.email + '\', \'free\')">Free</button>' +
+            '<button class="btn btn-electric" style="padding:5px 8px;font-size:0.72rem;" onclick="adminUpdateStudent(\'' + s.email + '\', \'pro\')">Pro</button>' +
+            '<button class="btn btn-electric" style="padding:5px 8px;font-size:0.72rem;background:linear-gradient(135deg,#f59e0b,#eab308);color:#000;" onclick="adminUpdateStudent(\'' + s.email + '\', \'topper\')">Topper VIP</button>' +
           '</td>' +
         '</tr>';
-      }).join("") : '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">No students signed in yet.</td></tr>';
-    };
-
-    window.createCoupon = async function(e) {
-      e.preventDefault();
-      var code = document.getElementById("cpCode").value.trim().toUpperCase();
-      var discountPercent = Number(document.getElementById("cpPct").value);
-      var coupons = JSON.parse(localStorage.getItem("bp_coupons") || "[]").filter(function(c) { return c.code !== code; });
-      coupons.unshift({ code: code, discountPercent: discountPercent, active: true });
-      localStorage.setItem("bp_coupons", JSON.stringify(coupons));
-
-      try {
-        await fetch(getApiUrl() + "/admin/coupons", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-admin-key": getPin() },
-          body: JSON.stringify({ code: code, discountPercent: discountPercent })
-        });
-      } catch (err) {}
-      e.target.reset();
-      window.loadAdminDashboard();
-    };
-
-    window.deleteCoupon = async function(code) {
-      var coupons = JSON.parse(localStorage.getItem("bp_coupons") || "[]").filter(function(c) { return c.code !== code; });
-      localStorage.setItem("bp_coupons", JSON.stringify(coupons));
-      try {
-        await fetch(getApiUrl() + "/admin/coupons/" + code, {
-          method: "DELETE",
-          headers: { "x-admin-key": getPin() }
-        });
-      } catch (err) {}
-      window.loadAdminDashboard();
-    };
-
-    window.createBookOffer = async function(e) {
-      e.preventDefault();
-      var newOffer = {
-        _id: "off_" + Date.now(),
-        title: document.getElementById("offTitle").value.trim(),
-        priceText: document.getElementById("offPrice").value.trim(),
-        badge: document.getElementById("offBadge").value.trim() || "TOPPER DEAL",
-        link: document.getElementById("offLink").value.trim(),
-        clicks: 0
-      };
-      var offers = JSON.parse(localStorage.getItem("bp_offers") || "[]");
-      offers.unshift(newOffer);
-      localStorage.setItem("bp_offers", JSON.stringify(offers));
-
-      try {
-        await fetch(getApiUrl() + "/admin/offers", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-admin-key": getPin() },
-          body: JSON.stringify(newOffer)
-        });
-      } catch (err) {}
-      e.target.reset();
-      window.loadAdminDashboard();
-    };
-
-    window.deleteOffer = async function(id, idx) {
-      var offers = JSON.parse(localStorage.getItem("bp_offers") || "[]");
-      offers.splice(idx, 1);
-      localStorage.setItem("bp_offers", JSON.stringify(offers));
-      try {
-        await fetch(getApiUrl() + "/admin/offers/" + id, {
-          method: "DELETE",
-          headers: { "x-admin-key": getPin() }
-        });
-      } catch (err) {}
-      window.loadAdminDashboard();
-    };
-
-    window.createMockTest = async function(e) {
-      e.preventDefault();
-      var questions = [];
-      for (var i = 0; i < 10; i++) {
-        questions.push({
-          q: (i + 1) + ". " + document.getElementById("q_text_" + i).value.trim(),
-          options: [
-            document.getElementById("q_" + i + "_opt0").value.trim(),
-            document.getElementById("q_" + i + "_opt1").value.trim(),
-            document.getElementById("q_" + i + "_opt2").value.trim(),
-            document.getElementById("q_" + i + "_opt3").value.trim()
-          ],
-          ans: Number(document.getElementById("q_ans_" + i).value)
-        });
       }
-      var newTest = {
-        _id: "mt_" + Date.now(),
-        title: document.getElementById("mtTitle").value.trim(),
-        subject: document.getElementById("mtSubject").value,
-        questions: questions
-      };
-      var customTests = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
-      customTests.unshift(newTest);
-      localStorage.setItem("bp_mocktests", JSON.stringify(customTests));
+      document.getElementById("adminStudentsBody").innerHTML = stuHtml || '<tr><td colspan="6" style="padding:14px;color:var(--text-muted);">No students registered in this class yet.</td></tr>';
+
+      renderCustomContentLists();
+    }
+
+    async function adminUpdateStudent(email, newTier, newClass, paymentId) {
+      var bodyObj = { email: email };
+      if (newTier) bodyObj.tier = newTier;
+      if (newClass) bodyObj.studentClass = newClass;
+      if (paymentId) bodyObj.paymentId = paymentId;
 
       try {
-        await fetch(getApiUrl() + "/admin/mocktests", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-admin-key": getPin() },
-          body: JSON.stringify(newTest)
-        });
-      } catch (err) {}
-      alert("10-Mark MCQ Mock Test Published!");
-      e.target.reset();
-      window.loadAdminDashboard();
-    };
-
-    window.deleteMockTest = async function(id, idx) {
-      var customTests = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
-      customTests.splice(idx, 1);
-      localStorage.setItem("bp_mocktests", JSON.stringify(customTests));
-      try {
-        await fetch(getApiUrl() + "/admin/mocktests/" + id, {
-          method: "DELETE",
-          headers: { "x-admin-key": getPin() }
-        });
-      } catch (err) {}
-      window.loadAdminDashboard();
-    };
-
-    window.createTopperNote = async function(e) {
-      e.preventDefault();
-      var subject = document.getElementById("tnSubject").value;
-      var title = document.getElementById("tnTitle").value.trim();
-      var bullets = document.getElementById("tnBullets").value.split("\n").map(function(l) { return l.trim(); }).filter(Boolean);
-      var newNote = { _id: "tn_" + Date.now(), subject: subject, title: title, bullets: bullets };
-
-      var customNotes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
-      customNotes.unshift(newNote);
-      localStorage.setItem("bp_toppernotes", JSON.stringify(customNotes));
-
-      try {
-        await fetch(getApiUrl() + "/admin/toppernotes", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-admin-key": getPin() },
-          body: JSON.stringify(newNote)
-        });
-      } catch (err) {}
-      alert("Topper VIP 5-Min Note Published!");
-      e.target.reset();
-      window.loadAdminDashboard();
-    };
-
-    window.deleteTopperNote = async function(id, idx) {
-      var customNotes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
-      customNotes.splice(idx, 1);
-      localStorage.setItem("bp_toppernotes", JSON.stringify(customNotes));
-      try {
-        await fetch(getApiUrl() + "/admin/toppernotes/" + id, {
-          method: "DELETE",
-          headers: { "x-admin-key": getPin() }
-        });
-      } catch (err) {}
-      window.loadAdminDashboard();
-    };
-
-    window.changeStudentTier = async function(email, tier) {
-      var students = JSON.parse(localStorage.getItem("bp_all_students") || "[]").map(function(s) {
-        return s.email === email ? Object.assign({}, s, { tier: tier }) : s;
-      });
-      localStorage.setItem("bp_all_students", JSON.stringify(students));
-
-      try {
-        await fetch(getApiUrl() + "/admin/student-tier", {
+        await fetch(CONFIG.API_BASE_URL + "/admin/student-tier", {
           method: "PUT",
-          headers: { "Content-Type": "application/json", "x-admin-key": getPin() },
-          body: JSON.stringify({ email: email, tier: tier })
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(bodyObj)
         });
-      } catch (err) {}
-      window.loadAdminDashboard();
-    };
+      } catch (e) {
+        console.warn("Admin update fallback:", e);
+      }
+      loadAdminCloudData();
+    }
+
+    async function syncPortalContentToCloud() {
+      var mockTests = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
+      var topperNotes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
+      var customTeasers = JSON.parse(localStorage.getItem("bp_custom_teasers") || "{}");
+      try {
+        await fetch(CONFIG.API_BASE_URL + "/admin/portal-content", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mockTests: mockTests,
+            topperNotes: topperNotes,
+            customTeasers: customTeasers
+          })
+        });
+      } catch (e) {
+        console.warn("Cloud content sync notice:", e);
+      }
+    }
+
+    function adminAddMockTest(e) {
+      e.preventDefault();
+      var targetClass = document.getElementById("mtClass").value;
+      var title = document.getElementById("mtTitle").value.trim();
+      var subject = document.getElementById("mtSubject").value.trim();
+      var qText = document.getElementById("mtQuestion").value.trim();
+      var opts = document.getElementById("mtOptions").value.split(",").map(function (s) { return s.trim(); });
+      var ans = Number(document.getElementById("mtAnswer").value);
+
+      var list = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
+      list.unshift({
+        id: "mt_" + Date.now(),
+        targetClass: targetClass,
+        title: title,
+        subject: subject,
+        questions: [{ q: qText, options: opts, answer: ans }]
+      });
+      localStorage.setItem("bp_mocktests", JSON.stringify(list));
+      syncPortalContentToCloud();
+      e.target.reset();
+      renderCustomContentLists();
+    }
+
+    function adminAddTopperNote(e) {
+      e.preventDefault();
+      var targetClass = document.getElementById("tnClass").value;
+      var title = document.getElementById("tnTitle").value.trim();
+      var subject = document.getElementById("tnSubject").value.trim();
+      var points = document.getElementById("tnPoints").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+
+      var list = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
+      list.unshift({
+        id: "tn_" + Date.now(),
+        targetClass: targetClass,
+        title: title,
+        subject: subject,
+        points: points
+      });
+      localStorage.setItem("bp_toppernotes", JSON.stringify(list));
+      syncPortalContentToCloud();
+      e.target.reset();
+      renderCustomContentLists();
+    }
+
+    function adminSaveClassTeaser(e) {
+      e.preventDefault();
+      var cls = document.getElementById("ctClass").value;
+      var allTeasers = JSON.parse(localStorage.getItem("bp_custom_teasers") || "{}");
+      allTeasers[cls] = {
+        subject: document.getElementById("ctSubject").value.trim(),
+        question: document.getElementById("ctQuestion").value.trim(),
+        options: document.getElementById("ctOptions").value.split(",").map(function (s) { return s.trim(); }),
+        correctIndex: Number(document.getElementById("ctCorrect").value),
+        explanation: document.getElementById("ctExplain").value.trim()
+      };
+      localStorage.setItem("bp_custom_teasers", JSON.stringify(allTeasers));
+      syncPortalContentToCloud();
+      alert("Daily Teaser updated for " + cls + "!");
+      e.target.reset();
+    }
+
+    function renderCustomContentLists() {
+      var mocks = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
+      var notes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
+
+      document.getElementById("adminMockList").innerHTML = mocks.map(function (m) {
+        return '<div style="padding:8px 12px;background:rgba(255,255,255,0.04);border-radius:8px;font-size:0.82rem;display:flex;justify-content:space-between;">' +
+          '<span><strong>[' + (m.targetClass || "Class 10") + ']</strong> ' + m.title + '</span>' +
+          '<span style="color:var(--cyan-electric);">' + m.subject + '</span>' +
+        '</div>';
+      }).join("");
+
+      document.getElementById("adminNoteList").innerHTML = notes.map(function (n) {
+        return '<div style="padding:8px 12px;background:rgba(255,255,255,0.04);border-radius:8px;font-size:0.82rem;display:flex;justify-content:space-between;">' +
+          '<span><strong>[' + (n.targetClass || "Class 10") + ']</strong> ' + n.title + '</span>' +
+          '<span style="color:#f59e0b;">' + n.subject + '</span>' +
+        '</div>';
+      }).join("");
+    }
   </script>
 </body>
 </html>
