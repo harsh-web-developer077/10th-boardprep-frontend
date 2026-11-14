@@ -10,7 +10,7 @@ const DEFAULT_OFFERS = [
   {
     _id: "off1",
     title: "Oswaal CBSE Class 10 Sample Question Papers (Maths + Science)",
-    priceText: "₹299 (35% OFF)",
+    priceText: "Rs 299 (35% OFF)",
     badge: "BESTSELLER",
     link: "https://www.amazon.in/s?k=oswaal+class+10+sample+paper",
     clicks: 48
@@ -18,7 +18,7 @@ const DEFAULT_OFFERS = [
   {
     _id: "off2",
     title: "Educart Class 10 All Subjects Final Revision Question Bank",
-    priceText: "₹249",
+    priceText: "Rs 249",
     badge: "TOPPER PICK",
     link: "https://www.amazon.in/s?k=educart+class+10",
     clicks: 33
@@ -219,7 +219,7 @@ function initLiveActivityTicker() {
   var tickerHTML = '<div class="live-ticker-wrap" id="liveActivityTicker">' +
     '<div class="live-ticker-track">' +
       userPersonalFeed +
-      '<span class="ticker-item">⚡ <strong>Aarav S. (Delhi)</strong> just unlocked <strong>Topper VIP (₹49)</strong></span>' +
+      '<span class="ticker-item">⚡ <strong>Aarav S. (Delhi)</strong> just unlocked <strong>Topper VIP (Rs 49)</strong></span>' +
       '<span class="ticker-item">🔥 <strong>Riya M.</strong> scored <strong>10/10</strong> in the Science Rapid MCQ Mock Test</span>' +
       '<span class="ticker-item">👑 <strong>Kabir V. (Jaipur)</strong> downloaded the <strong>Maths All-Formula Cheat Sheet PDF</strong></span>' +
       '<span class="ticker-item">🎟️ Use Coupon <strong>SPARSH20</strong> for an instant <strong>20% OFF</strong> on Pro &amp; Topper plans!</span>' +
@@ -327,4 +327,26 @@ window.checkDailyQuiz = function(btnEl, isCorrect) {
     btnEl.style.background = "rgba(16,185,129,0.2)";
     box.innerHTML = '<strong style="color:#10b981;">✅ Spot On! (+1 Mark)</strong>' +
       '<p style="font-size:0.84rem;margin:6px 0 10px;">Formula: P = 100 / f(cm) = 100 / 50 = +2.0 D.</p>' +
-      '<a href="pricing.html" class="btn btn-electric" style="width:100%;">Unlock Full 10-Mark Mock Tests &
+      '<a href="pricing.html" class="btn btn-electric" style="width:100%;">Unlock Full 10-Mark Mock Tests &amp; Cheat Sheets (Rs 29) →</a>';
+  } else {
+    btnEl.style.borderColor = "#ef4444";
+    btnEl.style.background = "rgba(239,68,68,0.2)";
+    box.innerHTML = '<strong style="color:#f87171;">❌ Close! Correct Answer is B (+2.0 D)</strong>' +
+      '<p style="font-size:0.84rem;margin:6px 0 10px;">Always convert cm to metres first: P = 100 / 50 = +2.0 D.</p>' +
+      '<a href="pricing.html" class="btn btn-electric" style="width:100%;">Master All Formulas with Pro Cheat Sheets (Rs 29) →</a>';
+  }
+  box.style.display = "block";
+};
+
+document.addEventListener("keydown", function(e) {
+  if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
+    window.location.href = "admin.html";
+  }
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+  updateNavbarUser();
+  initLiveActivityTicker();
+  initFloatingWhatsApp();
+  initViralConversionWidgets();
+});
