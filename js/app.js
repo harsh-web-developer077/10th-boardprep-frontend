@@ -219,8 +219,8 @@ function initLiveActivityTicker() {
   var tickerHTML = '<div class="live-ticker-wrap" id="liveActivityTicker">' +
     '<div class="live-ticker-track">' +
       userPersonalFeed +
-      '<span class="ticker-item">⚡ <strong>Aarav S. (Delhi)</strong> just unlocked <strong>Topper VIP (Rs 49)</strong></span>' +
-      '<span class="ticker-item">🔥 <strong>Riya M.</strong> scored <strong>10/10</strong> in the Science Rapid MCQ Mock Test</span>' +
+      '<span class="ticker-item">⚡ <strong>Harsh Jaju (Delhi)</strong> just unlocked <strong>Topper VIP (Rs 49)</strong></span>' +
+      '<span class="ticker-item">🔥 <strong>Mohit P.</strong> scored <strong>10/10</strong> in the Science Rapid MCQ Mock Test</span>' +
       '<span class="ticker-item">👑 <strong>Kabir V. (Jaipur)</strong> downloaded the <strong>Maths All-Formula Cheat Sheet PDF</strong></span>' +
       '<span class="ticker-item">🎟️ Use Coupon <strong>SPARSH20</strong> for an instant <strong>20% OFF</strong> on Pro &amp; Topper plans!</span>' +
       '<span class="ticker-item">⏱️ <strong>Diya K.</strong> just ticked off <strong>Ch 9: Light Reflection &amp; Refraction</strong></span>' +
@@ -233,7 +233,7 @@ function initLiveActivityTicker() {
 function initFloatingWhatsApp() {
   if (document.getElementById("waSupportBtn") || window.location.pathname.indexOf("admin.html") !== -1) return;
 
-  var adminWhatsAppNumber = "919876543210";
+  var adminWhatsAppNumber = "918302491321";
   var user = getCurrentUser();
   var studentInfo = user ? " (Name: " + user.name + ", Email: " + user.email + ")" : "";
   var prefilledMsg = encodeURIComponent("Hi Sparsh Team! I need help with Sparsh BoardPrep / Pro & Topper VIP activation" + studentInfo + ".");
@@ -256,8 +256,8 @@ function initViralConversionWidgets() {
 
   var user = getCurrentUser();
   var defaultLeaders = [
-    { name: "Aarav S. (Delhi)", mins: 325, chaps: 14, tier: "TOPPER" },
-    { name: "Riya M. (Jaipur)", mins: 275, chaps: 12, tier: "TOPPER" },
+    { name: "Harsh Jaju (Delhi)", mins: 325, chaps: 14, tier: "TOPPER" },
+    { name: "Mohit P. (Jaipur)", mins: 275, chaps: 12, tier: "TOPPER" },
     { name: "Kabir V. (Mumbai)", mins: 225, chaps: 10, tier: "PRO" },
     { name: "Diya K. (Lucknow)", mins: 175, chaps: 8, tier: "PRO" },
     { name: "Rohan P. (Pune)", mins: 150, chaps: 7, tier: "FREE" }
