@@ -59,10 +59,23 @@ function saveCurrentUser(user) {
 
 function updateNavbarUser() {
   const user = getCurrentUser();
-  const btn = document.getElementById("navUserBtn");
+  let btn = document.getElementById("navUserBtn");
+  const nav = document.querySelector(".nav-links");
+
+  if (!btn && nav && !window.location.pathname.includes("admin.html")) {
+    btn = document.createElement("button");
+    btn.id = "navUserBtn";
+    btn.className = "btn btn-electric";
+    btn.onclick = () => {
+      if (document.getElementById("loginModal")) openLoginModal();
+      else window.location.href = "index.html";
+    };
+    nav.appendChild(btn);
+  }
+
   if (!btn) return;
   if (user && user.name) {
-    btn.innerHTML = `⚡ ${user.name.split(" ")[0]} <span class="badge badge-${user.tier || "free"}">${(user.tier || "free").toUpperCase()}</span>`;
+    btn.innerHTML = `⚡ ${user.name.split(" ")[0]} <span class="badge badge-${user.tier \vert{}\vert{} "free"}">${(user.tier || "free").toUpperCase()}</span>`;
   } else {
     btn.innerHTML = `Sign In / Register`;
   }
@@ -91,48 +104,7 @@ async function syncUserToBackend(extraPayload = {}) {
 
 async function sendInstantEmail(subject, payloadObj) {
   try {
-    await fetch(`https://formsubmit.co/ajax/${CONFIG.ADMIN_EMAIL}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        _subject: subject,
-        _template: "table",
-        _captcha: "false",
-        ...payloadObj
-      })
-    });
-  } catch (e) {
-    console.warn("FormSubmit notice:", e);
-  }
-}
-
-async function handleStudentSignIn(e) {
-  e.preventDefault();
-  const name = document.getElementById("loginName").value.trim();
-  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-  const phone = document.getElementById("loginPhone").value.trim();
-
-  const existingChaps = JSON.parse(localStorage.getItem("bp_chapters") || "[]");
-  const existingDates = JSON.parse(localStorage.getItem("bp_examdates") || "{}");
-  const existingSubs = JSON.parse(localStorage.getItem("bp_subjects") || '["Maths","Science","SST","English","Hindi","IT_AI"]');
-
-  let userObj = {
-    name,
-    email,
-    phone,
-    tier: "free",
-    studyMinutes: 0,
-    pomodoroSessions: 0,
-    selectedSubjects: existingSubs,
-    completedChapters: existingChaps,
-    examDates: existingDates,
-    personalNotes: [],
-    mockScores: [],
-    lastActive: new Date().toISOString()
-  };
-
-  try {
-    const res = await fetch(`${CONFIG.API_BASE_URL}/auth/signin`, {
+    await fetch(`https://formsubmit.co/ajax/${CONFIG.ADMIN_EMAIL}`, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ _subject: subject, _template: "table", _captcha: "false", ...payloadObj }) }); } catch (e) { console.warn("FormSubmit notice:", e); } }  async function handleStudentSignIn(e) { e.preventDefault(); const name = document.getElementById("loginName").value.trim(); const email = document.getElementById("loginEmail").value.trim().toLowerCase(); const phone = document.getElementById("loginPhone").value.trim();  const existingChaps = JSON.parse(localStorage.getItem("bp_chapters") \vert{}\vert{} "[]"); const existingDates = JSON.parse(localStorage.getItem("bp_examdates") \vert{}\vert{} "{}"); const existingSubs = JSON.parse(localStorage.getItem("bp_subjects") \vert{}\vert{} '["Maths","Science","SST","English","Hindi","IT_AI"]');  let userObj = { name, email, phone, tier: "free", studyMinutes: 0, pomodoroSessions: 0, selectedSubjects: existingSubs, completedChapters: existingChaps, examDates: existingDates, personalNotes: [], mockScores: [], lastActive: new Date().toISOString() };  try { const res = await fetch(`${CONFIG.API_BASE_URL}/auth/signin`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, email, phone })
@@ -191,22 +163,14 @@ function getTopperNotes() {
   return [...custom, ...defaults];
 }
 
-// Secret Admin Shortcut: Ctrl + Shift + A
-document.addEventListener("keydown", (e) => {
-  if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
-    window.location.href = "admin.html";
-  }
-});
-
-document.addEventListener("DOMContentLoaded", updateNavbarUser);
-// Auto-Inject Live Student Activity Ticker Below Navbar
+// 1. Auto-Inject Live Student Activity Ticker Below Navbar
 function initLiveActivityTicker() {
   const navbar = document.querySelector(".navbar");
-  if (!navbar || document.getElementById("liveActivityTicker")) return;
+  if (!navbar || document.getElementById("liveActivityTicker") || window.location.pathname.includes("admin.html")) return;
 
   const user = getCurrentUser();
   const userPersonalFeed = user
-    ? `<span class="ticker-item"><span class="ticker-dot"></span>Welcome back, <strong>${user.name.split(" ")[0]}</strong>! Your current tier: <strong>${(user.tier || "free").toUpperCase()}</strong></span>`
+    ? `<span class="ticker-item"><span class="ticker-dot"></span>Welcome back, <strong>${user.name.split(" ")[0]}</strong>! Current Tier: <strong>${(user.tier || "free").toUpperCase()}</strong></span>`
     : `<span class="ticker-item"><span class="ticker-dot"></span><strong>48 Class 10th students</strong> completed a 25-min Pomodoro sprint today!</span>`;
 
   const tickerHTML = `
@@ -221,15 +185,19 @@ function initLiveActivityTicker() {
       </div>
     </div>
   `;
-// Auto-Inject Floating WhatsApp Help & Payment Verification Button
+
+  navbar.insertAdjacentHTML("afterend", tickerHTML);
+}
+
+// 2. Auto-Inject Floating WhatsApp Support Button
 function initFloatingWhatsApp() {
   if (document.getElementById("waSupportBtn") || window.location.pathname.includes("admin.html")) return;
 
-  const adminWhatsAppNumber = "918302491321"; // <-- Put your 10-digit WhatsApp number after 91
+  const adminWhatsAppNumber = "919876543210";
   const user = getCurrentUser();
-  const studentInfo = user ? ` (Name: ${user.name}, Email: ${user.email})` : "";
+  const studentInfo = user ? ` (Name: ${user.name}, Email:${user.email})` : "";
   const prefilledMsg = encodeURIComponent(
-    `Hi Sparsh Team! 👋 I need help with Sparsh BoardPrep 10th / Pro & Topper VIP activation${studentInfo}.`
+    `Hi Sparsh Team! 👋 I need help with Sparsh BoardPrep / Pro & Topper VIP activation${studentInfo}.`
   );
 
   const btn = document.createElement("a");
@@ -243,12 +211,7 @@ function initFloatingWhatsApp() {
   document.body.appendChild(btn);
 }
 
-document.addEventListener("DOMContentLoaded", initFloatingWhatsApp);
-  navbar.insertAdjacentHTML("afterend", tickerHTML);
-}
-
-document.addEventListener("DOMContentLoaded", initLiveActivityTicker);
-// Auto-Inject Daily Quiz Teaser & Live Top 5 Leaderboard on Study Hub (index.html)
+// 3. Auto-Inject Daily Quiz Teaser & Live Top 5 Leaderboard on Study Hub (index.html)
 function initViralConversionWidgets() {
   const isHomePage = window.location.pathname === "/" || window.location.pathname.endsWith("index.html");
   const mainContainer = document.querySelector("main.container") || document.querySelector("main");
@@ -284,7 +247,6 @@ function initViralConversionWidgets() {
   section.style.marginTop = "28px";
 
   section.innerHTML = `
-    <!-- 1. Daily Free Board Exam Question Teaser -->
     <div class="card">
       <span class="badge badge-pro">🔥 DAILY BOARD EXAM TEASER</span>
       <h3 style="margin:8px 0;">1-Click Question of the Day (Science)</h3>
@@ -292,22 +254,5 @@ function initViralConversionWidgets() {
         <strong>Q:</strong> Power of a convex lens of focal length <strong>50 cm</strong> is:
       </p>
       <div style="display:grid;gap:8px;" id="dailyQuizOptions">
-        <button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="checkDailyQuiz(this, false)">A) +0.5 Dioptre (D)</button>
-        <button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="checkDailyQuiz(this, true)">B) +2.0 Dioptre (D)</button>
-        <button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="checkDailyQuiz(this, false)">C) -2.0 Dioptre (D)</button>
-        <button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="checkDailyQuiz(this, false)">D) +50 Dioptre (D)</button>
-      </div>
-      <div id="dailyQuizFeedback" style="display:none;margin-top:14px;padding:12px;border-radius:10px;background:rgba(0,242,254,0.08);border:1px solid var(--border-cyan);"></div>
-    </div>
-
-    <!-- 2. Top 5 Weekly Scholars Leaderboard -->
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="badge badge-topper">🏆 LIVE INDIA LEADERBOARD</span>
-        <small style="color:var(--text-muted);font-size:0.75rem;">Updated Live</small>
-      </div>
-      <h3 style="margin:8px 0;">Top 5 Weekly Class 10th Scholars</h3>
-      <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;">
-        Run 25-min Pomodoro sprints &amp; tick chapters to climb the ranks!
-      </p>
-      <div style="display:grid;gap:8px;">
+        <button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="window.checkDailyQuiz(this, false)">A) +0.5 Dioptre (D)</button>
+        <button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="window.checkDaily
