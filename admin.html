@@ -3,22 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multi-Class Admin Command Center | Sparsh BoardPrep (Classes 8–12)</title>
+  <title>Thunderstorm Admin Command Center | Sparsh BoardPrep (Classes 8–12)</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    #thunderCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 15%, #0f172a 0%, #050814 70%, #02040a 100%);
+    }
+    .admin-tab-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(0, 242, 254, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+    }
+    .admin-tab-btn.active {
+      background: rgba(0, 242, 254, 0.2);
+      border-color: var(--cyan-electric);
+      color: #ffffff;
+    }
+    .q-queue-item {
+      padding: 8px 10px;
+      background: rgba(0, 242, 254, 0.06);
+      border: 1px solid rgba(0, 242, 254, 0.2);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .del-mini-btn {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-  <canvas id="waveCanvas"></canvas>
+  <!-- Thunderstorm & Lightning Canvas -->
+  <canvas id="thunderCanvas"></canvas>
 
   <!-- PIN Lock Screen -->
   <div id="adminPinOverlay" class="class-modal-overlay">
     <div class="class-modal-box" style="max-width:420px;">
-      <span class="badge badge-topper">🔒 MULTI-CLASS ADMIN SECURITY</span>
+      <span class="badge badge-topper">⚡ THUNDERSTORM ADMIN SECURITY</span>
       <h2 style="margin:10px 0 6px;">Enter Admin Secret PIN</h2>
       <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:16px;">Authorized access for Sparsh Digital Engineering only.</p>
       <form onsubmit="verifyAdminPin(event)">
         <input type="password" id="pinInput" class="input" placeholder="Enter Secret PIN..." style="text-align:center;font-size:1.1rem;margin-bottom:12px;" required />
-        <button type="submit" class="btn btn-electric" style="width:100%;">Unlock Multi-Class Command Center →</button>
+        <button type="submit" class="btn btn-electric" style="width:100%;">Unlock Command Center →</button>
       </form>
       <p id="pinError" style="color:#f87171;font-size:0.82rem;margin-top:10px;display:none;">❌ Invalid PIN! Try again.</p>
     </div>
@@ -27,75 +74,75 @@
   <header class="navbar">
     <a href="index.html" class="brand">
       <div class="brand-logo">S</div>
-      <div>Sparsh BoardPrep <small>ADMIN COMMAND CENTER (8TH–12TH)</small></div>
+      <div>Sparsh BoardPrep <small>⚡ THUNDERSTORM ADMIN OS (8TH–12TH)</small></div>
     </a>
     <nav class="nav-links">
-      <a href="index.html">← Back to Live Portal</a>
-      <button class="btn btn-outline" onclick="loadAdminCloudData()">🔄 Sync Cloud Data</button>
+      <a href="index.html">← Live Student Portal</a>
+      <button class="btn btn-electric" onclick="loadAdminCloudData()">🔄 Sync MongoDB Cloud</button>
     </nav>
   </header>
 
   <main class="container" style="padding-top:28px;padding-bottom:60px;">
-    <!-- Global Class Filter Bar -->
+    <!-- Global Class Filter & Quick Price Controller Bar -->
     <div class="card" style="margin-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
       <div>
-        <span class="badge badge-pro">🎓 MULTI-CLASS FILTER</span>
+        <span class="badge badge-pro">🎓 MULTI-CLASS COMMAND FILTER</span>
         <h2 style="margin:4px 0 0;font-size:1.3rem;">Control Classes 8th to 12th (All Streams)</h2>
       </div>
-      <div style="display:flex;gap:10px;align-items:center;">
-        <label style="font-size:0.85rem;color:var(--text-muted);font-weight:700;">Filter Dashboard by Class:</label>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:0.85rem;color:var(--text-muted);font-weight:700;">Filter View by Class:</label>
         <select id="adminClassFilter" class="nav-class-select" onchange="renderAdminTables()">
           <option value="All">🌍 All Classes (8th to 12th)</option>
-          <option value="Class 8">Class 8th</option>
-          <option value="Class 9">Class 9th</option>
-          <option value="Class 10">Class 10th Boards</option>
-          <option value="Class 11 Science">Class 11th Science (PCM/PCB)</option>
-          <option value="Class 11 Commerce">Class 11th Commerce</option>
-          <option value="Class 11 Arts">Class 11th Arts (Humanities)</option>
-          <option value="Class 12 Science">Class 12th Science (PCM/PCB)</option>
-          <option value="Class 12 Commerce">Class 12th Commerce</option>
-          <option value="Class 12 Arts">Class 12th Arts (Humanities)</option>
+          <option value="Class 8">Class 8th (Rs 19 / Rs 39)</option>
+          <option value="Class 9">Class 9th (Rs 19 / Rs 39)</option>
+          <option value="Class 10">Class 10th Boards (Rs 29 / Rs 49)</option>
+          <option value="Class 11 Science">Class 11th Science (Rs 39 / Rs 69)</option>
+          <option value="Class 11 Commerce">Class 11th Commerce (Rs 39 / Rs 69)</option>
+          <option value="Class 11 Arts">Class 11th Arts (Rs 39 / Rs 69)</option>
+          <option value="Class 12 Science">Class 12th Science (Rs 49 / Rs 89)</option>
+          <option value="Class 12 Commerce">Class 12th Commerce (Rs 49 / Rs 89)</option>
+          <option value="Class 12 Arts">Class 12th Arts (Rs 49 / Rs 89)</option>
         </select>
       </div>
     </div>
 
     <!-- KPI Stats -->
-    <section class="grid-4" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px;">
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px;">
       <div class="card">
-        <small style="color:var(--text-muted);">TOTAL STUDENTS (FILTERED)</small>
+        <small style="color:var(--text-muted);">STUDENTS IN VIEW</small>
         <h2 id="kpiStudents" style="font-size:2rem;color:var(--cyan-electric);margin:6px 0;">0</h2>
-        <small id="kpiClassLabel" style="color:#a5f3fc;">Across selected class</small>
+        <small id="kpiClassLabel" style="color:#a5f3fc;">Across selected filter</small>
       </div>
       <div class="card">
-        <small style="color:var(--text-muted);">PAID PRO &amp; TOPPER VIP</small>
+        <small style="color:var(--text-muted);">ACTIVE PAID MEMBERSHIPS</small>
         <h2 id="kpiPaid" style="font-size:2rem;color:#10b981;margin:6px 0;">0</h2>
-        <small>Active premium scholars</small>
+        <small>Class-specific Pro &amp; Topper VIP</small>
       </div>
       <div class="card">
-        <small style="color:var(--text-muted);">PENDING UPI VERIFICATIONS</small>
+        <small style="color:var(--text-muted);">PENDING UPI REQUESTS</small>
         <h2 id="kpiPending" style="font-size:2rem;color:#f59e0b;margin:6px 0;">0</h2>
-        <small>Awaiting 1-click approval</small>
+        <small>Awaiting 1-click unlock</small>
       </div>
       <div class="card">
-        <small style="color:var(--text-muted);">TOTAL STUDY MINUTES</small>
+        <small style="color:var(--text-muted);">STUDY MINUTES LOGGED</small>
         <h2 id="kpiMinutes" style="font-size:2rem;color:#c084fc;margin:6px 0;">0</h2>
-        <small>Pomodoro sprints logged</small>
+        <small>Pomodoro sprints completed</small>
       </div>
     </section>
 
-    <!-- 1. Pending UPI Payments Table -->
+    <!-- 1. Pending UPI Payments Table (Unlocks ONLY the Paid Class!) -->
     <section class="card" style="margin-bottom:28px;">
-      <h3>💳 UPI Payment Requests (1-Click Tier Unlock)</h3>
+      <h3>💳 UPI Payment Requests (Unlocks Membership Strictly for That Class)</h3>
       <div style="overflow-x:auto;margin-top:12px;">
-        <table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
           <thead>
             <tr style="border-bottom:1px solid rgba(255,255,255,0.1);text-align:left;color:var(--text-muted);">
               <th style="padding:10px;">Student</th>
-              <th style="padding:10px;">Class</th>
+              <th style="padding:10px;">Paid For Class</th>
               <th style="padding:10px;">Plan &amp; Amount</th>
               <th style="padding:10px;">UTR / Ref No.</th>
               <th style="padding:10px;">Status</th>
-              <th style="padding:10px;">Action</th>
+              <th style="padding:10px;">1-Click Class Unlock</th>
             </tr>
           </thead>
           <tbody id="adminPaymentsBody"></tbody>
@@ -103,19 +150,22 @@
       </div>
     </section>
 
-    <!-- 2. Registered Students Table (With Class & Tier Switcher) -->
+    <!-- 2. Registered Students Table (Per-Class Membership Control) -->
     <section class="card" style="margin-bottom:28px;">
-      <h3>🎓 Registered Students Directory (Change Class or Upgrade Tier)</h3>
+      <h3>🎓 Registered Students (Per-Class Membership &amp; Class Switcher)</h3>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">
+        Upgrading a student to Pro or Topper VIP below unlocks ONLY their currently assigned class. If they switch classes on the website, other classes remain Free unless unlocked separately.
+      </p>
       <div style="overflow-x:auto;margin-top:12px;">
-        <table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
           <thead>
             <tr style="border-bottom:1px solid rgba(255,255,255,0.1);text-align:left;color:var(--text-muted);">
               <th style="padding:10px;">Name &amp; Email</th>
               <th style="padding:10px;">WhatsApp</th>
-              <th style="padding:10px;">Assigned Class</th>
-              <th style="padding:10px;">Progress</th>
-              <th style="padding:10px;">Current Tier</th>
-              <th style="padding:10px;">Instant Upgrade</th>
+              <th style="padding:10px;">Active Class</th>
+              <th style="padding:10px;">Class Memberships Map</th>
+              <th style="padding:10px;">Active Class Tier</th>
+              <th style="padding:10px;">Unlock For Selected Class</th>
             </tr>
           </thead>
           <tbody id="adminStudentsBody"></tbody>
@@ -123,14 +173,21 @@
       </div>
     </section>
 
-    <!-- 3. Multi-Class Content Builders (Mock Tests, Topper Notes, Daily Teaser) -->
+    <!-- 3. 10-QUESTION MOCK TEST BUILDER + SAMPLE PAPER & PDF UPLOADER -->
     <section class="grid-2" style="margin-bottom:28px;">
-      <!-- Publish Class-Specific Mock Test -->
+      <!-- 10-Question Multi-Mode Mock Test Builder -->
       <div class="card">
-        <span class="badge badge-pro">📝 CLASS-WISE MOCK TEST BUILDER</span>
-        <h3 style="margin:8px 0;">Publish New MCQ Mock Test</h3>
-        <form onsubmit="adminAddMockTest(event)" style="display:grid;gap:10px;margin-top:10px;">
-          <select id="mtClass" class="input" required>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span class="badge badge-pro">📝 10-QUESTION MOCK TEST BUILDER</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="tabSingleBtn" class="admin-tab-btn active" onclick="switchMockMode('single')">➕ 1-by-1 Builder</button>
+            <button type="button" id="tabBulkBtn" class="admin-tab-btn" onclick="switchMockMode('bulk')">⚡ Bulk Paste (10 Qs)</button>
+          </div>
+        </div>
+        <h3 style="margin:8px 0;">Create Full 10-Mark MCQ Test</h3>
+
+        <div style="display:grid;gap:10px;margin-top:10px;">
+          <select id="mtClass" class="input">
             <option value="Class 10">Target: Class 10th Boards</option>
             <option value="Class 8">Target: Class 8th</option>
             <option value="Class 9">Target: Class 9th</option>
@@ -142,20 +199,77 @@
             <option value="Class 12 Arts">Target: Class 12th Arts</option>
             <option value="All">🌍 Target: All Classes</option>
           </select>
-          <input type="text" id="mtTitle" class="input" placeholder="Test Title (e.g. Class 12 Physics Electrostatics Test)" required />
-          <input type="text" id="mtSubject" class="input" placeholder="Subject (e.g. Physics / Accountancy / Maths)" required />
-          <input type="text" id="mtQuestion" class="input" placeholder="Sample Question 1 Text" required />
-          <input type="text" id="mtOptions" class="input" placeholder="4 Options comma-separated (Opt A, Opt B, Opt C, Opt D)" required />
-          <input type="number" id="mtAnswer" class="input" placeholder="Correct Option Index (0 for A, 1 for B, 2 for C, 3 for D)" min="0" max="3" required />
-          <button type="submit" class="btn btn-electric">Publish Mock Test to Selected Class →</button>
-        </form>
-        <div id="adminMockList" style="margin-top:14px;display:grid;gap:8px;"></div>
+          <input type="text" id="mtTitle" class="input" placeholder="Test Title (e.g. Class 12 Physics Electrostatics 10-MCQ Test)" />
+          <input type="text" id="mtSubject" class="input" placeholder="Subject (e.g. Physics / Accountancy / Science)" />
+
+          <!-- Mode A: 1-by-1 Question Queue Builder -->
+          <div id="mockSingleBox" style="background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;border:1px solid rgba(0,242,254,0.18);display:grid;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:0.82rem;color:var(--cyan-electric);" id="qQueueCounter">Questions Added: 0 / 10</strong>
+              <button type="button" class="del-mini-btn" onclick="clearQuestionQueue()">Clear Queue</button>
+            </div>
+            <input type="text" id="mtQuestion" class="input" placeholder="Enter Question Text..." />
+            <input type="text" id="mtOptions" class="input" placeholder="4 Options comma-separated: Option A, Option B, Option C, Option D" />
+            <input type="number" id="mtAnswer" class="input" placeholder="Correct Option Index (0 = A, 1 = B, 2 = C, 3 = D)" min="0" max="3" />
+            <button type="button" class="btn btn-outline" onclick="addQuestionToQueue()">➕ Add Question to Test Queue</button>
+            <div id="qQueuePreview" style="display:grid;gap:6px;max-height:150px;overflow-y:auto;"></div>
+          </div>
+
+          <!-- Mode B: 1-Click Bulk Paste (10 Questions at once) -->
+          <div id="mockBulkBox" style="display:none;background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;border:1px solid rgba(0,242,254,0.18);">
+            <small style="color:#a5f3fc;display:block;margin-bottom:6px;">
+              Paste up to 10 lines. Format per line:<br>
+              <code>Question Text | Opt A, Opt B, Opt C, Opt D | CorrectIndex(0-3)</code>
+            </small>
+            <textarea id="mtBulkText" class="input" rows="6" placeholder="Power of convex lens of f=50cm? | +0.5 D, +2.0 D, -2.0 D, +50 D | 1&#10;SI unit of electric charge? | Volt, Ampere, Coulomb, Ohm | 2"></textarea>
+          </div>
+
+          <button type="button" class="btn btn-electric" onclick="publishCompleteMockTest()">🚀 Publish Full Mock Test to Selected Class →</button>
+        </div>
+
+        <div id="adminMockList" style="margin-top:14px;display:grid;gap:8px;max-height:220px;overflow-y:auto;"></div>
       </div>
 
-      <!-- Publish Class-Specific 5-Min Topper Note -->
+      <!-- Sample Papers & Cheat Sheets (PDF Link + Printable Content) Uploader -->
       <div class="card">
-        <span class="badge badge-topper">👑 CLASS-WISE TOPPER VIP NOTES</span>
-        <h3 style="margin:8px 0;">Publish 5-Min Exam Center Note</h3>
+        <span class="badge badge-topper">📄 SAMPLE PAPERS &amp; CHEAT SHEETS UPLOADER</span>
+        <h3 style="margin:8px 0;">Upload Solved Sample Paper / Formula PDF</h3>
+        <form onsubmit="adminAddSamplePaper(event)" style="display:grid;gap:10px;margin-top:10px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <select id="spClass" class="input" required>
+              <option value="Class 10">Class 10th Boards</option>
+              <option value="Class 8">Class 8th</option>
+              <option value="Class 9">Class 9th</option>
+              <option value="Class 11 Science">Class 11th Science</option>
+              <option value="Class 11 Commerce">Class 11th Commerce</option>
+              <option value="Class 11 Arts">Class 11th Arts</option>
+              <option value="Class 12 Science">Class 12th Science</option>
+              <option value="Class 12 Commerce">Class 12th Commerce</option>
+              <option value="Class 12 Arts">Class 12th Arts</option>
+              <option value="All">🌍 All Classes</option>
+            </select>
+            <select id="spTier" class="input" required>
+              <option value="pro">⚡ Pro Cheat Sheet</option>
+              <option value="topper">👑 Topper VIP Sample Paper</option>
+              <option value="free">🎁 Free Sample Resource</option>
+            </select>
+          </div>
+          <input type="text" id="spTitle" class="input" placeholder="Title (e.g. CBSE Class 12 Physics Solved Sample Paper 2026)" required />
+          <input type="text" id="spSubject" class="input" placeholder="Subject (e.g. Physics / Accountancy / Maths)" required />
+          <input type="url" id="spPdfLink" class="input" placeholder="Google Drive / Direct PDF Link (https://...)" />
+          <textarea id="spContent" class="input" rows="3" placeholder="Optional: Printable Key Solutions / Formula Summary Text (shown inside Vault)..."></textarea>
+          <button type="submit" class="btn btn-electric">📤 Upload to Student Vault →</button>
+        </form>
+        <div id="adminSamplePaperList" style="margin-top:14px;display:grid;gap:8px;max-height:220px;overflow-y:auto;"></div>
+      </div>
+    </section>
+
+    <!-- 4. 5-Min Topper VIP Notes + Class-Wise Price Controller -->
+    <section class="grid-2" style="margin-bottom:28px;">
+      <!-- 5-Min Topper VIP Notes Builder -->
+      <div class="card">
+        <span class="badge badge-topper">👑 5-MIN EXAM CENTER VIP NOTES</span>
+        <h3 style="margin:8px 0;">Publish 5-Min Rapid Revision Note</h3>
         <form onsubmit="adminAddTopperNote(event)" style="display:grid;gap:10px;margin-top:10px;">
           <select id="tnClass" class="input" required>
             <option value="Class 10">Target: Class 10th Boards</option>
@@ -169,48 +283,189 @@
             <option value="Class 12 Arts">Target: Class 12th Arts</option>
             <option value="All">🌍 Target: All Classes</option>
           </select>
-          <input type="text" id="tnTitle" class="input" placeholder="Note Title (e.g. Class 12 Partnership Golden Formulas)" required />
+          <input type="text" id="tnTitle" class="input" placeholder="Note Title (e.g. Class 12 Organic Name Reactions Sheet)" required />
           <input type="text" id="tnSubject" class="input" placeholder="Subject Name" required />
           <textarea id="tnPoints" class="input" rows="4" placeholder="Enter bullet points separated by new lines..." required></textarea>
-          <button type="submit" class="btn btn-electric">Publish VIP Note to Selected Class →</button>
+          <button type="submit" class="btn btn-electric">Publish 5-Min VIP Note →</button>
         </form>
-        <div id="adminNoteList" style="margin-top:14px;display:grid;gap:8px;"></div>
+        <div id="adminNoteList" style="margin-top:14px;display:grid;gap:8px;max-height:180px;overflow-y:auto;"></div>
       </div>
-    </section>
 
-    <!-- 4. Custom Homepage Daily Teaser Question per Class -->
-    <section class="card">
-      <span class="badge badge-pro">🔥 CUSTOMIZE DAILY TEASER QUESTION FOR ANY CLASS</span>
-      <h3 style="margin:8px 0;">Update Homepage "Question of the Day" per Class</h3>
-      <form onsubmit="adminSaveClassTeaser(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px;">
-        <select id="ctClass" class="input" required>
-          <option value="Class 8">Class 8th</option>
-          <option value="Class 9">Class 9th</option>
-          <option value="Class 10" selected>Class 10th Boards</option>
-          <option value="Class 11 Science">Class 11th Science</option>
-          <option value="Class 11 Commerce">Class 11th Commerce</option>
-          <option value="Class 11 Arts">Class 11th Arts</option>
-          <option value="Class 12 Science">Class 12th Science</option>
-          <option value="Class 12 Commerce">Class 12th Commerce</option>
-          <option value="Class 12 Arts">Class 12th Arts</option>
-        </select>
-        <input type="text" id="ctSubject" class="input" placeholder="Subject Heading (e.g. Class 12 Physics)" required />
-        <input type="text" id="ctQuestion" class="input" placeholder="Question Text" required />
-        <input type="text" id="ctOptions" class="input" placeholder="4 Options comma-separated (A, B, C, D)" required />
-        <input type="number" id="ctCorrect" class="input" placeholder="Correct Index (0-3)" min="0" max="3" required />
-        <input type="text" id="ctExplain" class="input" placeholder="1-Line Formula / Explanation" required />
-        <button type="submit" class="btn btn-electric" style="grid-column:1 / -1;">Save Daily Teaser for This Class →</button>
-      </form>
+      <!-- Class-Wise Dynamic Price Editor & Daily Teaser Editor -->
+      <div class="card">
+        <span class="badge badge-pro">💰 CLASS-WISE PRICING &amp; DAILY TEASER</span>
+        <h3 style="margin:8px 0;">Update Pro &amp; Topper Prices per Class</h3>
+        <form onsubmit="adminSaveClassPricing(event)" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;">
+          <select id="prClass" class="input" style="grid-column:1 / -1;" required>
+            <option value="Class 8">Class 8th (Default: Rs 19 / Rs 39)</option>
+            <option value="Class 9">Class 9th (Default: Rs 19 / Rs 39)</option>
+            <option value="Class 10" selected>Class 10th (Default: Rs 29 / Rs 49)</option>
+            <option value="Class 11 Science">Class 11th Science (Default: Rs 39 / Rs 69)</option>
+            <option value="Class 11 Commerce">Class 11th Commerce (Default: Rs 39 / Rs 69)</option>
+            <option value="Class 11 Arts">Class 11th Arts (Default: Rs 39 / Rs 69)</option>
+            <option value="Class 12 Science">Class 12th Science (Default: Rs 49 / Rs 89)</option>
+            <option value="Class 12 Commerce">Class 12th Commerce (Default: Rs 49 / Rs 89)</option>
+            <option value="Class 12 Arts">Class 12th Arts (Default: Rs 49 / Rs 89)</option>
+          </select>
+          <input type="number" id="prPro" class="input" placeholder="Pro Price (Rs)" required />
+          <input type="number" id="prTopper" class="input" placeholder="Topper Price (Rs)" required />
+          <button type="submit" class="btn btn-electric">Save Price</button>
+        </form>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.08);margin:16px 0;" />
+
+        <h4 style="margin:0 0 8px;">🔥 Customize Homepage Daily MCQ Teaser</h4>
+        <form onsubmit="adminSaveClassTeaser(event)" style="display:grid;gap:8px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <select id="ctClass" class="input" required>
+              <option value="Class 8">Class 8th</option>
+              <option value="Class 9">Class 9th</option>
+              <option value="Class 10" selected>Class 10th Boards</option>
+              <option value="Class 11 Science">Class 11th Science</option>
+              <option value="Class 11 Commerce">Class 11th Commerce</option>
+              <option value="Class 11 Arts">Class 11th Arts</option>
+              <option value="Class 12 Science">Class 12th Science</option>
+              <option value="Class 12 Commerce">Class 12th Commerce</option>
+              <option value="Class 12 Arts">Class 12th Arts</option>
+            </select>
+            <input type="text" id="ctSubject" class="input" placeholder="Subject Heading" required />
+          </div>
+          <input type="text" id="ctQuestion" class="input" placeholder="Question Text" required />
+          <input type="text" id="ctOptions" class="input" placeholder="4 Options comma-separated (A, B, C, D)" required />
+          <div style="display:grid;grid-template-columns:110px 1fr;gap:8px;">
+            <input type="number" id="ctCorrect" class="input" placeholder="Ans (0-3)" min="0" max="3" required />
+            <input type="text" id="ctExplain" class="input" placeholder="1-Line Formula / Explanation" required />
+          </div>
+          <button type="submit" class="btn btn-outline">Update Class Teaser Question →</button>
+        </form>
+      </div>
     </section>
   </main>
 
-  <script src="js/waves.js"></script>
   <script src="js/study-data.js"></script>
   <script src="js/app.js"></script>
   <script>
+    // =========================================================
+    // 1. ELECTRIC THUNDERSTORM & LIGHTNING CANVAS ANIMATION
+    // =========================================================
+    (function initThunderstormCanvas() {
+      var canvas = document.getElementById("thunderCanvas");
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      var w = (canvas.width = window.innerWidth);
+      var h = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", function () {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      var raindrops = [];
+      for (var i = 0; i < 110; i++) {
+        raindrops.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          len: 12 + Math.random() * 18,
+          speed: 9 + Math.random() * 7,
+          alpha: 0.12 + Math.random() * 0.22
+        });
+      }
+
+      var bolts = [];
+      var flashAlpha = 0;
+
+      function spawnLightningBolt() {
+        var startX = w * (0.15 + Math.random() * 0.7);
+        var segments = [];
+        var currX = startX;
+        var currY = 0;
+        while (currY < h * (0.65 + Math.random() * 0.3)) {
+          var nextX = currX + (Math.random() - 0.5) * 65;
+          var nextY = currY + 18 + Math.random() * 28;
+          segments.push({ x1: currX, y1: currY, x2: nextX, y2: nextY });
+          currX = nextX;
+          currY = nextY;
+        }
+        bolts.push({
+          segments: segments,
+          alpha: 1,
+          color: Math.random() > 0.35 ? "#00f2fe" : "#c084fc"
+        });
+        flashAlpha = 0.16;
+      }
+
+      function animateStorm() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Ambient sky flash during lightning strike
+        if (flashAlpha > 0) {
+          ctx.fillStyle = "rgba(0, 242, 254, " + flashAlpha + ")";
+          ctx.fillRect(0, 0, w, h);
+          flashAlpha -= 0.012;
+        }
+
+        // Draw diagonal electric rain streaks
+        ctx.lineWidth = 1.2;
+        for (var i = 0; i < raindrops.length; i++) {
+          var r = raindrops[i];
+          ctx.strokeStyle = "rgba(165, 243, 252, " + r.alpha + ")";
+          ctx.beginPath();
+          ctx.moveTo(r.x, r.y);
+          ctx.lineTo(r.x - 3, r.y + r.len);
+          ctx.stroke();
+
+          r.y += r.speed;
+          r.x -= 1.5;
+          if (r.y > h) {
+            r.y = -20;
+            r.x = Math.random() * w;
+          }
+          if (r.x < 0) r.x = w;
+        }
+
+        // Randomly trigger lightning bolt
+        if (Math.random() < 0.018) {
+          spawnLightningBolt();
+        }
+
+        // Draw active lightning bolts
+        for (var b = bolts.length - 1; b >= 0; b--) {
+          var bolt = bolts[b];
+          ctx.save();
+          ctx.strokeStyle = bolt.color;
+          ctx.shadowColor = bolt.color;
+          ctx.shadowBlur = 18;
+          ctx.globalAlpha = bolt.alpha;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          for (var s = 0; s < bolt.segments.length; s++) {
+            var seg = bolt.segments[s];
+            ctx.moveTo(seg.x1, seg.y1);
+            ctx.lineTo(seg.x2, seg.y2);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          bolt.alpha -= 0.045;
+          if (bolt.alpha <= 0) {
+            bolts.splice(b, 1);
+          }
+        }
+
+        requestAnimationFrame(animateStorm);
+      }
+
+      animateStorm();
+    })();
+
+    // =========================================================
+    // 2. MULTI-CLASS ADMIN LOGIC (10-Q MOCKS, PAPERS, TIERS)
+    // =========================================================
     var _adminStudents = [];
     var _adminPayments = [];
     var _enteredPin = "sonujaju";
+    var _mockMode = "single";
+    var _questionQueue = [];
 
     function verifyAdminPin(e) {
       e.preventDefault();
@@ -234,14 +489,20 @@
           _adminStudents = data.students || [];
           _adminPayments = data.payments || [];
           if (data.portal) {
-            if (data.portal.mockTests && data.portal.mockTests.length) {
+            if (Array.isArray(data.portal.mockTests)) {
               localStorage.setItem("bp_mocktests", JSON.stringify(data.portal.mockTests));
             }
-            if (data.portal.topperNotes && data.portal.topperNotes.length) {
+            if (Array.isArray(data.portal.topperNotes)) {
               localStorage.setItem("bp_toppernotes", JSON.stringify(data.portal.topperNotes));
+            }
+            if (Array.isArray(data.portal.samplePapers)) {
+              localStorage.setItem("bp_samplepapers", JSON.stringify(data.portal.samplePapers));
             }
             if (data.portal.customTeasers) {
               localStorage.setItem("bp_custom_teasers", JSON.stringify(data.portal.customTeasers));
+            }
+            if (data.portal.classPricing) {
+              localStorage.setItem("bp_class_pricing", JSON.stringify(data.portal.classPricing));
             }
           }
         }
@@ -249,6 +510,28 @@
         _adminStudents = JSON.parse(localStorage.getItem("bp_all_students") || "[]");
       }
       renderAdminTables();
+    }
+
+    function getStudentTierForClass(stu, clsName) {
+      var target = clsName || stu.studentClass || "Class 10";
+      if (stu.classMemberships && stu.classMemberships[target]) {
+        return stu.classMemberships[target];
+      }
+      return "free";
+    }
+
+    function formatMembershipsBadges(stu) {
+      var map = stu.classMemberships || {};
+      var keys = Object.keys(map);
+      var nonFree = [];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        if (map[k] && map[k] !== "free") {
+          nonFree.push('<span class="badge badge-' + map[k] + '" style="margin:2px;font-size:0.65rem;">' + k + ": " + map[k].toUpperCase() + "</span>");
+        }
+      }
+      if (nonFree.length === 0) return '<small style="color:var(--text-muted);">All Classes Free</small>';
+      return nonFree.join(" ");
     }
 
     function renderAdminTables() {
@@ -262,7 +545,14 @@
 
       document.getElementById("kpiStudents").textContent = filteredStudents.length;
       document.getElementById("kpiClassLabel").textContent = filterCls === "All" ? "Across all classes (8th–12th)" : "In " + filterCls;
-      document.getElementById("kpiPaid").textContent = filteredStudents.filter(function (s) { return s.tier === "pro" || s.tier === "topper"; }).length;
+
+      var paidCount = filteredStudents.filter(function (s) {
+        var checkCls = filterCls === "All" ? (s.studentClass || "Class 10") : filterCls;
+        var t = getStudentTierForClass(s, checkCls);
+        return t === "pro" || t === "topper";
+      }).length;
+
+      document.getElementById("kpiPaid").textContent = paidCount;
       document.getElementById("kpiPending").textContent = filteredPayments.filter(function (p) { return p.status !== "Approved"; }).length;
       document.getElementById("kpiMinutes").textContent = filteredStudents.reduce(function (acc, s) { return acc + (s.studyMinutes || 0); }, 0);
 
@@ -270,14 +560,15 @@
       var payHtml = "";
       for (var i = 0; i < filteredPayments.length; i++) {
         var p = filteredPayments[i];
+        var paidCls = p.studentClass || "Class 10";
         var targetTier = (p.plan && p.plan.toLowerCase().indexOf("topper") !== -1) ? "topper" : "pro";
         payHtml += '<tr style="border-bottom:1px solid rgba(255,255,255,0.06);">' +
           '<td style="padding:10px;"><strong>' + (p.name || "Student") + '</strong><br><small style="color:var(--text-muted);">' + (p.email || "") + '</small></td>' +
-          '<td style="padding:10px;"><span class="badge badge-pro">' + (p.studentClass || "Class 10") + '</span></td>' +
+          '<td style="padding:10px;"><span class="badge badge-pro">' + paidCls + '</span></td>' +
           '<td style="padding:10px;">' + (p.plan || "Pro") + ' (Rs ' + (p.amount || 29) + ')</td>' +
           '<td style="padding:10px;"><code>' + (p.utr || "N/A") + '</code></td>' +
           '<td style="padding:10px;">' + (p.status || "Pending") + '</td>' +
-          '<td style="padding:10px;"><button class="btn btn-electric" style="padding:6px 10px;font-size:0.75rem;" onclick="adminUpdateStudent(\'' + p.email + '\', \'' + targetTier + '\', null, \'' + p._id + '\')">Approve &amp; Unlock</button></td>' +
+          '<td style="padding:10px;"><button class="btn btn-electric" style="padding:6px 10px;font-size:0.74rem;" onclick="adminUpdateStudent(\'' + p.email + '\', \'' + targetTier + '\', \'' + paidCls + '\', \'' + p._id + '\')">Approve for ' + paidCls + '</button></td>' +
         '</tr>';
       }
       document.getElementById("adminPaymentsBody").innerHTML = payHtml || '<tr><td colspan="6" style="padding:14px;color:var(--text-muted);">No payment requests found for this class filter.</td></tr>';
@@ -288,6 +579,7 @@
       for (var j = 0; j < filteredStudents.length; j++) {
         var s = filteredStudents[j];
         var sCls = s.studentClass || "Class 10";
+        var activeClassTier = getStudentTierForClass(s, sCls);
         var clsOptions = "";
         for (var k = 0; k < classKeys.length; k++) {
           var ck = classKeys[k];
@@ -298,14 +590,14 @@
           '<td style="padding:10px;"><strong>' + (s.name || "Scholar") + '</strong><br><small style="color:var(--text-muted);">' + s.email + '</small></td>' +
           '<td style="padding:10px;">' + (s.phone || "-") + '</td>' +
           '<td style="padding:10px;">' +
-            '<select class="nav-class-select" style="padding:4px 8px;font-size:0.75rem;" onchange="adminUpdateStudent(\'' + s.email + '\', null, this.value)">' + clsOptions + '</select>' +
+            '<select class="nav-class-select" style="padding:4px 8px;font-size:0.74rem;" onchange="adminSwitchStudentClass(\'' + s.email + '\', this.value)">' + clsOptions + '</select>' +
           '</td>' +
-          '<td style="padding:10px;">' + (s.studyMinutes || 0) + ' mins · ' + ((s.completedChapters || []).length) + ' chaps</td>' +
-          '<td style="padding:10px;"><span class="badge badge-' + (s.tier || "free") + '">' + (s.tier || "free").toUpperCase() + '</span></td>' +
-          '<td style="padding:10px;display:flex;gap:6px;">' +
-            '<button class="btn btn-outline" style="padding:5px 8px;font-size:0.72rem;" onclick="adminUpdateStudent(\'' + s.email + '\', \'free\')">Free</button>' +
-            '<button class="btn btn-electric" style="padding:5px 8px;font-size:0.72rem;" onclick="adminUpdateStudent(\'' + s.email + '\', \'pro\')">Pro</button>' +
-            '<button class="btn btn-electric" style="padding:5px 8px;font-size:0.72rem;background:linear-gradient(135deg,#f59e0b,#eab308);color:#000;" onclick="adminUpdateStudent(\'' + s.email + '\', \'topper\')">Topper VIP</button>' +
+          '<td style="padding:10px;">' + formatMembershipsBadges(s) + '</td>' +
+          '<td style="padding:10px;"><span class="badge badge-' + activeClassTier + '">' + sCls + ": " + activeClassTier.toUpperCase() + '</span></td>' +
+          '<td style="padding:10px;display:flex;gap:6px;flex-wrap:wrap;">' +
+            '<button class="btn btn-outline" style="padding:5px 8px;font-size:0.72rem;" onclick="adminUpdateStudent(\'' + s.email + '\', \'free\', \'' + sCls + '\')">Free</button>' +
+            '<button class="btn btn-electric" style="padding:5px 8px;font-size:0.72rem;" onclick="adminUpdateStudent(\'' + s.email + '\', \'pro\', \'' + sCls + '\')">Pro (' + sCls + ')</button>' +
+            '<button class="btn btn-electric" style="padding:5px 8px;font-size:0.72rem;background:linear-gradient(135deg,#f59e0b,#eab308);color:#000;" onclick="adminUpdateStudent(\'' + s.email + '\', \'topper\', \'' + sCls + '\')">Topper (' + sCls + ')</button>' +
           '</td>' +
         '</tr>';
       }
@@ -314,10 +606,21 @@
       renderCustomContentLists();
     }
 
-    async function adminUpdateStudent(email, newTier, newClass, paymentId) {
-      var bodyObj = { email: email };
-      if (newTier) bodyObj.tier = newTier;
-      if (newClass) bodyObj.studentClass = newClass;
+    async function adminSwitchStudentClass(email, newClass) {
+      try {
+        await fetch(CONFIG.API_BASE_URL + "/admin/student-tier", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, studentClass: newClass })
+        });
+      } catch (e) {
+        console.warn("Class switch error:", e);
+      }
+      loadAdminCloudData();
+    }
+
+    async function adminUpdateStudent(email, newTier, targetClass, paymentId) {
+      var bodyObj = { email: email, tier: newTier, targetClass: targetClass };
       if (paymentId) bodyObj.paymentId = paymentId;
 
       try {
@@ -327,7 +630,7 @@
           body: JSON.stringify(bodyObj)
         });
       } catch (e) {
-        console.warn("Admin update fallback:", e);
+        console.warn("Admin tier update fallback:", e);
       }
       loadAdminCloudData();
     }
@@ -335,7 +638,10 @@
     async function syncPortalContentToCloud() {
       var mockTests = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
       var topperNotes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
+      var samplePapers = JSON.parse(localStorage.getItem("bp_samplepapers") || "[]");
       var customTeasers = JSON.parse(localStorage.getItem("bp_custom_teasers") || "{}");
+      var classPricing = JSON.parse(localStorage.getItem("bp_class_pricing") || "{}");
+
       try {
         await fetch(CONFIG.API_BASE_URL + "/admin/portal-content", {
           method: "PUT",
@@ -343,7 +649,9 @@
           body: JSON.stringify({
             mockTests: mockTests,
             topperNotes: topperNotes,
-            customTeasers: customTeasers
+            samplePapers: samplePapers,
+            customTeasers: customTeasers,
+            classPricing: classPricing
           })
         });
       } catch (e) {
@@ -351,14 +659,112 @@
       }
     }
 
-    function adminAddMockTest(e) {
-      e.preventDefault();
+    // 10-Question Mock Test Queue Functions
+    function switchMockMode(mode) {
+      _mockMode = mode;
+      document.getElementById("tabSingleBtn").className = mode === "single" ? "admin-tab-btn active" : "admin-tab-btn";
+      document.getElementById("tabBulkBtn").className = mode === "bulk" ? "admin-tab-btn active" : "admin-tab-btn";
+      document.getElementById("mockSingleBox").style.display = mode === "single" ? "grid" : "none";
+      document.getElementById("mockBulkBox").style.display = mode === "bulk" ? "block" : "none";
+    }
+
+    function addQuestionToQueue() {
+      if (_questionQueue.length >= 10) {
+        alert("Maximum 10 questions reached for this mock test! Click Publish below.");
+        return;
+      }
+      var qText = document.getElementById("mtQuestion").value.trim();
+      var optsRaw = document.getElementById("mtOptions").value.trim();
+      var ansVal = document.getElementById("mtAnswer").value;
+
+      if (!qText || !optsRaw || ansVal === "") {
+        alert("Please fill Question Text, 4 comma-separated Options, and Correct Answer Index (0-3).");
+        return;
+      }
+
+      var opts = optsRaw.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+      if (opts.length < 2) {
+        alert("Please enter at least 2 options separated by commas.");
+        return;
+      }
+
+      _questionQueue.push({
+        q: qText,
+        options: opts,
+        answer: Number(ansVal)
+      });
+
+      document.getElementById("mtQuestion").value = "";
+      document.getElementById("mtOptions").value = "";
+      document.getElementById("mtAnswer").value = "";
+      renderQuestionQueue();
+    }
+
+    function removeQuestionFromQueue(idx) {
+      _questionQueue.splice(idx, 1);
+      renderQuestionQueue();
+    }
+
+    function clearQuestionQueue() {
+      _questionQueue = [];
+      renderQuestionQueue();
+    }
+
+    function renderQuestionQueue() {
+      document.getElementById("qQueueCounter").textContent = "Questions Added: " + _questionQueue.length + " / 10";
+      var html = "";
+      for (var i = 0; i < _questionQueue.length; i++) {
+        var item = _questionQueue[i];
+        html += '<div class="q-queue-item">' +
+          '<span><strong>Q' + (i + 1) + ':</strong> ' + item.q + ' <small style="color:var(--cyan-electric);">(Ans: ' + (item.options[item.answer] || item.answer) + ')</small></span>' +
+          '<button type="button" class="del-mini-btn" onclick="removeQuestionFromQueue(' + i + ')">✕</button>' +
+        '</div>';
+      }
+      document.getElementById("qQueuePreview").innerHTML = html;
+    }
+
+    function publishCompleteMockTest() {
       var targetClass = document.getElementById("mtClass").value;
       var title = document.getElementById("mtTitle").value.trim();
       var subject = document.getElementById("mtSubject").value.trim();
-      var qText = document.getElementById("mtQuestion").value.trim();
-      var opts = document.getElementById("mtOptions").value.split(",").map(function (s) { return s.trim(); });
-      var ans = Number(document.getElementById("mtAnswer").value);
+
+      if (!title || !subject) {
+        alert("Please enter Test Title and Subject first!");
+        return;
+      }
+
+      var finalQuestions = [];
+
+      if (_mockMode === "bulk") {
+        var rawLines = document.getElementById("mtBulkText").value.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+        for (var i = 0; i < rawLines.length; i++) {
+          var parts = rawLines[i].split("|").map(function (p) { return p.trim(); });
+          if (parts.length >= 3) {
+            var qStr = parts[0];
+            var optArr = parts[1].split(",").map(function (o) { return o.trim(); });
+            var ansIdx = Number(parts[2]) || 0;
+            finalQuestions.push({ q: qStr, options: optArr, answer: ansIdx });
+          }
+        }
+      } else {
+        finalQuestions = _questionQueue.slice();
+        // If admin typed a question in the inputs but forgot to click "+ Add Question", include it automatically
+        var pendingQ = document.getElementById("mtQuestion").value.trim();
+        var pendingOpts = document.getElementById("mtOptions").value.trim();
+        var pendingAns = document.getElementById("mtAnswer").value;
+        if (pendingQ && pendingOpts && pendingAns !== "") {
+          finalQuestions.push({
+            q: pendingQ,
+            options: pendingOpts.split(",").map(function (s) { return s.trim(); }),
+            answer: Number(pendingAns)
+          });
+        }
+      }
+
+      if (finalQuestions.length === 0) {
+        alert("Please add at least 1 question (up to 10 questions) before publishing!");
+        return;
+      }
 
       var list = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
       list.unshift({
@@ -366,14 +772,71 @@
         targetClass: targetClass,
         title: title,
         subject: subject,
-        questions: [{ q: qText, options: opts, answer: ans }]
+        questions: finalQuestions.slice(0, 10)
       });
+
       localStorage.setItem("bp_mocktests", JSON.stringify(list));
       syncPortalContentToCloud();
-      e.target.reset();
+
+      document.getElementById("mtTitle").value = "";
+      document.getElementById("mtSubject").value = "";
+      document.getElementById("mtQuestion").value = "";
+      document.getElementById("mtOptions").value = "";
+      document.getElementById("mtAnswer").value = "";
+      document.getElementById("mtBulkText").value = "";
+      clearQuestionQueue();
+      renderCustomContentLists();
+      alert("Published Mock Test (" + finalQuestions.length + " Questions) for " + targetClass + "!");
+    }
+
+    function deleteMockTest(id) {
+      var list = JSON.parse(localStorage.getItem("bp_mocktests") || "[]").filter(function (m) { return m.id !== id; });
+      localStorage.setItem("bp_mocktests", JSON.stringify(list));
+      syncPortalContentToCloud();
       renderCustomContentLists();
     }
 
+    // Sample Papers & Cheat Sheets Uploader Functions
+    function adminAddSamplePaper(e) {
+      e.preventDefault();
+      var targetClass = document.getElementById("spClass").value;
+      var requiredTier = document.getElementById("spTier").value;
+      var title = document.getElementById("spTitle").value.trim();
+      var subject = document.getElementById("spSubject").value.trim();
+      var pdfLink = document.getElementById("spPdfLink").value.trim();
+      var content = document.getElementById("spContent").value.trim();
+
+      if (!pdfLink && !content) {
+        alert("Please provide either a PDF Link or Printable Summary Content!");
+        return;
+      }
+
+      var list = JSON.parse(localStorage.getItem("bp_samplepapers") || "[]");
+      list.unshift({
+        id: "sp_" + Date.now(),
+        targetClass: targetClass,
+        requiredTier: requiredTier,
+        title: title,
+        subject: subject,
+        pdfLink: pdfLink,
+        content: content
+      });
+
+      localStorage.setItem("bp_samplepapers", JSON.stringify(list));
+      syncPortalContentToCloud();
+      e.target.reset();
+      renderCustomContentLists();
+      alert("Uploaded '" + title + "' to " + targetClass + " Vault!");
+    }
+
+    function deleteSamplePaper(id) {
+      var list = JSON.parse(localStorage.getItem("bp_samplepapers") || "[]").filter(function (s) { return s.id !== id; });
+      localStorage.setItem("bp_samplepapers", JSON.stringify(list));
+      syncPortalContentToCloud();
+      renderCustomContentLists();
+    }
+
+    // Topper 5-Min Notes Functions
     function adminAddTopperNote(e) {
       e.preventDefault();
       var targetClass = document.getElementById("tnClass").value;
@@ -395,6 +858,29 @@
       renderCustomContentLists();
     }
 
+    function deleteTopperNote(id) {
+      var list = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]").filter(function (n) { return n.id !== id; });
+      localStorage.setItem("bp_toppernotes", JSON.stringify(list));
+      syncPortalContentToCloud();
+      renderCustomContentLists();
+    }
+
+    // Save Custom Class Pricing
+    function adminSaveClassPricing(e) {
+      e.preventDefault();
+      var cls = document.getElementById("prClass").value;
+      var proPrice = Number(document.getElementById("prPro").value);
+      var topperPrice = Number(document.getElementById("prTopper").value);
+
+      var map = JSON.parse(localStorage.getItem("bp_class_pricing") || "{}");
+      map[cls] = { pro: proPrice, topper: topperPrice };
+      localStorage.setItem("bp_class_pricing", JSON.stringify(map));
+      syncPortalContentToCloud();
+      alert("Updated " + cls + " Pricing: Pro = Rs " + proPrice + ", Topper VIP = Rs " + topperPrice);
+      e.target.reset();
+    }
+
+    // Save Custom Daily Teaser per Class
     function adminSaveClassTeaser(e) {
       e.preventDefault();
       var cls = document.getElementById("ctClass").value;
@@ -415,18 +901,27 @@
     function renderCustomContentLists() {
       var mocks = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
       var notes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
+      var papers = JSON.parse(localStorage.getItem("bp_samplepapers") || "[]");
 
       document.getElementById("adminMockList").innerHTML = mocks.map(function (m) {
-        return '<div style="padding:8px 12px;background:rgba(255,255,255,0.04);border-radius:8px;font-size:0.82rem;display:flex;justify-content:space-between;">' +
-          '<span><strong>[' + (m.targetClass || "Class 10") + ']</strong> ' + m.title + '</span>' +
-          '<span style="color:var(--cyan-electric);">' + m.subject + '</span>' +
+        var qCount = (m.questions && m.questions.length) ? m.questions.length : 1;
+        return '<div class="q-queue-item">' +
+          '<span><strong>[' + (m.targetClass || "Class 10") + ']</strong> ' + m.title + ' <small style="color:var(--cyan-electric);">(' + qCount + ' Qs · ' + m.subject + ')</small></span>' +
+          '<button class="del-mini-btn" onclick="deleteMockTest(\'' + m.id + '\')">Delete</button>' +
+        '</div>';
+      }).join("");
+
+      document.getElementById("adminSamplePaperList").innerHTML = papers.map(function (sp) {
+        return '<div class="q-queue-item">' +
+          '<span><strong>[' + (sp.targetClass || "Class 10") + ' · ' + (sp.requiredTier || "pro").toUpperCase() + ']</strong> ' + sp.title + '</span>' +
+          '<button class="del-mini-btn" onclick="deleteSamplePaper(\'' + sp.id + '\')">Delete</button>' +
         '</div>';
       }).join("");
 
       document.getElementById("adminNoteList").innerHTML = notes.map(function (n) {
-        return '<div style="padding:8px 12px;background:rgba(255,255,255,0.04);border-radius:8px;font-size:0.82rem;display:flex;justify-content:space-between;">' +
-          '<span><strong>[' + (n.targetClass || "Class 10") + ']</strong> ' + n.title + '</span>' +
-          '<span style="color:#f59e0b;">' + n.subject + '</span>' +
+        return '<div class="q-queue-item">' +
+          '<span><strong>[' + (n.targetClass || "Class 10") + ']</strong> ' + n.title + ' <small style="color:#f59e0b;">(' + n.subject + ')</small></span>' +
+          '<button class="del-mini-btn" onclick="deleteTopperNote(\'' + n.id + '\')">Delete</button>' +
         '</div>';
       }).join("");
     }
