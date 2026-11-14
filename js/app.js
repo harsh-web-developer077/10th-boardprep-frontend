@@ -199,3 +199,30 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.addEventListener("DOMContentLoaded", updateNavbarUser);
+// Auto-Inject Live Student Activity Ticker Below Navbar
+function initLiveActivityTicker() {
+  const navbar = document.querySelector(".navbar");
+  if (!navbar || document.getElementById("liveActivityTicker")) return;
+
+  const user = getCurrentUser();
+  const userPersonalFeed = user
+    ? `<span class="ticker-item"><span class="ticker-dot"></span>Welcome back, <strong>${user.name.split(" ")[0]}</strong>! Your current tier: <strong>${(user.tier || "free").toUpperCase()}</strong></span>`
+    : `<span class="ticker-item"><span class="ticker-dot"></span><strong>48 Class 10th students</strong> completed a 25-min Pomodoro sprint today!</span>`;
+
+  const tickerHTML = `
+    <div class="live-ticker-wrap" id="liveActivityTicker">
+      <div class="live-ticker-track">
+        ${userPersonalFeed}
+        <span class="ticker-item">⚡ <strong>Aarav S. (Delhi)</strong> just unlocked <strong>Topper VIP (₹49)</strong></span>
+        <span class="ticker-item">🔥 <strong>Riya M.</strong> scored <strong>10/10</strong> in the Science Rapid MCQ Mock Test</span>
+        <span class="ticker-item">👑 <strong>Kabir V. (Jaipur)</strong> downloaded the <strong>Maths All-Formula Cheat Sheet PDF</strong></span>
+        <span class="ticker-item">🎟️ Use Coupon <strong>SPARSH20</strong> for an instant <strong>20% OFF</strong> on Pro &amp; Topper plans!</span>
+        <span class="ticker-item">⏱️ <strong>Diya K.</strong> just ticked off <strong>Ch 9: Light Reflection &amp; Refraction</strong></span>
+      </div>
+    </div>
+  `;
+
+  navbar.insertAdjacentHTML("afterend", tickerHTML);
+}
+
+document.addEventListener("DOMContentLoaded", initLiveActivityTicker);
