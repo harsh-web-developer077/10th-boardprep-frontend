@@ -598,4 +598,308 @@ function showDatabaseClassModal(forceOpen, preselectedClass) {
         '<input type="email" id="obEmail" class="input" placeholder="Your Email ID *" value="' + prefillEmail + '" required />' +
         '<input type="tel" id="obPhone" class="input" placeholder="WhatsApp Number *" value="' + prefillPhone + '" required />' +
       '</div>' +
-      '<button type="submit" id="obSubmitBtn" class="btn btn-electric" style="width:100%;margin-top:12px;padding:12px;font-size:0.9
+      '<button type="submit" id="obSubmitBtn" class="btn btn-electric" style="width:100%;margin-top:12px;padding:12px;font-size:0.95rem;">Save Class to Database &amp; Open My Study Hub →</button>' +
+    '</form>' +
+  '</div>';
+
+  document.body.appendChild(overlay);
+
+  var form = document.getElementById("onboardingDbForm");
+  form.onsubmit = async function (ev) {
+    ev.preventDefault();
+    var btn = document.getElementById("obSubmitBtn");
+    btn.textContent = "Syncing with MongoDB Cloud...";
+    btn.disabled = true;
+
+    var nameVal = document.getElementById("obName").value.trim();
+    var emailVal = document.getElementById("obEmail").value.trim().toLowerCase();
+    var phoneVal = document.getElementById("obPhone").value.trim();
+    var chosenCfg = MULTI_CLASS_CATALOG[_pickedOnboardingClass] || MULTI_CLASS_CATALOG["Class 10"];
+
+    var newProfile = {
+      name: nameVal,
+      email: emailVal,
+      phone: phoneVal,
+      studentClass: _pickedOnboardingClass,
+      tier: (u && u.tier) ? u.tier : "free",
+      studyMinutes: (u && u.studyMinutes) ? u.studyMinutes : 0,
+      pomodoroSessions: (u && u.pomodoroSessions) ? u.pomodoroSessions : 0,
+      selectedSubjects: chosenCfg.defaultSubs,
+      completedChapters: (u && u.completedChapters) ? u.completedChapters : [],
+      examDates: (u && u.examDates) ? u.examDates : {},
+      personalNotes: (u && u.personalNotes) ? u.personalNotes : [],
+      mockScores: (u && u.mockScores) ? u.mockScores : []
+    };
+
+    try {
+      var res = await fetch(CONFIG.API_BASE_URL + "/auth/signin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: nameVal,
+          email: emailVal,
+          phone: phoneVal,
+          studentClass: _pickedOnboardingClass,
+          selectedSubjects: chosenCfg.defaultSubs
+        })
+      });
+      var data = await res.json();
+      if (data && data.success && data.student) {
+        newProfile = data.student;
+        newProfile.studentClass = _pickedOnboardingClass;
+        newProfile.selectedSubjects = chosenCfg.defaultSubs;
+        await fetch(CONFIG.API_BASE_URL + "/student/sync", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: emailVal,
+            studentClass: _pickedOnboardingClass,
+            selectedSubjects: chosenCfg.defaultSubs
+          })
+        });
+      }
+    } catch (err) {
+      console.warn("Saved with fallback:", err);
+    }
+
+    localStorage.setItem("bp_subjects", JSON.stringify(chosenCfg.defaultSubs));
+    saveCurrentUser(newProfile);
+
+    sendInstantEmail("Class Selected (" + _pickedOnboardingClass + "): " + nameVal, {
+      Student_Name: nameVal,
+      Class_And_Stream: _pickedOnboardingClass,
+      Email: emailVal,
+      WhatsApp: phoneVal,
+      Time: new Date().toLocaleString()
+    });
+
+    location.reload();
+  };
+}
+
+window.pickClassTile = function (btnEl, classKey) {
+  _pickedOnboardingClass = classKey;
+  var all = document.querySelectorAll("#onboardingClassGrid .class-option-btn");
+  for (var i = 0; i < all.length; i++) {
+    all[i].classList.remove("active-class-choice");
+  }
+  btnEl.classList.add("active-class-choice");
+  var ind = document.getElementById("selectedClassIndicator");
+  if (ind && MULTI_CLASS_CATALOG[classKey]) {
+    ind.textContent = "Selected: " + MULTI_CLASS_CATALOG[classKey].label + " (" + MULTI_CLASS_CATALOG[classKey].streamTag + ")";
+  }
+};
+
+function openLoginModal() {
+  var m = document.getElementById("loginModal");
+  if (m) m.classList.add("active");
+  else showDatabaseClassModal(true);
+}
+
+function closeLoginModal() {
+  var m = document.getElementById("loginModal");
+  if (m) m.classList.remove("active");
+}
+
+function getActiveCoupons() {
+  return JSON.parse(localStorage.getItem("bp_coupons") || "null") || DEFAULT_COUPONS;
+}
+
+// Filters Mock Tests by the Student's Selected Class (or All Classes)
+function getMockTests() {
+  var currentClass = getSelectedStudentClass() || "Class 10";
+  var custom = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
+  var defaults = (typeof STUDY_DATA !== "undefined" && STUDY_DATA.defaultMockTests) ? STUDY_DATA.defaultMockTests : [];
+  var combined = custom.concat(defaults);
+  return combined.filter(function (t) {
+    return !t.targetClass || t.targetClass === "All" || t.targetClass === currentClass;
+  });
+}
+
+// Filters Topper VIP Notes by the Student's Selected Class (or All Classes)
+function getTopperNotes() {
+  var currentClass = getSelectedStudentClass() || "Class 10";
+  var custom = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
+  var defaults = (typeof STUDY_DATA !== "undefined" && STUDY_DATA.fiveMinNotes) ? STUDY_DATA.fiveMinNotes : [];
+  var combined = custom.concat(defaults);
+  return combined.filter(function (n) {
+    return !n.targetClass || n.targetClass === "All" || n.targetClass === currentClass;
+  });
+}
+
+function initLiveActivityTicker() {
+  var navbar = document.querySelector(".navbar");
+  if (!navbar || document.getElementById("liveActivityTicker") || window.location.pathname.indexOf("admin.html") !== -1) return;
+
+  var user = getCurrentUser();
+  var currentCls = getSelectedStudentClass() || "Class 10";
+  var clsCfg = MULTI_CLASS_CATALOG[currentCls] || MULTI_CLASS_CATALOG["Class 10"];
+  var topLeaderName = (clsCfg.leaders && clsCfg.leaders[0]) ? clsCfg.leaders[0].name : "Aarav S.";
+
+  var userPersonalFeed = user
+    ? '<span class="ticker-item"><span class="ticker-dot"></span>Welcome back, <strong>' + user.name.split(" ")[0] + ' (' + clsCfg.label + ')</strong>! Tier: <strong>' + (user.tier || "free").toUpperCase() + '</strong></span>'
+    : '<span class="ticker-item"><span class="ticker-dot"></span><strong>' + clsCfg.label + ' Scholars</strong> are actively running 25-min Pomodoro sprints right now!</span>';
+
+  var tickerHTML = '<div class="live-ticker-wrap" id="liveActivityTicker">' +
+    '<div class="live-ticker-track">' +
+      userPersonalFeed +
+      '<span class="ticker-item">🏆 <strong>' + topLeaderName + '</strong> is #1 on the <strong>' + clsCfg.label + ' Leaderboard</strong> this week!</span>' +
+      '<span class="ticker-item">⚡ <strong>' + clsCfg.label + ' Topper VIP Pack (Rs 49)</strong> includes 5-Min Before Exam Revision Notes</span>' +
+      '<span class="ticker-item">🎟️ Use Coupon <strong>SPARSH20</strong> for an instant <strong>20% OFF</strong> on Pro &amp; Topper plans!</span>' +
+    '</div>' +
+  '</div>';
+
+  navbar.insertAdjacentHTML("afterend", tickerHTML);
+}
+
+function initFloatingWhatsApp() {
+  if (document.getElementById("waSupportBtn") || window.location.pathname.indexOf("admin.html") !== -1) return;
+
+  var adminWhatsAppNumber = "919876543210";
+  var user = getCurrentUser();
+  var studentInfo = user ? " (Name: " + user.name + ", Class: " + (user.studentClass || "Class 10") + ")" : "";
+  var prefilledMsg = encodeURIComponent("Hi Sparsh Team! I need help with Sparsh BoardPrep Pro/Topper VIP activation" + studentInfo + ".");
+
+  var btn = document.createElement("a");
+  btn.id = "waSupportBtn";
+  btn.className = "wa-float-btn";
+  btn.href = "https://wa.me/" + adminWhatsAppNumber + "?text=" + prefilledMsg;
+  btn.target = "_blank";
+  btn.rel = "noopener noreferrer";
+  btn.innerHTML = '<span class="wa-float-icon">💬</span><span class="wa-text">WhatsApp Support / Instant Unlock</span>';
+
+  document.body.appendChild(btn);
+}
+
+// Class-Specific MCQ Teaser + Real MongoDB Class-Wise Leaderboard
+async function initViralConversionWidgets() {
+  var isHomePage = window.location.pathname === "/" || window.location.pathname.indexOf("index.html") !== -1;
+  var mainContainer = document.querySelector("main.container") || document.querySelector("main");
+  if (!isHomePage || !mainContainer || document.getElementById("viralWidgetsSection")) return;
+
+  var user = getCurrentUser();
+  var currentCls = getSelectedStudentClass() || "Class 10";
+  var clsCfg = MULTI_CLASS_CATALOG[currentCls] || MULTI_CLASS_CATALOG["Class 10"];
+
+  // Check if Admin saved a custom teaser for this class, else use the class's built-in teaser
+  var customTeasers = JSON.parse(localStorage.getItem("bp_custom_teasers") || "{}");
+  var teaserObj = customTeasers[currentCls] || clsCfg.teaser;
+
+  // Build Class-Specific Leaderboard (Merging Real MongoDB Students of that Class + Class Defaults)
+  var classLeaders = (clsCfg.leaders || []).slice();
+
+  try {
+    var res = await fetch(CONFIG.API_BASE_URL + "/leaderboard?studentClass=" + encodeURIComponent(currentCls));
+    var data = await res.json();
+    if (data && data.success && Array.isArray(data.leaders)) {
+      for (var d = 0; d < data.leaders.length; d++) {
+        var dbStu = data.leaders[d];
+        if (dbStu && dbStu.name) {
+          classLeaders.push({
+            name: dbStu.name.split(" ")[0] + " (" + clsCfg.label + ")",
+            mins: Math.max(dbStu.studyMinutes || 25, 25),
+            chaps: (dbStu.completedChapters || []).length || 2,
+            tier: (dbStu.tier || "free").toUpperCase()
+          });
+        }
+      }
+    }
+  } catch (e) {
+    if (user && user.name) {
+      classLeaders.push({
+        name: user.name.split(" ")[0] + " (You)",
+        mins: Math.max(user.studyMinutes || 25, 25),
+        chaps: (user.completedChapters || []).length || 2,
+        tier: (user.tier || "free").toUpperCase()
+      });
+    }
+  }
+
+  classLeaders.sort(function (a, b) { return b.mins - a.mins; });
+  var top5 = classLeaders.slice(0, 5);
+  var medals = ["🥇", "🥈", "🥉", "⚡", "⚡"];
+  var rowsHtml = "";
+
+  for (var i = 0; i < top5.length; i++) {
+    var s = top5[i];
+    rowsHtml += '<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:rgba(255,255,255,0.03);border:1px solid rgba(0,242,254,0.18);border-radius:10px;">' +
+      '<div><strong>' + medals[i] + " " + (i + 1) + ". " + s.name + '</strong> <span class="badge badge-' + s.tier.toLowerCase() + '" style="margin-left:6px;font-size:0.68rem;">' + s.tier + '</span></div>' +
+      '<div style="text-align:right;font-size:0.82rem;color:#a5f3fc;"><strong>' + s.mins + ' mins</strong> · ' + s.chaps + ' chaps</div>' +
+    '</div>';
+  }
+
+  var optionsHtml = "";
+  for (var j = 0; j < teaserObj.options.length; j++) {
+    var isRight = (j === Number(teaserObj.correctIndex));
+    optionsHtml += '<button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="window.checkDailyQuiz(this, ' + isRight + ')">' + teaserObj.options[j] + '</button>';
+  }
+
+  window._currentTeaserExplanation = teaserObj.explanation || "Great attempt! Unlock full chapter-wise MCQs in Pro.";
+  window._currentTeaserCorrectText = teaserObj.options[teaserObj.correctIndex] || "";
+
+  var section = document.createElement("section");
+  section.id = "viralWidgetsSection";
+  section.className = "grid-2";
+  section.style.marginTop = "28px";
+
+  section.innerHTML = '<div class="card">' +
+      '<span class="badge badge-pro">🔥 ' + clsCfg.label.toUpperCase() + ' DAILY TEASER</span>' +
+      '<h3 style="margin:8px 0;">1-Click Question: ' + teaserObj.subject + '</h3>' +
+      '<p style="font-size:0.92rem;color:#e2e8f0;margin-bottom:14px;"><strong>Q:</strong> ' + teaserObj.question + '</p>' +
+      '<div style="display:grid;gap:8px;" id="dailyQuizOptions">' + optionsHtml + '</div>' +
+      '<div id="dailyQuizFeedback" style="display:none;margin-top:14px;padding:12px;border-radius:10px;background:rgba(0,242,254,0.08);border:1px solid var(--border-cyan);"></div>' +
+    '</div>' +
+    '<div class="card">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+        '<span class="badge badge-topper">🏆 ' + clsCfg.label.toUpperCase() + ' LEADERBOARD</span>' +
+        '<small style="color:var(--text-muted);font-size:0.75rem;">Live Class Rank</small>' +
+      '</div>' +
+      '<h3 style="margin:8px 0;">Top 5 ' + clsCfg.label + ' Scholars</h3>' +
+      '<p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;">Compete with students in your exact class &amp; stream!</p>' +
+      '<div style="display:grid;gap:8px;">' + rowsHtml + '</div>' +
+    '</div>';
+
+  mainContainer.appendChild(section);
+}
+
+window.checkDailyQuiz = function (btnEl, isCorrect) {
+  var box = document.getElementById("dailyQuizFeedback");
+  var allBtns = document.querySelectorAll("#dailyQuizOptions button");
+  for (var i = 0; i < allBtns.length; i++) {
+    allBtns[i].disabled = true;
+  }
+
+  var exp = window._currentTeaserExplanation || "";
+  var ans = window._currentTeaserCorrectText || "";
+
+  if (isCorrect) {
+    btnEl.style.borderColor = "#10b981";
+    btnEl.style.background = "rgba(16,185,129,0.2)";
+    box.innerHTML = '<strong style="color:#10b981;">✅ Spot On! (+1 Mark)</strong>' +
+      '<p style="font-size:0.84rem;margin:6px 0 10px;">' + exp + '</p>' +
+      '<a href="pricing.html" class="btn btn-electric" style="width:100%;">Unlock All Chapter Mock Tests &amp; Cheat Sheets (Rs 29) →</a>';
+  } else {
+    btnEl.style.borderColor = "#ef4444";
+    btnEl.style.background = "rgba(239,68,68,0.2)";
+    box.innerHTML = '<strong style="color:#f87171;">❌ Close! Correct Answer: ' + ans + '</strong>' +
+      '<p style="font-size:0.84rem;margin:6px 0 10px;">' + exp + '</p>' +
+      '<a href="pricing.html" class="btn btn-electric" style="width:100%;">Master All Concepts with Pro Cheat Sheets (Rs 29) →</a>';
+  }
+  box.style.display = "block";
+};
+
+document.addEventListener("keydown", function (e) {
+  if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
+    window.location.href = "admin.html";
+  }
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  updateNavbarUser();
+  injectNavbarClassDropdown();
+  showDatabaseClassModal(false);
+  fetchLatestProfileFromDatabase();
+  initLiveActivityTicker();
+  initFloatingWhatsApp();
+  initViralConversionWidgets();
+});
