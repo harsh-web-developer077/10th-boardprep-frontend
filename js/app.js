@@ -221,7 +221,29 @@ function initLiveActivityTicker() {
       </div>
     </div>
   `;
+// Auto-Inject Floating WhatsApp Help & Payment Verification Button
+function initFloatingWhatsApp() {
+  if (document.getElementById("waSupportBtn") || window.location.pathname.includes("admin.html")) return;
 
+  const adminWhatsAppNumber = "918302491321"; // <-- Put your 10-digit WhatsApp number after 91
+  const user = getCurrentUser();
+  const studentInfo = user ? ` (Name: ${user.name}, Email: ${user.email})` : "";
+  const prefilledMsg = encodeURIComponent(
+    `Hi Sparsh Team! 👋 I need help with Sparsh BoardPrep 10th / Pro & Topper VIP activation${studentInfo}.`
+  );
+
+  const btn = document.createElement("a");
+  btn.id = "waSupportBtn";
+  btn.className = "wa-float-btn";
+  btn.href = `https://wa.me/${adminWhatsAppNumber}?text=${prefilledMsg}`;
+  btn.target = "_blank";
+  btn.rel = "noopener noreferrer";
+  btn.innerHTML = `<span class="wa-float-icon">💬</span><span class="wa-text">WhatsApp Support / Instant Unlock</span>`;
+
+  document.body.appendChild(btn);
+}
+
+document.addEventListener("DOMContentLoaded", initFloatingWhatsApp);
   navbar.insertAdjacentHTML("afterend", tickerHTML);
 }
 
