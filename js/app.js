@@ -42,6 +42,8 @@ var MULTI_CLASS_CATALOG = {
   "Class 8": {
     label: "Class 8th",
     streamTag: "NCERT Foundation",
+    proPrice: 19,
+    topperPrice: 39,
     defaultSubs: ["Maths", "Science", "SST", "English", "Hindi"],
     teaser: {
       subject: "Class 8 Science & Maths",
@@ -68,6 +70,8 @@ var MULTI_CLASS_CATALOG = {
   "Class 9": {
     label: "Class 9th",
     streamTag: "CBSE / State Prep",
+    proPrice: 19,
+    topperPrice: 39,
     defaultSubs: ["Maths", "Science", "SST", "English", "Hindi", "IT_AI"],
     teaser: {
       subject: "Class 9 Physics (Motion & Force)",
@@ -77,7 +81,7 @@ var MULTI_CLASS_CATALOG = {
       explanation: "Momentum p' = (2m) * (v/2) = mv = p. So the momentum remains unchanged!"
     },
     leaders: [
-      { name: "shaurya P. (Noida)", mins: 265, chaps: 11, tier: "TOPPER" },
+      { name: "Shaurya P. (Noida)", mins: 265, chaps: 11, tier: "TOPPER" },
       { name: "Kritika R. (Chandigarh)", mins: 240, chaps: 10, tier: "TOPPER" },
       { name: "Devansh B. (Bhopal)", mins: 195, chaps: 8, tier: "PRO" },
       { name: "Saanvi L. (Surat)", mins: 170, chaps: 7, tier: "PRO" },
@@ -95,6 +99,8 @@ var MULTI_CLASS_CATALOG = {
   "Class 10": {
     label: "Class 10th Boards",
     streamTag: "CBSE & State Board",
+    proPrice: 29,
+    topperPrice: 49,
     defaultSubs: ["Maths", "Science", "SST", "English", "Hindi", "IT_AI"],
     teaser: {
       subject: "Class 10 Science (Light Optics)",
@@ -115,6 +121,8 @@ var MULTI_CLASS_CATALOG = {
   "Class 11 Science": {
     label: "Class 11th Science",
     streamTag: "PCM / PCB Stream",
+    proPrice: 39,
+    topperPrice: 69,
     defaultSubs: ["Physics", "Chemistry", "Maths", "Biology", "English"],
     teaser: {
       subject: "Class 11 Physics (Kinematics & Units)",
@@ -141,19 +149,21 @@ var MULTI_CLASS_CATALOG = {
   "Class 11 Commerce": {
     label: "Class 11th Commerce",
     streamTag: "Accounts / BST / Eco",
+    proPrice: 39,
+    topperPrice: 69,
     defaultSubs: ["Accountancy", "BusinessStudies", "Economics", "English"],
     teaser: {
       subject: "Class 11 Accountancy (Golden Rules)",
-      question: "According to the Traditional Classification of Accounts, 'Debit the receiver, Credit the giver' applies to:",
+      question: "According to Traditional Classification of Accounts, 'Debit the receiver, Credit the giver' applies to:",
       options: ["A) Real Accounts", "B) Nominal Accounts", "C) Personal Accounts", "D) Valuation Accounts"],
       correctIndex: 2,
-      explanation: "Personal Accounts follow: Debit the receiver, Credit the giver. Real is What comes in/goes out."
+      explanation: "Personal Accounts follow: Debit the receiver, Credit the giver."
     },
     leaders: [
       { name: "Harshita J. (Mumbai)", mins: 295, chaps: 12, tier: "TOPPER" },
       { name: "Manav G. (Ahmedabad)", mins: 255, chaps: 10, tier: "TOPPER" },
       { name: "Tanvi K. (Jaipur)", mins: 220, chaps: 9, tier: "PRO" },
-      { name: "chirag B. (Surat)", mins: 185, chaps: 8, tier: "PRO" },
+      { name: "Chirag B. (Surat)", mins: 185, chaps: 8, tier: "PRO" },
       { name: "Rashi A. (Delhi)", mins: 140, chaps: 6, tier: "FREE" }
     ],
     subjects: {
@@ -166,6 +176,8 @@ var MULTI_CLASS_CATALOG = {
   "Class 11 Arts": {
     label: "Class 11th Arts",
     streamTag: "Humanities Stream",
+    proPrice: 39,
+    topperPrice: 69,
     defaultSubs: ["History", "PolScience", "Geography", "Economics", "English"],
     teaser: {
       subject: "Class 11 Political Science (Constitution)",
@@ -192,6 +204,8 @@ var MULTI_CLASS_CATALOG = {
   "Class 12 Science": {
     label: "Class 12th Science",
     streamTag: "Boards + JEE/NEET",
+    proPrice: 49,
+    topperPrice: 89,
     defaultSubs: ["Physics", "Chemistry", "Maths", "Biology", "English"],
     teaser: {
       subject: "Class 12 Physics (Electrostatics)",
@@ -218,6 +232,8 @@ var MULTI_CLASS_CATALOG = {
   "Class 12 Commerce": {
     label: "Class 12th Commerce",
     streamTag: "Boards + CUET Prep",
+    proPrice: 49,
+    topperPrice: 89,
     defaultSubs: ["Accountancy", "BusinessStudies", "Economics", "English"],
     teaser: {
       subject: "Class 12 Accountancy (Partnership)",
@@ -243,6 +259,8 @@ var MULTI_CLASS_CATALOG = {
   "Class 12 Arts": {
     label: "Class 12th Arts",
     streamTag: "Humanities Boards",
+    proPrice: 49,
+    topperPrice: 89,
     defaultSubs: ["History", "PolScience", "Geography", "Economics", "English"],
     teaser: {
       subject: "Class 12 History (Bricks, Beads & Bones)",
@@ -252,10 +270,10 @@ var MULTI_CLASS_CATALOG = {
       explanation: "Dholavira (in Gujarat) had sophisticated rock-cut water reservoirs to store rainwater in an arid climate."
     },
     leaders: [
-      { name: "Anिका UPSC-Aim (Delhi)", mins: 345, chaps: 14, tier: "TOPPER" },
+      { name: "Anika UPSC-Aim (Delhi)", mins: 345, chaps: 14, tier: "TOPPER" },
       { name: "Ritvik S. (Prayagraj)", mins: 300, chaps: 12, tier: "TOPPER" },
       { name: "Simran K. (Chandigarh)", mins: 255, chaps: 10, tier: "PRO" },
-      { name: "tushar B. (Patna)", mins: 210, chaps: 9, tier: "PRO" },
+      { name: "Tushar B. (Patna)", mins: 210, chaps: 9, tier: "PRO" },
       { name: "Aditi V. (Jaipur)", mins: 175, chaps: 7, tier: "FREE" }
     ],
     subjects: {
@@ -270,19 +288,46 @@ var MULTI_CLASS_CATALOG = {
 
 window._activeStudentProfile = null;
 
-function getCurrentUser() {
-  if (window._activeStudentProfile) return window._activeStudentProfile;
-  try {
-    var raw = localStorage.getItem("bp_user");
-    return raw ? JSON.parse(raw) : null;
-  } catch (e) {
-    return null;
+// Strictly returns the membership tier ONLY for the currently active class!
+function getActiveClassTier(userObj) {
+  if (!userObj) return "free";
+  var cls = userObj.studentClass || "Class 10";
+  if (userObj.classMemberships && typeof userObj.classMemberships === "object") {
+    return userObj.classMemberships[cls] || "free";
   }
+  return "free";
+}
+
+function getCurrentUser() {
+  var u = window._activeStudentProfile;
+  if (!u) {
+    try {
+      var raw = localStorage.getItem("bp_user");
+      u = raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      u = null;
+    }
+  }
+  if (u) {
+    if (!u.classMemberships || typeof u.classMemberships !== "object") {
+      u.classMemberships = {};
+      if (u.tier && u.tier !== "free") {
+        u.classMemberships[u.studentClass || "Class 10"] = u.tier;
+      }
+    }
+    u.tier = getActiveClassTier(u);
+  }
+  return u;
 }
 
 function saveCurrentUser(user) {
+  if (!user.classMemberships || typeof user.classMemberships !== "object") {
+    user.classMemberships = {};
+  }
+  user.tier = getActiveClassTier(user);
   window._activeStudentProfile = user;
   localStorage.setItem("bp_user", JSON.stringify(user));
+
   var all = JSON.parse(localStorage.getItem("bp_all_students") || "[]");
   var idx = all.findIndex(function (s) { return s.email === user.email; });
   if (idx >= 0) all[idx] = user;
@@ -297,6 +342,17 @@ function getSelectedStudentClass() {
     return u.studentClass;
   }
   return null;
+}
+
+// Returns dynamic Pro & Topper prices for any class (checks admin custom pricing first)
+function getClassPricing(classKey) {
+  var cls = classKey || getSelectedStudentClass() || "Class 10";
+  var customMap = JSON.parse(localStorage.getItem("bp_class_pricing") || "{}");
+  var baseCfg = MULTI_CLASS_CATALOG[cls] || MULTI_CLASS_CATALOG["Class 10"];
+  if (customMap[cls] && customMap[cls].pro && customMap[cls].topper) {
+    return { pro: Number(customMap[cls].pro), topper: Number(customMap[cls].topper) };
+  }
+  return { pro: baseCfg.proPrice || 29, topper: baseCfg.topperPrice || 49 };
 }
 
 function applyClassSyllabusToPage(classKey) {
@@ -355,8 +411,8 @@ function updateNavbarUser() {
   if (!btn) return;
   if (user && user.name) {
     var firstName = user.name.split(" ")[0];
-    var tier = (user.tier || "free").toLowerCase();
-    btn.innerHTML = "⚡ " + firstName + ' <span class="badge badge-' + tier + '">' + tier.toUpperCase() + "</span>";
+    var activeTier = getActiveClassTier(user);
+    btn.innerHTML = "⚡ " + firstName + ' <span class="badge badge-' + activeTier + '">' + activeTier.toUpperCase() + "</span>";
   } else {
     btn.innerHTML = "Sign In / Select Class";
   }
@@ -390,6 +446,30 @@ async function syncUserToBackend(extraPayload) {
 }
 
 async function fetchLatestProfileFromDatabase() {
+  try {
+    var pRes = await fetch(CONFIG.API_BASE_URL + "/portal/content");
+    var pData = await pRes.json();
+    if (pData && pData.success && pData.data) {
+      if (Array.isArray(pData.data.mockTests) && pData.data.mockTests.length) {
+        localStorage.setItem("bp_mocktests", JSON.stringify(pData.data.mockTests));
+      }
+      if (Array.isArray(pData.data.topperNotes) && pData.data.topperNotes.length) {
+        localStorage.setItem("bp_toppernotes", JSON.stringify(pData.data.topperNotes));
+      }
+      if (Array.isArray(pData.data.samplePapers) && pData.data.samplePapers.length) {
+        localStorage.setItem("bp_samplepapers", JSON.stringify(pData.data.samplePapers));
+      }
+      if (pData.data.customTeasers) {
+        localStorage.setItem("bp_custom_teasers", JSON.stringify(pData.data.customTeasers));
+      }
+      if (pData.data.classPricing) {
+        localStorage.setItem("bp_class_pricing", JSON.stringify(pData.data.classPricing));
+      }
+    }
+  } catch (e) {
+    console.warn("Portal content fetch fallback:", e);
+  }
+
   var u = getCurrentUser();
   if (!u || !u.email) return;
   try {
@@ -397,9 +477,10 @@ async function fetchLatestProfileFromDatabase() {
     var data = await res.json();
     if (data && data.success && data.student) {
       var prevClass = u.studentClass;
+      var prevTier = u.tier;
       saveCurrentUser(data.student);
       applyClassSyllabusToPage(data.student.studentClass || "Class 10");
-      if (prevClass && data.student.studentClass && prevClass !== data.student.studentClass) {
+      if ((prevClass && data.student.studentClass && prevClass !== data.student.studentClass) || prevTier !== data.student.tier) {
         localStorage.setItem("bp_subjects", JSON.stringify(data.student.selectedSubjects || []));
         location.reload();
       }
@@ -438,12 +519,16 @@ async function handleStudentSignIn(e) {
   var existingChaps = JSON.parse(localStorage.getItem("bp_chapters") || "[]");
   var existingDates = JSON.parse(localStorage.getItem("bp_examdates") || "{}");
 
+  var initialMap = {};
+  initialMap[currentClass] = "free";
+
   var userObj = {
     name: name,
     email: email,
     phone: phone,
     studentClass: currentClass,
     tier: "free",
+    classMemberships: initialMap,
     studyMinutes: 0,
     pomodoroSessions: 0,
     selectedSubjects: classConfig.defaultSubs,
@@ -491,6 +576,7 @@ async function handleStudentSignIn(e) {
   location.reload();
 }
 
+// Switch Class from Navbar Dropdown -> Resets Tier to that Class's Separate Membership!
 async function switchClassInDatabase(newClassKey) {
   var config = MULTI_CLASS_CATALOG[newClassKey];
   if (!config) return;
@@ -501,7 +587,15 @@ async function switchClassInDatabase(newClassKey) {
     return;
   }
 
+  if (!u.classMemberships || typeof u.classMemberships !== "object") {
+    u.classMemberships = {};
+  }
+  if (!u.classMemberships[newClassKey]) {
+    u.classMemberships[newClassKey] = "free";
+  }
+
   u.studentClass = newClassKey;
+  u.tier = u.classMemberships[newClassKey];
   u.selectedSubjects = config.defaultSubs;
   localStorage.setItem("bp_subjects", JSON.stringify(config.defaultSubs));
   saveCurrentUser(u);
@@ -525,7 +619,7 @@ function injectNavbarClassDropdown() {
   var select = document.createElement("select");
   select.id = "navClassDropdown";
   select.className = "nav-class-select";
-  select.title = "Switch Class & Stream (Synced to Database)";
+  select.title = "Switch Class & Stream (Each class has its own syllabus & membership)";
 
   var defaultPrompt = document.createElement("option");
   defaultPrompt.disabled = true;
@@ -616,12 +710,18 @@ function showDatabaseClassModal(forceOpen, preselectedClass) {
     var phoneVal = document.getElementById("obPhone").value.trim();
     var chosenCfg = MULTI_CLASS_CATALOG[_pickedOnboardingClass] || MULTI_CLASS_CATALOG["Class 10"];
 
+    var existingMap = (u && u.classMemberships) ? u.classMemberships : {};
+    if (!existingMap[_pickedOnboardingClass]) {
+      existingMap[_pickedOnboardingClass] = "free";
+    }
+
     var newProfile = {
       name: nameVal,
       email: emailVal,
       phone: phoneVal,
       studentClass: _pickedOnboardingClass,
-      tier: (u && u.tier) ? u.tier : "free",
+      tier: existingMap[_pickedOnboardingClass] || "free",
+      classMemberships: existingMap,
       studyMinutes: (u && u.studyMinutes) ? u.studyMinutes : 0,
       pomodoroSessions: (u && u.pomodoroSessions) ? u.pomodoroSessions : 0,
       selectedSubjects: chosenCfg.defaultSubs,
@@ -686,7 +786,8 @@ window.pickClassTile = function (btnEl, classKey) {
   btnEl.classList.add("active-class-choice");
   var ind = document.getElementById("selectedClassIndicator");
   if (ind && MULTI_CLASS_CATALOG[classKey]) {
-    ind.textContent = "Selected: " + MULTI_CLASS_CATALOG[classKey].label + " (" + MULTI_CLASS_CATALOG[classKey].streamTag + ")";
+    var pr = getClassPricing(classKey);
+    ind.textContent = "Selected: " + MULTI_CLASS_CATALOG[classKey].label + " (Pro: Rs " + pr.pro + " | Topper VIP: Rs " + pr.topper + ")";
   }
 };
 
@@ -705,26 +806,125 @@ function getActiveCoupons() {
   return JSON.parse(localStorage.getItem("bp_coupons") || "null") || DEFAULT_COUPONS;
 }
 
-// Filters Mock Tests by the Student's Selected Class (or All Classes)
 function getMockTests() {
   var currentClass = getSelectedStudentClass() || "Class 10";
   var custom = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
   var defaults = (typeof STUDY_DATA !== "undefined" && STUDY_DATA.defaultMockTests) ? STUDY_DATA.defaultMockTests : [];
   var combined = custom.concat(defaults);
   return combined.filter(function (t) {
-    return !t.targetClass || t.targetClass === "All" || t.targetClass === currentClass;
+    if (!t.targetClass) return currentClass === "Class 10";
+    return t.targetClass === "All" || t.targetClass === currentClass;
   });
 }
 
-// Filters Topper VIP Notes by the Student's Selected Class (or All Classes)
 function getTopperNotes() {
   var currentClass = getSelectedStudentClass() || "Class 10";
   var custom = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
   var defaults = (typeof STUDY_DATA !== "undefined" && STUDY_DATA.fiveMinNotes) ? STUDY_DATA.fiveMinNotes : [];
   var combined = custom.concat(defaults);
   return combined.filter(function (n) {
-    return !n.targetClass || n.targetClass === "All" || n.targetClass === currentClass;
+    if (!n.targetClass) return currentClass === "Class 10";
+    return n.targetClass === "All" || n.targetClass === currentClass;
   });
+}
+
+function getSamplePapers() {
+  var currentClass = getSelectedStudentClass() || "Class 10";
+  var custom = JSON.parse(localStorage.getItem("bp_samplepapers") || "[]");
+  return custom.filter(function (sp) {
+    return !sp.targetClass || sp.targetClass === "All" || sp.targetClass === currentClass;
+  });
+}
+
+// Automatically updates pricing.html cards & UPI QR amounts to match the student's selected Class!
+function applyDynamicClassPricingOnPage() {
+  if (window.location.pathname.indexOf("pricing.html") === -1) return;
+  var currentCls = getSelectedStudentClass() || "Class 10";
+  var clsCfg = MULTI_CLASS_CATALOG[currentCls] || MULTI_CLASS_CATALOG["Class 10"];
+  var prices = getClassPricing(currentCls);
+
+  var heroP = document.querySelector(".hero p");
+  if (heroP) {
+    heroP.innerHTML = 'Showing customized membership plans for <strong style="color:var(--cyan-electric);">' + clsCfg.label + ' (' + clsCfg.streamTag + ')</strong>. Membership unlocks resources strictly for this class.';
+  }
+
+  // Update price text & onclick buttons on pricing.html
+  var allCards = document.querySelectorAll(".card");
+  for (var i = 0; i < allCards.length; i++) {
+    var card = allCards[i];
+    var html = card.innerHTML;
+    if (html.indexOf("Pro Scholar") !== -1 || html.indexOf("₹29") !== -1) {
+      card.innerHTML = html
+        .replace(/₹29/g, "₹" + prices.pro)
+        .replace(/Rs 29/g, "Rs " + prices.pro)
+        .replace(/29\)/g, prices.pro + ")");
+    }
+    if (html.indexOf("Topper VIP") !== -1 || html.indexOf("₹49") !== -1) {
+      card.innerHTML = card.innerHTML
+        .replace(/₹49/g, "₹" + prices.topper)
+        .replace(/Rs 49/g, "Rs " + prices.topper)
+        .replace(/49\)/g, prices.topper + ")");
+    }
+  }
+}
+
+// Automatically renders Admin-uploaded Sample Papers & Cheat Sheets on vault.html
+function renderUploadedSamplePapersOnVault() {
+  if (window.location.pathname.indexOf("vault.html") === -1) return;
+  var mainContainer = document.querySelector("main.container") || document.querySelector("main");
+  if (!mainContainer || document.getElementById("uploadedPapersSection")) return;
+
+  var currentCls = getSelectedStudentClass() || "Class 10";
+  var clsCfg = MULTI_CLASS_CATALOG[currentCls] || MULTI_CLASS_CATALOG["Class 10"];
+  var papers = getSamplePapers();
+  var user = getCurrentUser();
+  var activeTier = getActiveClassTier(user);
+  var prices = getClassPricing(currentCls);
+
+  var section = document.createElement("section");
+  section.id = "uploadedPapersSection";
+  section.style.marginTop = "28px";
+
+  var cardsHtml = "";
+  if (papers.length === 0) {
+    cardsHtml = '<div class="card" style="grid-column:1 / -1;text-align:center;color:var(--text-muted);">New ' + clsCfg.label + ' Solved Sample Papers &amp; Formula PDFs are being uploaded by Admin. Check back soon!</div>';
+  } else {
+    for (var i = 0; i < papers.length; i++) {
+      var sp = papers[i];
+      var reqTier = sp.requiredTier || "pro";
+      var isUnlocked = (reqTier === "free") || (reqTier === "pro" && (activeTier === "pro" || activeTier === "topper")) || (reqTier === "topper" && activeTier === "topper");
+      var badgeClass = reqTier === "topper" ? "badge-topper" : "badge-pro";
+      var badgeLabel = reqTier === "topper" ? "👑 TOPPER VIP SAMPLE PAPER" : "⚡ PRO CHEAT SHEET";
+      var unlockPrice = reqTier === "topper" ? prices.topper : prices.pro;
+
+      var actionHtml = "";
+      if (isUnlocked) {
+        if (sp.pdfLink) {
+          actionHtml += '<a href="' + sp.pdfLink + '" target="_blank" rel="noopener" class="btn btn-electric" style="width:100%;margin-top:10px;">📄 Open / Download PDF →</a>';
+        }
+        if (sp.content) {
+          actionHtml += '<div style="margin-top:10px;padding:10px;background:rgba(0,0,0,0.3);border-radius:8px;font-size:0.82rem;white-space:pre-line;color:#e2e8f0;">' + sp.content + '</div>';
+        }
+      } else {
+        actionHtml = '<a href="pricing.html" class="btn btn-outline" style="width:100%;margin-top:10px;">🔒 Unlock in ' + clsCfg.label + ' (' + reqTier.toUpperCase() + ' Rs ' + unlockPrice + ') →</a>';
+      }
+
+      cardsHtml += '<div class="card">' +
+        '<span class="badge ' + badgeClass + '">' + badgeLabel + '</span>' +
+        '<h3 style="margin:8px 0 4px;">' + sp.title + '</h3>' +
+        '<small style="color:var(--cyan-electric);font-weight:700;">' + sp.subject + ' · ' + (sp.targetClass || currentCls) + '</small>' +
+        actionHtml +
+      '</div>';
+    }
+  }
+
+  section.innerHTML = '<div style="margin-bottom:14px;">' +
+      '<span class="badge badge-topper">📚 ' + clsCfg.label.toUpperCase() + ' SAMPLE PAPERS &amp; CHEAT SHEETS</span>' +
+      '<h2 style="margin:6px 0 0;">Solved Sample Papers &amp; Printable Formula Sheets</h2>' +
+    '</div>' +
+    '<div class="grid-2">' + cardsHtml + '</div>';
+
+  mainContainer.insertBefore(section, mainContainer.firstChild);
 }
 
 function initLiveActivityTicker() {
@@ -734,44 +934,150 @@ function initLiveActivityTicker() {
   var user = getCurrentUser();
   var currentCls = getSelectedStudentClass() || "Class 10";
   var clsCfg = MULTI_CLASS_CATALOG[currentCls] || MULTI_CLASS_CATALOG["Class 10"];
+  var prices = getClassPricing(currentCls);
   var topLeaderName = (clsCfg.leaders && clsCfg.leaders[0]) ? clsCfg.leaders[0].name : "Aarav S.";
+  var activeTier = getActiveClassTier(user);
 
   var userPersonalFeed = user
-    ? '<span class="ticker-item"><span class="ticker-dot"></span>Welcome back, <strong>' + user.name.split(" ")[0] + ' (' + clsCfg.label + ')</strong>! Tier: <strong>' + (user.tier || "free").toUpperCase() + '</strong></span>'
+    ? '<span class="ticker-item"><span class="ticker-dot"></span>Welcome, <strong>' + user.name.split(" ")[0] + ' (' + clsCfg.label + ')</strong>! Active Class Tier: <strong>' + activeTier.toUpperCase() + '</strong></span>'
     : '<span class="ticker-item"><span class="ticker-dot"></span><strong>' + clsCfg.label + ' Scholars</strong> are actively running 25-min Pomodoro sprints right now!</span>';
 
   var tickerHTML = '<div class="live-ticker-wrap" id="liveActivityTicker">' +
     '<div class="live-ticker-track">' +
       userPersonalFeed +
       '<span class="ticker-item">🏆 <strong>' + topLeaderName + '</strong> is #1 on the <strong>' + clsCfg.label + ' Leaderboard</strong> this week!</span>' +
-      '<span class="ticker-item">⚡ <strong>' + clsCfg.label + ' Topper VIP Pack (Rs 49)</strong> includes 5-Min Before Exam Revision Notes</span>' +
-      '<span class="ticker-item">🎟️ Use Coupon <strong>SPARSH20</strong> for an instant <strong>20% OFF</strong> on Pro &amp; Topper plans!</span>' +
+      '<span class="ticker-item">⚡ Unlock <strong>' + clsCfg.label + ' Pro (Rs ' + prices.pro + ')</strong> &amp; <strong>Topper VIP (Rs ' + prices.topper + ')</strong></span>' +
+      '<span class="ticker-item">🎟️ Use Coupon <strong>SPARSH20</strong> for an instant <strong>20% OFF</strong>!</span>' +
     '</div>' +
   '</div>';
 
   navbar.insertAdjacentHTML("afterend", tickerHTML);
 }
 
-function initFloatingWhatsApp() {
-  if (document.getElementById("waSupportBtn") || window.location.pathname.indexOf("admin.html") !== -1) return;
+// Small 46px Bottom-Right AI Study Buddy Chatbot (With Built-in WhatsApp Support)
+function initSmallCornerChatbot() {
+  if (document.getElementById("bpChatFab") || window.location.pathname.indexOf("admin.html") !== -1) return;
 
-  var adminWhatsAppNumber = "919876543210";
+  var currentCls = getSelectedStudentClass() || "Class 10";
+  var clsCfg = MULTI_CLASS_CATALOG[currentCls] || MULTI_CLASS_CATALOG["Class 10"];
+  var prices = getClassPricing(currentCls);
   var user = getCurrentUser();
-  var studentInfo = user ? " (Name: " + user.name + ", Class: " + (user.studentClass || "Class 10") + ")" : "";
-  var prefilledMsg = encodeURIComponent("Hi Sparsh Team! I need help with Sparsh BoardPrep Pro/Topper VIP activation" + studentInfo + ".");
+  var studentInfo = user ? " (Name: " + user.name + ", Class: " + currentCls + ")" : "";
+  var waUrl = "https://wa.me/919876543210?text=" + encodeURIComponent("Hi Sparsh Team! I need help with Sparsh BoardPrep" + studentInfo + ".");
 
-  var btn = document.createElement("a");
-  btn.id = "waSupportBtn";
-  btn.className = "wa-float-btn";
-  btn.href = "https://wa.me/" + adminWhatsAppNumber + "?text=" + prefilledMsg;
-  btn.target = "_blank";
-  btn.rel = "noopener noreferrer";
-  btn.innerHTML = '<span class="wa-float-icon">💬</span><span class="wa-text">WhatsApp Support / Instant Unlock</span>';
+  var fab = document.createElement("button");
+  fab.id = "bpChatFab";
+  fab.className = "bp-chat-fab";
+  fab.title = "Ask Sparsh AI Study Buddy";
+  fab.innerHTML = "🤖";
+  fab.onclick = function () {
+    var win = document.getElementById("bpChatWindow");
+    if (win) win.classList.toggle("open");
+  };
 
-  document.body.appendChild(btn);
+  var win = document.createElement("div");
+  win.id = "bpChatWindow";
+  win.className = "bp-chat-window";
+  win.innerHTML = '<div class="bp-chat-header">' +
+      '<div>' +
+        '<strong style="font-size:0.88rem;color:#fff;">⚡ Sparsh AI Buddy</strong>' +
+        '<div style="font-size:0.68rem;color:var(--cyan-electric);">' + clsCfg.label + ' Mentor · Online</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:6px;align-items:center;">' +
+        '<a href="' + waUrl + '" target="_blank" rel="noopener" class="badge badge-pro" style="text-decoration:none;font-size:0.66rem;padding:4px 7px;">💬 WhatsApp Admin</a>' +
+        '<button type="button" onclick="document.getElementById(\'bpChatWindow\').classList.remove(\'open\')" style="background:none;border:none;color:#94a3b8;font-size:1.1rem;cursor:pointer;">✕</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="bp-chat-body" id="bpChatBody">' +
+      '<div class="bp-msg bp-msg-bot">Hi ' + (user ? user.name.split(" ")[0] : "Scholar") + '! 👋 I am your <strong>' + clsCfg.label + ' AI Study Buddy</strong>. Ask me any doubt, formula, study plan, or tap a quick topic below:</div>' +
+    '</div>' +
+    '<div class="bp-chat-chips">' +
+      '<span class="bp-chip" onclick="window.askBotChip(\'important\')">📚 Important Chaps</span>' +
+      '<span class="bp-chip" onclick="window.askBotChip(\'timetable\')">⏳ 7-Day Plan</span>' +
+      '<span class="bp-chip" onclick="window.askBotChip(\'pricing\')">💎 Plan Price &amp; Coupon</span>' +
+      '<span class="bp-chip" onclick="window.askBotChip(\'tips\')">🔥 95% Topper Tip</span>' +
+    '</div>' +
+    '<form class="bp-chat-input-bar" onsubmit="window.handleBotSubmit(event)">' +
+      '<input type="text" id="bpChatInput" class="input" placeholder="Ask any ' + clsCfg.label + ' doubt..." style="padding:7px 10px;font-size:0.8rem;" required />' +
+      '<button type="submit" class="btn btn-electric" style="padding:7px 12px;font-size:0.8rem;">Send</button>' +
+    '</form>';
+
+  document.body.appendChild(fab);
+  document.body.appendChild(win);
 }
 
-// Class-Specific MCQ Teaser + Real MongoDB Class-Wise Leaderboard
+function appendBotExchange(userText, botReplyHtml) {
+  var body = document.getElementById("bpChatBody");
+  if (!body) return;
+
+  var uDiv = document.createElement("div");
+  uDiv.className = "bp-msg bp-msg-user";
+  uDiv.textContent = userText;
+  body.appendChild(uDiv);
+
+  var bDiv = document.createElement("div");
+  bDiv.className = "bp-msg bp-msg-bot";
+  bDiv.innerHTML = botReplyHtml;
+  body.appendChild(bDiv);
+
+  body.scrollTop = body.scrollHeight;
+}
+
+window.askBotChip = function (topic) {
+  var currentCls = getSelectedStudentClass() || "Class 10";
+  var clsCfg = MULTI_CLASS_CATALOG[currentCls] || MULTI_CLASS_CATALOG["Class 10"];
+  var prices = getClassPricing(currentCls);
+
+  if (topic === "important") {
+    var subList = clsCfg.defaultSubs.join(", ");
+    appendBotExchange(
+      "Most important chapters for " + clsCfg.label + "?",
+      "For <strong>" + clsCfg.label + "</strong> (" + subList + "), start by ticking off the first 3 high-weightage chapters in your Study Hub checklist and take the 10-Mark MCQ Mock Test in the Vault!"
+    );
+  } else if (topic === "timetable") {
+    appendBotExchange(
+      "Give me a 7-Day Revision Plan",
+      "<strong>⚡ 7-Day Topper Sprint (" + clsCfg.label + "):</strong><br>• Days 1–3: 2 Pomodoro sprints/day on Core Numericals/Concepts.<br>• Days 4–5: Revise Cheat Sheets &amp; 5-Min Notes.<br>• Days 6–7: Solve 2 Full Sample Papers in Vault!"
+    );
+  } else if (topic === "pricing") {
+    appendBotExchange(
+      "What is the price & coupon for " + clsCfg.label + "?",
+      "For <strong>" + clsCfg.label + "</strong>:<br>• <strong>Pro Scholar:</strong> Rs " + prices.pro + "<br>• <strong>Topper VIP:</strong> Rs " + prices.topper + "<br>🎁 Use code <strong>SPARSH20</strong> on <a href='pricing.html' style='color:var(--cyan-electric);'>Plans &amp; Coupons</a> for 20% OFF!"
+    );
+  } else if (topic === "tips") {
+    appendBotExchange(
+      "How to score 95%+ in exams?",
+      "Topper Rule: Never study passively for more than 25 mins. Use our <strong>25-Min Pomodoro Timer</strong>, write keywords in <strong>My Notes</strong>, and review <strong>5-Min Before Exam VIP Notes</strong>!"
+    );
+  }
+};
+
+window.handleBotSubmit = function (e) {
+  e.preventDefault();
+  var inp = document.getElementById("bpChatInput");
+  var q = inp.value.trim();
+  if (!q) return;
+  inp.value = "";
+
+  var lower = q.toLowerCase();
+  var currentCls = getSelectedStudentClass() || "Class 10";
+  var clsCfg = MULTI_CLASS_CATALOG[currentCls] || MULTI_CLASS_CATALOG["Class 10"];
+  var prices = getClassPricing(currentCls);
+  var reply = "";
+
+  if (lower.indexOf("price") !== -1 || lower.indexOf("cost") !== -1 || lower.indexOf("plan") !== -1 || lower.indexOf("coupon") !== -1) {
+    reply = "For <strong>" + clsCfg.label + "</strong>, Pro is <strong>Rs " + prices.pro + "</strong> and Topper VIP is <strong>Rs " + prices.topper + "</strong>. Apply coupon <strong>SPARSH20</strong> on the <a href='pricing.html' style='color:var(--cyan-electric);'>Pricing Page</a>!";
+  } else if (lower.indexOf("sample paper") !== -1 || lower.indexOf("pdf") !== -1 || lower.indexOf("cheat") !== -1) {
+    reply = "All <strong>" + clsCfg.label + " Solved Sample Papers &amp; Cheat Sheets</strong> are available inside <a href='vault.html' style='color:var(--cyan-electric);'>Vault &amp; Mock Tests</a>!";
+  } else if (lower.indexOf("mock") !== -1 || lower.indexOf("test") !== -1 || lower.indexOf("mcq") !== -1) {
+    reply = "You can attempt <strong>" + clsCfg.label + " MCQ Mock Tests</strong> with instant score calculation inside <a href='vault.html' style='color:var(--cyan-electric);'>Vault &amp; Mock Tests</a>.";
+  } else {
+    reply = "Great question on <strong>" + q + "</strong> (" + clsCfg.label + ")! 💡 Key Exam Tip: Break this topic into definition, core formula/rule, and 1 solved example. Save its summary in <a href='notes.html' style='color:var(--cyan-electric);'>My Notes</a> or check the Vault Cheat Sheet!";
+  }
+
+  appendBotExchange(q, reply);
+};
+
 async function initViralConversionWidgets() {
   var isHomePage = window.location.pathname === "/" || window.location.pathname.indexOf("index.html") !== -1;
   var mainContainer = document.querySelector("main.container") || document.querySelector("main");
@@ -780,12 +1086,11 @@ async function initViralConversionWidgets() {
   var user = getCurrentUser();
   var currentCls = getSelectedStudentClass() || "Class 10";
   var clsCfg = MULTI_CLASS_CATALOG[currentCls] || MULTI_CLASS_CATALOG["Class 10"];
+  var prices = getClassPricing(currentCls);
 
-  // Check if Admin saved a custom teaser for this class, else use the class's built-in teaser
   var customTeasers = JSON.parse(localStorage.getItem("bp_custom_teasers") || "{}");
   var teaserObj = customTeasers[currentCls] || clsCfg.teaser;
 
-  // Build Class-Specific Leaderboard (Merging Real MongoDB Students of that Class + Class Defaults)
   var classLeaders = (clsCfg.leaders || []).slice();
 
   try {
@@ -795,11 +1100,12 @@ async function initViralConversionWidgets() {
       for (var d = 0; d < data.leaders.length; d++) {
         var dbStu = data.leaders[d];
         if (dbStu && dbStu.name) {
+          var stuTier = getActiveClassTier(dbStu).toUpperCase();
           classLeaders.push({
             name: dbStu.name.split(" ")[0] + " (" + clsCfg.label + ")",
             mins: Math.max(dbStu.studyMinutes || 25, 25),
             chaps: (dbStu.completedChapters || []).length || 2,
-            tier: (dbStu.tier || "free").toUpperCase()
+            tier: stuTier
           });
         }
       }
@@ -810,7 +1116,7 @@ async function initViralConversionWidgets() {
         name: user.name.split(" ")[0] + " (You)",
         mins: Math.max(user.studyMinutes || 25, 25),
         chaps: (user.completedChapters || []).length || 2,
-        tier: (user.tier || "free").toUpperCase()
+        tier: getActiveClassTier(user).toUpperCase()
       });
     }
   }
@@ -836,6 +1142,7 @@ async function initViralConversionWidgets() {
 
   window._currentTeaserExplanation = teaserObj.explanation || "Great attempt! Unlock full chapter-wise MCQs in Pro.";
   window._currentTeaserCorrectText = teaserObj.options[teaserObj.correctIndex] || "";
+  window._currentClassProPrice = prices.pro;
 
   var section = document.createElement("section");
   section.id = "viralWidgetsSection";
@@ -871,19 +1178,20 @@ window.checkDailyQuiz = function (btnEl, isCorrect) {
 
   var exp = window._currentTeaserExplanation || "";
   var ans = window._currentTeaserCorrectText || "";
+  var pr = window._currentClassProPrice || 29;
 
   if (isCorrect) {
     btnEl.style.borderColor = "#10b981";
     btnEl.style.background = "rgba(16,185,129,0.2)";
     box.innerHTML = '<strong style="color:#10b981;">✅ Spot On! (+1 Mark)</strong>' +
       '<p style="font-size:0.84rem;margin:6px 0 10px;">' + exp + '</p>' +
-      '<a href="pricing.html" class="btn btn-electric" style="width:100%;">Unlock All Chapter Mock Tests &amp; Cheat Sheets (Rs 29) →</a>';
+      '<a href="pricing.html" class="btn btn-electric" style="width:100%;">Unlock All Chapter Mock Tests &amp; Cheat Sheets (Rs ' + pr + ') →</a>';
   } else {
     btnEl.style.borderColor = "#ef4444";
     btnEl.style.background = "rgba(239,68,68,0.2)";
     box.innerHTML = '<strong style="color:#f87171;">❌ Close! Correct Answer: ' + ans + '</strong>' +
       '<p style="font-size:0.84rem;margin:6px 0 10px;">' + exp + '</p>' +
-      '<a href="pricing.html" class="btn btn-electric" style="width:100%;">Master All Concepts with Pro Cheat Sheets (Rs 29) →</a>';
+      '<a href="pricing.html" class="btn btn-electric" style="width:100%;">Master All Concepts with Pro Cheat Sheets (Rs ' + pr + ') →</a>';
   }
   box.style.display = "block";
 };
@@ -899,7 +1207,9 @@ document.addEventListener("DOMContentLoaded", function () {
   injectNavbarClassDropdown();
   showDatabaseClassModal(false);
   fetchLatestProfileFromDatabase();
+  applyDynamicClassPricingOnPage();
+  renderUploadedSamplePapersOnVault();
   initLiveActivityTicker();
-  initFloatingWhatsApp();
+  initSmallCornerChatbot();
   initViralConversionWidgets();
 });
