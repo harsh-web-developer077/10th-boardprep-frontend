@@ -39,18 +39,18 @@ const DEFAULT_COUPONS = [
 ];
 
 var MULTI_CLASS_CATALOG = {
-  "Class 8": {
-    label: "Class 8th",
-    streamTag: "NCERT Foundation",
+ "Class 8": {
+    label: "Class 8th (New NCERT)",
+    streamTag: "Ganita Prakash & Curiosity",
     proPrice: 19,
     topperPrice: 39,
     defaultSubs: ["Maths", "Science", "SST", "English", "Hindi"],
     teaser: {
-      subject: "Class 8 Science & Maths",
-      question: "Which microorganism is responsible for converting milk into curd and is rich in Vitamin B12?",
-      options: ["A) Amoeba", "B) Lactobacillus bacteria", "C) Rhizobium", "D) Penicillium"],
+      subject: "Class 8 Science (Curiosity)",
+      question: "In the Baudhayana-Pythagoras Theorem, if the two perpendicular sides of a right triangle are 6 cm and 8 cm, the hypotenuse is:",
+      options: ["A) 12 cm", "B) 10 cm", "C) 14 cm", "D) 9 cm"],
       correctIndex: 1,
-      explanation: "Lactobacillus multiplies in milk and converts lactose sugar into lactic acid, forming curd."
+      explanation: "By Baudhayana-Pythagoras Theorem: c² = 6² + 8² = 36 + 64 = 100, so c = 10 cm."
     },
     leaders: [
       { name: "Vihaan K. (Delhi)", mins: 210, chaps: 9, tier: "TOPPER" },
@@ -60,25 +60,95 @@ var MULTI_CLASS_CATALOG = {
       { name: "Atharv M. (Lucknow)", mins: 110, chaps: 5, tier: "FREE" }
     ],
     subjects: {
-      Maths: { name: "Mathematics (Class 8)", icon: "📐", chapters: ["Ch 1: Rational Numbers", "Ch 2: Linear Equations in One Variable", "Ch 3: Understanding Quadrilaterals", "Ch 4: Data Handling", "Ch 5: Squares and Square Roots", "Ch 6: Cubes and Cube Roots", "Ch 7: Comparing Quantities", "Ch 8: Algebraic Expressions", "Ch 9: Mensuration", "Ch 10: Exponents and Powers"] },
-      Science: { name: "Science (Class 8)", icon: "🔬", chapters: ["Ch 1: Crop Production & Management", "Ch 2: Microorganisms", "Ch 3: Coal and Petroleum", "Ch 4: Combustion and Flame", "Ch 5: Reproduction in Animals", "Ch 6: Force and Pressure", "Ch 7: Friction", "Ch 8: Sound", "Ch 9: Chemical Effects of Electric Current", "Ch 10: Light"] },
-      SST: { name: "Social Science (Class 8)", icon: "🌍", chapters: ["History: How, When and Where", "History: From Trade to Territory", "History: Rebels and the Raj (1857)", "Geography: Resources", "Geography: Agriculture", "Civics: The Indian Constitution", "Civics: Parliament and Making of Laws"] },
-      English: { name: "English Honeydew", icon: "📖", chapters: ["The Best Christmas Present", "The Tsunami", "Glimpses of the Past", "Grammar: Integrated Exercises", "Writing: Notice & Story Writing"] },
-      Hindi: { name: "Hindi Vasant", icon: "✍️", chapters: ["लाख की चूड़ियाँ", "बस की यात्रा", "व्याकरण: समास, मुहावरे और पत्र लेखन"] }
+      Maths: {
+        name: "Ganita Prakash (Maths Pt 1 & 2)",
+        icon: "📐",
+        chapters: [
+          "Ch 1: A Square and A Cube",
+          "Ch 2: Power Play (Exponents)",
+          "Ch 3: A Story of Numbers",
+          "Ch 4: Quadrilaterals",
+          "Ch 5: Number Play",
+          "Ch 6: We Distribute, Yet Things Multiply",
+          "Ch 7: Proportional Reasoning-1",
+          "Pt 2 Ch 1: Fractions in Disguise (Percentages & Interest)",
+          "Pt 2 Ch 2: The Baudhayana-Pythagoras Theorem",
+          "Pt 2 Ch 3: Proportional Reasoning-2",
+          "Pt 2 Ch 4: Exploring Some Geometric Themes",
+          "Pt 2 Ch 5: Tales by Dots and Lines (Data & Graphs)",
+          "Pt 2 Ch 6: Algebra Play",
+          "Pt 2 Ch 7: Area"
+        ]
+      },
+      Science: {
+        name: "Curiosity (New Science)",
+        icon: "🔬",
+        chapters: [
+          "Ch 1: Exploring the Investigative World of Science",
+          "Ch 2: The Invisible Living World: Beyond Our Naked Eye",
+          "Ch 3: Health: The Ultimate Treasure",
+          "Ch 4: Electricity: Magnetic and Heating Effects",
+          "Ch 5: Exploring Forces",
+          "Ch 6: Pressure, Winds, Storms, and Cyclones",
+          "Ch 7: Particulate Nature of Matter",
+          "Ch 8: Nature of Matter: Elements, Compounds, and Mixtures",
+          "Ch 9: The Amazing World of Solutes, Solvents, and Solutions",
+          "Ch 10: Light: Mirrors and Lenses",
+          "Ch 11: Keeping Time with the Skies",
+          "Ch 12: How Nature Works in Harmony",
+          "Ch 13: Our Home: Earth, a Unique Life Sustaining Planet"
+        ]
+      },
+      SST: {
+        name: "Exploring Society: India & Beyond",
+        icon: "🌍",
+        chapters: [
+          "Ch 1: Natural Resources and Their Use",
+          "Ch 2: Reshaping India's Political Map",
+          "Ch 3: The Rise of the Marathas",
+          "Ch 4: The Colonial Era in India",
+          "Ch 5: Universal Franchise and India's Electoral System",
+          "Ch 6: The Parliamentary System: Legislature and Executive",
+          "Ch 7: Factors of Production",
+          "Pt 2: India's Long Road to Independence",
+          "Pt 2: A Journey Through Indian Architecture",
+          "Pt 2: The Role of the Judiciary & Citizenship"
+        ]
+      },
+      English: {
+        name: "Poorvi (New English)",
+        icon: "📖",
+        chapters: [
+          "Unit 1: Wit and Wisdom",
+          "Unit 2: Values and Dispositions",
+          "Unit 3: Mystery and Magic",
+          "Unit 4: Environment & Science",
+          "Grammar, Notice & Creative Writing"
+        ]
+      },
+      Hindi: {
+        name: "Malhar (मल्हार - नई हिंदी)",
+        icon: "✍️",
+        chapters: [
+          "मल्हार: गद्य एवं पद्य खंड (NCF नया पाठ्यक्रम)",
+          "व्याकरण: संज्ञा, सर्वनाम, विशेषण, समास और मुहावरे",
+          "रचनात्मक लेखन: पत्र, अनुच्छेद एवं संवाद लेखन"
+        ]
+      }
     }
   },
   "Class 9": {
-    label: "Class 9th",
-    streamTag: "CBSE / State Prep",
+    label: "Class 9th (New 2026-27)",
+    streamTag: "Ganita Manjari & Exploration",
     proPrice: 19,
     topperPrice: 39,
     defaultSubs: ["Maths", "Science", "SST", "English", "Hindi", "IT_AI"],
     teaser: {
-      subject: "Class 9 Physics (Motion & Force)",
-      question: "If the mass of a body is doubled and its velocity becomes half, its Linear Momentum (p = mv) will:",
-      options: ["A) Become double", "B) Become half", "C) Remain the same", "D) Become four times"],
+      subject: "Class 9 Science Exploration (New NCERT)",
+      question: "In the new Class 9 chapter 'Work, Energy and Simple Machines', which simple machine uses a grooved wheel and a rope to lift heavy loads?",
+      options: ["A) Inclined Plane", "B) Wedge", "C) Pulley", "D) Screw"],
       correctIndex: 2,
-      explanation: "Momentum p' = (2m) * (v/2) = mv = p. So the momentum remains unchanged!"
+      explanation: "A pulley is a simple machine consisting of a grooved wheel and rope used to change the direction of force and lift loads."
     },
     leaders: [
       { name: "Shaurya P. (Noida)", mins: 265, chaps: 11, tier: "TOPPER" },
@@ -88,12 +158,84 @@ var MULTI_CLASS_CATALOG = {
       { name: "Yash V. (Patna)", mins: 145, chaps: 6, tier: "FREE" }
     ],
     subjects: {
-      Maths: { name: "Mathematics (Class 9)", icon: "📐", chapters: ["Ch 1: Number Systems", "Ch 2: Polynomials", "Ch 3: Coordinate Geometry", "Ch 4: Linear Equations in Two Variables", "Ch 5: Lines and Angles", "Ch 6: Triangles", "Ch 7: Quadrilaterals", "Ch 8: Circles", "Ch 9: Heron Formula", "Ch 10: Surface Areas and Volumes", "Ch 11: Statistics"] },
-      Science: { name: "Science (Class 9)", icon: "🔬", chapters: ["Ch 1: Matter in Our Surroundings", "Ch 2: Is Matter Around Us Pure", "Ch 3: Atoms and Molecules", "Ch 4: Structure of the Atom", "Ch 5: Fundamental Unit of Life (Cell)", "Ch 6: Tissues", "Ch 7: Motion", "Ch 8: Force and Laws of Motion", "Ch 9: Gravitation", "Ch 10: Work and Energy", "Ch 11: Sound"] },
-      SST: { name: "Social Science (Class 9)", icon: "🌍", chapters: ["History: The French Revolution", "History: Socialism in Europe", "History: Nazism & Rise of Hitler", "Geography: India Size & Location", "Geography: Physical Features of India", "Geography: Drainage & Climate", "Civics: What is Democracy?", "Civics: Constitutional Design", "Economics: People as Resource"] },
-      English: { name: "English Beehive & Moments", icon: "📖", chapters: ["The Fun They Had", "The Sound of Music", "The Little Girl", "The Lost Child", "Grammar & Analytical Paragraph"] },
-      Hindi: { name: "Hindi Kshitij & Kritika", icon: "✍️", chapters: ["दो बैलों की कथा", "ल्हासा की ओर", "कबीर की साखियाँ", "व्याकरण एवं पत्र लेखन"] },
-      IT_AI: { name: "IT (402) / AI (417)", icon: "💻", chapters: ["Employability Skills", "Digital Documentation", "Electronic Spreadsheet", "AI Project Cycle"] }
+      Maths: {
+        name: "Ganita Manjari (New Maths)",
+        icon: "📐",
+        chapters: [
+          "Ch 1: Orienting Yourself: The Use of Coordinates",
+          "Ch 2: Introduction to Linear Polynomials",
+          "Ch 3: The World of Numbers",
+          "Ch 4: Exploring Algebraic Identities",
+          "Ch 5: I'm Up and Down, and Round and Round",
+          "Ch 6: Measuring Space: Perimeter and Area",
+          "Ch 7: The Mathematics of Maybe: Introduction to Probability",
+          "Ch 8: Predicting What Comes Next: Exploring Sequences & Progressions",
+          "Part II: Geometry of Lines, Triangles, Circles & Data Analysis"
+        ]
+      },
+      Science: {
+        name: "Science Exploration (New 2026-27)",
+        icon: "🔬",
+        chapters: [
+          "Ch 1: Exploration: Entering the World of Secondary Science",
+          "Ch 2: Cell: The Building Block of Life",
+          "Ch 3: Tissues in Action",
+          "Ch 4: Describing Motion Around Us",
+          "Ch 5: Exploring Mixtures and Their Separation",
+          "Ch 6: How Forces Affect Motion",
+          "Ch 7: Work, Energy and Simple Machines (Levers, Pulleys & Ramps)",
+          "Ch 8: Journey Inside the Atom",
+          "Ch 9: Atomic Foundations of Matter",
+          "Ch 10: Sound Waves: Characteristics and Applications",
+          "Ch 11: Reproduction: How Life Continues",
+          "Ch 12: Patterns in Life: Diversity and Classification",
+          "Ch 13: Earth as a System: Energy, Matter and Life"
+        ]
+      },
+      SST: {
+        name: "Understanding Society: India & Beyond",
+        icon: "🌍",
+        chapters: [
+          "Ch 1: Understanding Social Science",
+          "Ch 2: Shaping of the Earth's Surface (Geography)",
+          "Ch 3: Atmosphere and Climate (Geography)",
+          "Ch 4: Early Humans and Beginning of Civilization (History)",
+          "Ch 5: State and Society up to 1000 CE (History)",
+          "Ch 6: Understanding Democracy (Political Science)",
+          "Ch 7: Elections (Political Science)",
+          "Ch 8: Building Blocks in Economics: The Problem of Choice",
+          "Ch 9: The Price Puzzle: What Drives the Market"
+        ]
+      },
+      English: {
+        name: "Kaveri (New English 2026-27)",
+        icon: "📖",
+        chapters: [
+          "Kaveri Prose (Chapters 1 to 8)",
+          "Kaveri Poetry (Poems 1 to 8)",
+          "Critical Interpretation & Reading Comprehension",
+          "Grammar & Original Analytical Writing"
+        ]
+      },
+      Hindi: {
+        name: "Ganga (गंगा - नई हिंदी 2026-27)",
+        icon: "✍️",
+        chapters: [
+          "गंगा: गद्य एवं काव्य खंड (नवीनतम NCERT 2026-27)",
+          "व्याकरण: उपसर्ग-प्रत्यय, समास, अलंकार एवं वाक्य भेद",
+          "लेखन कौशल: अनुच्छेद, पत्र, संवाद एवं सूचना लेखन"
+        ]
+      },
+      IT_AI: {
+        name: "IT (402) / AI (417) & Holistic Core",
+        icon: "💻",
+        chapters: [
+          "Part 1: Employability & Communication Skills",
+          "Part 2: Digital Documentation & Spreadsheets",
+          "Part 3: AI Project Cycle & Data Literacy",
+          "NCF Holistic Track: Individuals in Society"
+        ]
+      }
     }
   },
   "Class 10": {
