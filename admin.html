@@ -382,4 +382,128 @@
       try {
         await fetch(getApiUrl() + "/admin/offers", {
           method: "POST",
-          headers: { "Content-Type": "application/json
+          headers: { "Content-Type": "application/json", "x-admin-key": getPin() },
+          body: JSON.stringify(newOffer)
+        });
+      } catch (err) {}
+      e.target.reset();
+      window.loadAdminDashboard();
+    };
+
+    window.deleteOffer = async function(id, idx) {
+      var offers = JSON.parse(localStorage.getItem("bp_offers") || "[]");
+      offers.splice(idx, 1);
+      localStorage.setItem("bp_offers", JSON.stringify(offers));
+      try {
+        await fetch(getApiUrl() + "/admin/offers/" + id, {
+          method: "DELETE",
+          headers: { "x-admin-key": getPin() }
+        });
+      } catch (err) {}
+      window.loadAdminDashboard();
+    };
+
+    window.createMockTest = async function(e) {
+      e.preventDefault();
+      var questions = [];
+      for (var i = 0; i < 10; i++) {
+        questions.push({
+          q: (i + 1) + ". " + document.getElementById("q_text_" + i).value.trim(),
+          options: [
+            document.getElementById("q_" + i + "_opt0").value.trim(),
+            document.getElementById("q_" + i + "_opt1").value.trim(),
+            document.getElementById("q_" + i + "_opt2").value.trim(),
+            document.getElementById("q_" + i + "_opt3").value.trim()
+          ],
+          ans: Number(document.getElementById("q_ans_" + i).value)
+        });
+      }
+      var newTest = {
+        _id: "mt_" + Date.now(),
+        title: document.getElementById("mtTitle").value.trim(),
+        subject: document.getElementById("mtSubject").value,
+        questions: questions
+      };
+      var customTests = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
+      customTests.unshift(newTest);
+      localStorage.setItem("bp_mocktests", JSON.stringify(customTests));
+
+      try {
+        await fetch(getApiUrl() + "/admin/mocktests", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-admin-key": getPin() },
+          body: JSON.stringify(newTest)
+        });
+      } catch (err) {}
+      alert("10-Mark MCQ Mock Test Published!");
+      e.target.reset();
+      window.loadAdminDashboard();
+    };
+
+    window.deleteMockTest = async function(id, idx) {
+      var customTests = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
+      customTests.splice(idx, 1);
+      localStorage.setItem("bp_mocktests", JSON.stringify(customTests));
+      try {
+        await fetch(getApiUrl() + "/admin/mocktests/" + id, {
+          method: "DELETE",
+          headers: { "x-admin-key": getPin() }
+        });
+      } catch (err) {}
+      window.loadAdminDashboard();
+    };
+
+    window.createTopperNote = async function(e) {
+      e.preventDefault();
+      var subject = document.getElementById("tnSubject").value;
+      var title = document.getElementById("tnTitle").value.trim();
+      var bullets = document.getElementById("tnBullets").value.split("\n").map(function(l) { return l.trim(); }).filter(Boolean);
+      var newNote = { _id: "tn_" + Date.now(), subject: subject, title: title, bullets: bullets };
+
+      var customNotes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
+      customNotes.unshift(newNote);
+      localStorage.setItem("bp_toppernotes", JSON.stringify(customNotes));
+
+      try {
+        await fetch(getApiUrl() + "/admin/toppernotes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-admin-key": getPin() },
+          body: JSON.stringify(newNote)
+        });
+      } catch (err) {}
+      alert("Topper VIP 5-Min Note Published!");
+      e.target.reset();
+      window.loadAdminDashboard();
+    };
+
+    window.deleteTopperNote = async function(id, idx) {
+      var customNotes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
+      customNotes.splice(idx, 1);
+      localStorage.setItem("bp_toppernotes", JSON.stringify(customNotes));
+      try {
+        await fetch(getApiUrl() + "/admin/toppernotes/" + id, {
+          method: "DELETE",
+          headers: { "x-admin-key": getPin() }
+        });
+      } catch (err) {}
+      window.loadAdminDashboard();
+    };
+
+    window.changeStudentTier = async function(email, tier) {
+      var students = JSON.parse(localStorage.getItem("bp_all_students") || "[]").map(function(s) {
+        return s.email === email ? Object.assign({}, s, { tier: tier }) : s;
+      });
+      localStorage.setItem("bp_all_students", JSON.stringify(students));
+
+      try {
+        await fetch(getApiUrl() + "/admin/student-tier", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", "x-admin-key": getPin() },
+          body: JSON.stringify({ email: email, tier: tier })
+        });
+      } catch (err) {}
+      window.loadAdminDashboard();
+    };
+  </script>
+</body>
+</html>
