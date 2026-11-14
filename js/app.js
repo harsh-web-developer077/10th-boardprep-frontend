@@ -40,7 +40,7 @@ const DEFAULT_COUPONS = [
 
 function getCurrentUser() {
   try {
-    const raw = localStorage.getItem("bp_user");
+    var raw = localStorage.getItem("bp_user");
     return raw ? JSON.parse(raw) : null;
   } catch (e) {
     return null;
@@ -49,8 +49,8 @@ function getCurrentUser() {
 
 function saveCurrentUser(user) {
   localStorage.setItem("bp_user", JSON.stringify(user));
-  const all = JSON.parse(localStorage.getItem("bp_all_students") || "[]");
-  const idx = all.findIndex(s => s.email === user.email);
+  var all = JSON.parse(localStorage.getItem("bp_all_students") || "[]");
+  var idx = all.findIndex(function(s) { return s.email === user.email; });
   if (idx >= 0) all[idx] = user;
   else all.unshift(user);
   localStorage.setItem("bp_all_students", JSON.stringify(all));
@@ -58,15 +58,15 @@ function saveCurrentUser(user) {
 }
 
 function updateNavbarUser() {
-  const user = getCurrentUser();
-  let btn = document.getElementById("navUserBtn");
-  const nav = document.querySelector(".nav-links");
+  var user = getCurrentUser();
+  var btn = document.getElementById("navUserBtn");
+  var nav = document.querySelector(".nav-links");
 
-  if (!btn && nav && !window.location.pathname.includes("admin.html")) {
+  if (!btn && nav && window.location.pathname.indexOf("admin.html") === -1) {
     btn = document.createElement("button");
     btn.id = "navUserBtn";
     btn.className = "btn btn-electric";
-    btn.onclick = () => {
+    btn.onclick = function() {
       if (document.getElementById("loginModal")) openLoginModal();
       else window.location.href = "index.html";
     };
@@ -75,27 +75,30 @@ function updateNavbarUser() {
 
   if (!btn) return;
   if (user && user.name) {
-    btn.innerHTML = `⚡ ${user.name.split(" ")[0]} <span class="badge badge-${user.tier \vert{}\vert{} "free"}">${(user.tier || "free").toUpperCase()}</span>`;
+    var firstName = user.name.split(" ")[0];
+    var tier = (user.tier || "free").toLowerCase();
+    btn.innerHTML = "⚡ " + firstName + ' <span class="badge badge-' + tier + '">' + tier.toUpperCase() + "</span>";
   } else {
-    btn.innerHTML = `Sign In / Register`;
+    btn.innerHTML = "Sign In / Register";
   }
 }
 
-async function syncUserToBackend(extraPayload = {}) {
-  const u = getCurrentUser();
+async function syncUserToBackend(extraPayload) {
+  var u = getCurrentUser();
   if (!u || !u.email) return;
+  var payload = Object.assign({
+    email: u.email,
+    completedChapters: u.completedChapters || [],
+    selectedSubjects: u.selectedSubjects || [],
+    examDates: u.examDates || {},
+    personalNotes: u.personalNotes || []
+  }, extraPayload || {});
+
   try {
-    await fetch(`${CONFIG.API_BASE_URL}/student/sync`, {
+    await fetch(CONFIG.API_BASE_URL + "/student/sync", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: u.email,
-        completedChapters: u.completedChapters || [],
-        selectedSubjects: u.selectedSubjects || [],
-        examDates: u.examDates || {},
-        personalNotes: u.personalNotes || [],
-        ...extraPayload
-      })
+      body: JSON.stringify(payload)
     });
   } catch (e) {
     console.warn("Sync fallback active:", e);
@@ -103,19 +106,60 @@ async function syncUserToBackend(extraPayload = {}) {
 }
 
 async function sendInstantEmail(subject, payloadObj) {
+  var bodyData = Object.assign({
+    _subject: subject,
+    _template: "table",
+    _captcha: "false"
+  }, payloadObj || {});
+
   try {
-    await fetch(`https://formsubmit.co/ajax/${CONFIG.ADMIN_EMAIL}`, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ _subject: subject, _template: "table", _captcha: "false", ...payloadObj }) }); } catch (e) { console.warn("FormSubmit notice:", e); } }  async function handleStudentSignIn(e) { e.preventDefault(); const name = document.getElementById("loginName").value.trim(); const email = document.getElementById("loginEmail").value.trim().toLowerCase(); const phone = document.getElementById("loginPhone").value.trim();  const existingChaps = JSON.parse(localStorage.getItem("bp_chapters") \vert{}\vert{} "[]"); const existingDates = JSON.parse(localStorage.getItem("bp_examdates") \vert{}\vert{} "{}"); const existingSubs = JSON.parse(localStorage.getItem("bp_subjects") \vert{}\vert{} '["Maths","Science","SST","English","Hindi","IT_AI"]');  let userObj = { name, email, phone, tier: "free", studyMinutes: 0, pomodoroSessions: 0, selectedSubjects: existingSubs, completedChapters: existingChaps, examDates: existingDates, personalNotes: [], mockScores: [], lastActive: new Date().toISOString() };  try { const res = await fetch(`${CONFIG.API_BASE_URL}/auth/signin`, {
+    await fetch("https://formsubmit.co/ajax/" + CONFIG.ADMIN_EMAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(bodyData)
+    });
+  } catch (e) {
+    console.warn("FormSubmit notice:", e);
+  }
+}
+
+async function handleStudentSignIn(e) {
+  e.preventDefault();
+  var name = document.getElementById("loginName").value.trim();
+  var email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  var phone = document.getElementById("loginPhone").value.trim();
+
+  var existingChaps = JSON.parse(localStorage.getItem("bp_chapters") || "[]");
+  var existingDates = JSON.parse(localStorage.getItem("bp_examdates") || "{}");
+  var existingSubs = JSON.parse(localStorage.getItem("bp_subjects") || '["Maths","Science","SST","English","Hindi","IT_AI"]');
+
+  var userObj = {
+    name: name,
+    email: email,
+    phone: phone,
+    tier: "free",
+    studyMinutes: 0,
+    pomodoroSessions: 0,
+    selectedSubjects: existingSubs,
+    completedChapters: existingChaps,
+    examDates: existingDates,
+    personalNotes: [],
+    mockScores: [],
+    lastActive: new Date().toISOString()
+  };
+
+  try {
+    var res = await fetch(CONFIG.API_BASE_URL + "/auth/signin", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, phone })
+      body: JSON.stringify({ name: name, email: email, phone: phone })
     });
-    const data = await res.json();
-    if (data.success && data.student) {
-      userObj = {
-        ...data.student,
-        completedChapters: data.student.completedChapters?.length ? data.student.completedChapters : existingChaps,
+    var data = await res.json();
+    if (data && data.success && data.student) {
+      userObj = Object.assign({}, data.student, {
+        completedChapters: (data.student.completedChapters && data.student.completedChapters.length) ? data.student.completedChapters : existingChaps,
         examDates: (data.student.examDates && Object.keys(data.student.examDates).length) ? data.student.examDates : existingDates
-      };
+      });
     }
   } catch (err) {
     console.warn("Offline fallback during sign-in:", err);
@@ -124,7 +168,7 @@ async function sendInstantEmail(subject, payloadObj) {
   saveCurrentUser(userObj);
   syncUserToBackend();
 
-  sendInstantEmail(`🚀 New Student Signed In: ${name}`, {
+  sendInstantEmail("New Student Signed In: " + name, {
     Event: "New Student Registration on Sparsh BoardPrep",
     Student_Name: name,
     Email: email,
@@ -138,12 +182,12 @@ async function sendInstantEmail(subject, payloadObj) {
 }
 
 function openLoginModal() {
-  const m = document.getElementById("loginModal");
+  var m = document.getElementById("loginModal");
   if (m) m.classList.add("active");
 }
 
 function closeLoginModal() {
-  const m = document.getElementById("loginModal");
+  var m = document.getElementById("loginModal");
   if (m) m.classList.remove("active");
 }
 
@@ -152,80 +196,66 @@ function getActiveCoupons() {
 }
 
 function getMockTests() {
-  const custom = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
-  const defaults = (typeof STUDY_DATA !== "undefined" && STUDY_DATA.defaultMockTests) ? STUDY_DATA.defaultMockTests : [];
-  return [...custom, ...defaults];
+  var custom = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
+  var defaults = (typeof STUDY_DATA !== "undefined" && STUDY_DATA.defaultMockTests) ? STUDY_DATA.defaultMockTests : [];
+  return custom.concat(defaults);
 }
 
 function getTopperNotes() {
-  const custom = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
-  const defaults = (typeof STUDY_DATA !== "undefined" && STUDY_DATA.fiveMinNotes) ? STUDY_DATA.fiveMinNotes : [];
-  return [...custom, ...defaults];
+  var custom = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
+  var defaults = (typeof STUDY_DATA !== "undefined" && STUDY_DATA.fiveMinNotes) ? STUDY_DATA.fiveMinNotes : [];
+  return custom.concat(defaults);
 }
 
-// 1. Auto-Inject Live Student Activity Ticker Below Navbar
 function initLiveActivityTicker() {
-  const navbar = document.querySelector(".navbar");
-  if (!navbar || document.getElementById("liveActivityTicker") || window.location.pathname.includes("admin.html")) return;
+  var navbar = document.querySelector(".navbar");
+  if (!navbar || document.getElementById("liveActivityTicker") || window.location.pathname.indexOf("admin.html") !== -1) return;
 
-  const user = getCurrentUser();
-  const userPersonalFeed = user
-    ? `<span class="ticker-item"><span class="ticker-dot"></span>Welcome back, <strong>${user.name.split(" ")[0]}</strong>! Current Tier: <strong>${(user.tier || "free").toUpperCase()}</strong></span>`
-    : `<span class="ticker-item"><span class="ticker-dot"></span><strong>48 Class 10th students</strong> completed a 25-min Pomodoro sprint today!</span>`;
+  var user = getCurrentUser();
+  var userPersonalFeed = user
+    ? '<span class="ticker-item"><span class="ticker-dot"></span>Welcome back, <strong>' + user.name.split(" ")[0] + '</strong>! Current Tier: <strong>' + (user.tier || "free").toUpperCase() + '</strong></span>'
+    : '<span class="ticker-item"><span class="ticker-dot"></span><strong>48 Class 10th students</strong> completed a 25-min Pomodoro sprint today!</span>';
 
-  const tickerHTML = `
-    <div class="live-ticker-wrap" id="liveActivityTicker">
-      <div class="live-ticker-track">
-        ${userPersonalFeed}
-        <span class="ticker-item">⚡ <strong>Aarav S. (Delhi)</strong> just unlocked <strong>Topper VIP (₹49)</strong></span>
-        <span class="ticker-item">🔥 <strong>Riya M.</strong> scored <strong>10/10</strong> in the Science Rapid MCQ Mock Test</span>
-        <span class="ticker-item">👑 <strong>Kabir V. (Jaipur)</strong> downloaded the <strong>Maths All-Formula Cheat Sheet PDF</strong></span>
-        <span class="ticker-item">🎟️ Use Coupon <strong>SPARSH20</strong> for an instant <strong>20% OFF</strong> on Pro &amp; Topper plans!</span>
-        <span class="ticker-item">⏱️ <strong>Diya K.</strong> just ticked off <strong>Ch 9: Light Reflection &amp; Refraction</strong></span>
-      </div>
-    </div>
-  `;
+  var tickerHTML = '<div class="live-ticker-wrap" id="liveActivityTicker">' +
+    '<div class="live-ticker-track">' +
+      userPersonalFeed +
+      '<span class="ticker-item">⚡ <strong>Aarav S. (Delhi)</strong> just unlocked <strong>Topper VIP (₹49)</strong></span>' +
+      '<span class="ticker-item">🔥 <strong>Riya M.</strong> scored <strong>10/10</strong> in the Science Rapid MCQ Mock Test</span>' +
+      '<span class="ticker-item">👑 <strong>Kabir V. (Jaipur)</strong> downloaded the <strong>Maths All-Formula Cheat Sheet PDF</strong></span>' +
+      '<span class="ticker-item">🎟️ Use Coupon <strong>SPARSH20</strong> for an instant <strong>20% OFF</strong> on Pro &amp; Topper plans!</span>' +
+      '<span class="ticker-item">⏱️ <strong>Diya K.</strong> just ticked off <strong>Ch 9: Light Reflection &amp; Refraction</strong></span>' +
+    '</div>' +
+  '</div>';
 
   navbar.insertAdjacentHTML("afterend", tickerHTML);
 }
 
-// 2. Auto-Inject Floating WhatsApp Support Button
 function initFloatingWhatsApp() {
-  if (document.getElementById("waSupportBtn") || window.location.pathname.includes("admin.html")) return;
+  if (document.getElementById("waSupportBtn") || window.location.pathname.indexOf("admin.html") !== -1) return;
 
-  const adminWhatsAppNumber = "919876543210";
-  const user = getCurrentUser();
-  const studentInfo = user ? ` (Name: ${user.name}, Email:${user.email})` : "";
-  const prefilledMsg = encodeURIComponent(
-    `Hi Sparsh Team! 👋 I need help with Sparsh BoardPrep / Pro & Topper VIP activation${studentInfo}.`
-  );
+  var adminWhatsAppNumber = "919876543210";
+  var user = getCurrentUser();
+  var studentInfo = user ? " (Name: " + user.name + ", Email: " + user.email + ")" : "";
+  var prefilledMsg = encodeURIComponent("Hi Sparsh Team! I need help with Sparsh BoardPrep / Pro & Topper VIP activation" + studentInfo + ".");
 
-  const btn = document.createElement("a");
+  var btn = document.createElement("a");
   btn.id = "waSupportBtn";
   btn.className = "wa-float-btn";
-  btn.href = `https://wa.me/${adminWhatsAppNumber}?text=${prefilledMsg}`;
+  btn.href = "https://wa.me/" + adminWhatsAppNumber + "?text=" + prefilledMsg;
   btn.target = "_blank";
   btn.rel = "noopener noreferrer";
-  btn.innerHTML = `<span class="wa-float-icon">💬</span><span class="wa-text">WhatsApp Support / Instant Unlock</span>`;
+  btn.innerHTML = '<span class="wa-float-icon">💬</span><span class="wa-text">WhatsApp Support / Instant Unlock</span>';
 
   document.body.appendChild(btn);
 }
 
-// 3. Auto-Inject Daily Quiz Teaser & Live Top 5 Leaderboard on Study Hub (index.html)
 function initViralConversionWidgets() {
-  const isHomePage = window.location.pathname === "/" || window.location.pathname.endsWith("index.html");
-  const mainContainer = document.querySelector("main.container") || document.querySelector("main");
+  var isHomePage = window.location.pathname === "/" || window.location.pathname.indexOf("index.html") !== -1;
+  var mainContainer = document.querySelector("main.container") || document.querySelector("main");
   if (!isHomePage || !mainContainer || document.getElementById("viralWidgetsSection")) return;
 
-  const user = getCurrentUser();
-  const userRow = user ? {
-    name: `${user.name.split(" ")[0]} (You)`,
-    mins: Math.max(user.studyMinutes || 25, 25),
-    chaps: (user.completedChapters || []).length || 2,
-    tier: (user.tier || "free").toUpperCase()
-  } : null;
-
-  const defaultLeaders = [
+  var user = getCurrentUser();
+  var defaultLeaders = [
     { name: "Aarav S. (Delhi)", mins: 325, chaps: 14, tier: "TOPPER" },
     { name: "Riya M. (Jaipur)", mins: 275, chaps: 12, tier: "TOPPER" },
     { name: "Kabir V. (Mumbai)", mins: 225, chaps: 10, tier: "PRO" },
@@ -233,26 +263,68 @@ function initViralConversionWidgets() {
     { name: "Rohan P. (Pune)", mins: 150, chaps: 7, tier: "FREE" }
   ];
 
-  if (userRow) {
-    defaultLeaders.push(userRow);
-    defaultLeaders.sort((a, b) => b.mins - a.mins);
+  if (user && user.name) {
+    defaultLeaders.push({
+      name: user.name.split(" ")[0] + " (You)",
+      mins: Math.max(user.studyMinutes || 25, 25),
+      chaps: (user.completedChapters || []).length || 2,
+      tier: (user.tier || "free").toUpperCase()
+    });
+    defaultLeaders.sort(function(a, b) { return b.mins - a.mins; });
   }
 
-  const top5 = defaultLeaders.slice(0, 5);
-  const medals = ["🥇", "🥈", "🥉", "⚡", "⚡"];
+  var top5 = defaultLeaders.slice(0, 5);
+  var medals = ["🥇", "🥈", "🥉", "⚡", "⚡"];
+  var rowsHtml = "";
 
-  const section = document.createElement("section");
+  for (var i = 0; i < top5.length; i++) {
+    var s = top5[i];
+    rowsHtml += '<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:rgba(255,255,255,0.03);border:1px solid rgba(0,242,254,0.18);border-radius:10px;">' +
+      '<div><strong>' + medals[i] + " " + (i + 1) + ". " + s.name + '</strong> <span class="badge badge-' + s.tier.toLowerCase() + '" style="margin-left:6px;font-size:0.68rem;">' + s.tier + '</span></div>' +
+      '<div style="text-align:right;font-size:0.82rem;color:#a5f3fc;"><strong>' + s.mins + ' mins</strong> · ' + s.chaps + ' chaps</div>' +
+    '</div>';
+  }
+
+  var section = document.createElement("section");
   section.id = "viralWidgetsSection";
   section.className = "grid-2";
   section.style.marginTop = "28px";
 
-  section.innerHTML = `
-    <div class="card">
-      <span class="badge badge-pro">🔥 DAILY BOARD EXAM TEASER</span>
-      <h3 style="margin:8px 0;">1-Click Question of the Day (Science)</h3>
-      <p style="font-size:0.92rem;color:#e2e8f0;margin-bottom:14px;">
-        <strong>Q:</strong> Power of a convex lens of focal length <strong>50 cm</strong> is:
-      </p>
-      <div style="display:grid;gap:8px;" id="dailyQuizOptions">
-        <button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="window.checkDailyQuiz(this, false)">A) +0.5 Dioptre (D)</button>
-        <button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="window.checkDaily
+  section.innerHTML = '<div class="card">' +
+      '<span class="badge badge-pro">🔥 DAILY BOARD EXAM TEASER</span>' +
+      '<h3 style="margin:8px 0;">1-Click Question of the Day (Science)</h3>' +
+      '<p style="font-size:0.92rem;color:#e2e8f0;margin-bottom:14px;"><strong>Q:</strong> Power of a convex lens of focal length <strong>50 cm</strong> is:</p>' +
+      '<div style="display:grid;gap:8px;" id="dailyQuizOptions">' +
+        '<button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="window.checkDailyQuiz(this, false)">A) +0.5 Dioptre (D)</button>' +
+        '<button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="window.checkDailyQuiz(this, true)">B) +2.0 Dioptre (D)</button>' +
+        '<button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="window.checkDailyQuiz(this, false)">C) -2.0 Dioptre (D)</button>' +
+        '<button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="window.checkDailyQuiz(this, false)">D) +50 Dioptre (D)</button>' +
+      '</div>' +
+      '<div id="dailyQuizFeedback" style="display:none;margin-top:14px;padding:12px;border-radius:10px;background:rgba(0,242,254,0.08);border:1px solid var(--border-cyan);"></div>' +
+    '</div>' +
+    '<div class="card">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+        '<span class="badge badge-topper">🏆 LIVE INDIA LEADERBOARD</span>' +
+        '<small style="color:var(--text-muted);font-size:0.75rem;">Updated Live</small>' +
+      '</div>' +
+      '<h3 style="margin:8px 0;">Top 5 Weekly Class 10th Scholars</h3>' +
+      '<p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;">Run 25-min Pomodoro sprints &amp; tick chapters to climb the ranks!</p>' +
+      '<div style="display:grid;gap:8px;">' + rowsHtml + '</div>' +
+    '</div>';
+
+  mainContainer.appendChild(section);
+}
+
+window.checkDailyQuiz = function(btnEl, isCorrect) {
+  var box = document.getElementById("dailyQuizFeedback");
+  var allBtns = document.querySelectorAll("#dailyQuizOptions button");
+  for (var i = 0; i < allBtns.length; i++) {
+    allBtns[i].disabled = true;
+  }
+
+  if (isCorrect) {
+    btnEl.style.borderColor = "#10b981";
+    btnEl.style.background = "rgba(16,185,129,0.2)";
+    box.innerHTML = '<strong style="color:#10b981;">✅ Spot On! (+1 Mark)</strong>' +
+      '<p style="font-size:0.84rem;margin:6px 0 10px;">Formula: P = 100 / f(cm) = 100 / 50 = +2.0 D.</p>' +
+      '<a href="pricing.html" class="btn btn-electric" style="width:100%;">Unlock Full 10-Mark Mock Tests &
