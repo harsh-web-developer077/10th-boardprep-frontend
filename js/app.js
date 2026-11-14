@@ -9,7 +9,7 @@ const CONFIG = {
 const DEFAULT_OFFERS = [
   {
     _id: "off1",
-    title: "Oswaal CBSE Sample Question Papers (Classes 9, 10, 11 & 12)",
+    title: "Oswaal CBSE Sample Question Papers (Classes 8 to 12 All Streams)",
     priceText: "Rs 299 (35% OFF)",
     badge: "BESTSELLER",
     link: "https://www.amazon.in/s?k=oswaal+cbse+sample+paper",
@@ -17,7 +17,7 @@ const DEFAULT_OFFERS = [
   },
   {
     _id: "off2",
-    title: "Educart Final Revision Question Bank (All Streams)",
+    title: "Educart Final Revision Question Bank (All Classes & Streams)",
     priceText: "Rs 249",
     badge: "TOPPER PICK",
     link: "https://www.amazon.in/s?k=educart+question+bank",
@@ -43,6 +43,20 @@ var MULTI_CLASS_CATALOG = {
     label: "Class 8th",
     streamTag: "NCERT Foundation",
     defaultSubs: ["Maths", "Science", "SST", "English", "Hindi"],
+    teaser: {
+      subject: "Class 8 Science & Maths",
+      question: "Which microorganism is responsible for converting milk into curd and is rich in Vitamin B12?",
+      options: ["A) Amoeba", "B) Lactobacillus bacteria", "C) Rhizobium", "D) Penicillium"],
+      correctIndex: 1,
+      explanation: "Lactobacillus multiplies in milk and converts lactose sugar into lactic acid, forming curd."
+    },
+    leaders: [
+      { name: "Vihaan K. (Delhi)", mins: 210, chaps: 9, tier: "TOPPER" },
+      { name: "Ananya S. (Jaipur)", mins: 185, chaps: 8, tier: "PRO" },
+      { name: "Reyansh T. (Pune)", mins: 160, chaps: 7, tier: "PRO" },
+      { name: "Myra G. (Indore)", mins: 135, chaps: 6, tier: "FREE" },
+      { name: "Atharv M. (Lucknow)", mins: 110, chaps: 5, tier: "FREE" }
+    ],
     subjects: {
       Maths: { name: "Mathematics (Class 8)", icon: "📐", chapters: ["Ch 1: Rational Numbers", "Ch 2: Linear Equations in One Variable", "Ch 3: Understanding Quadrilaterals", "Ch 4: Data Handling", "Ch 5: Squares and Square Roots", "Ch 6: Cubes and Cube Roots", "Ch 7: Comparing Quantities", "Ch 8: Algebraic Expressions", "Ch 9: Mensuration", "Ch 10: Exponents and Powers"] },
       Science: { name: "Science (Class 8)", icon: "🔬", chapters: ["Ch 1: Crop Production & Management", "Ch 2: Microorganisms", "Ch 3: Coal and Petroleum", "Ch 4: Combustion and Flame", "Ch 5: Reproduction in Animals", "Ch 6: Force and Pressure", "Ch 7: Friction", "Ch 8: Sound", "Ch 9: Chemical Effects of Electric Current", "Ch 10: Light"] },
@@ -55,6 +69,20 @@ var MULTI_CLASS_CATALOG = {
     label: "Class 9th",
     streamTag: "CBSE / State Prep",
     defaultSubs: ["Maths", "Science", "SST", "English", "Hindi", "IT_AI"],
+    teaser: {
+      subject: "Class 9 Physics (Motion & Force)",
+      question: "If the mass of a body is doubled and its velocity becomes half, its Linear Momentum (p = mv) will:",
+      options: ["A) Become double", "B) Become half", "C) Remain the same", "D) Become four times"],
+      correctIndex: 2,
+      explanation: "Momentum p' = (2m) * (v/2) = mv = p. So the momentum remains unchanged!"
+    },
+    leaders: [
+      { name: "shaurya P. (Noida)", mins: 265, chaps: 11, tier: "TOPPER" },
+      { name: "Kritika R. (Chandigarh)", mins: 240, chaps: 10, tier: "TOPPER" },
+      { name: "Devansh B. (Bhopal)", mins: 195, chaps: 8, tier: "PRO" },
+      { name: "Saanvi L. (Surat)", mins: 170, chaps: 7, tier: "PRO" },
+      { name: "Yash V. (Patna)", mins: 145, chaps: 6, tier: "FREE" }
+    ],
     subjects: {
       Maths: { name: "Mathematics (Class 9)", icon: "📐", chapters: ["Ch 1: Number Systems", "Ch 2: Polynomials", "Ch 3: Coordinate Geometry", "Ch 4: Linear Equations in Two Variables", "Ch 5: Lines and Angles", "Ch 6: Triangles", "Ch 7: Quadrilaterals", "Ch 8: Circles", "Ch 9: Heron Formula", "Ch 10: Surface Areas and Volumes", "Ch 11: Statistics"] },
       Science: { name: "Science (Class 9)", icon: "🔬", chapters: ["Ch 1: Matter in Our Surroundings", "Ch 2: Is Matter Around Us Pure", "Ch 3: Atoms and Molecules", "Ch 4: Structure of the Atom", "Ch 5: Fundamental Unit of Life (Cell)", "Ch 6: Tissues", "Ch 7: Motion", "Ch 8: Force and Laws of Motion", "Ch 9: Gravitation", "Ch 10: Work and Energy", "Ch 11: Sound"] },
@@ -68,12 +96,40 @@ var MULTI_CLASS_CATALOG = {
     label: "Class 10th Boards",
     streamTag: "CBSE & State Board",
     defaultSubs: ["Maths", "Science", "SST", "English", "Hindi", "IT_AI"],
+    teaser: {
+      subject: "Class 10 Science (Light Optics)",
+      question: "Power of a convex lens of focal length 50 cm is:",
+      options: ["A) +0.5 Dioptre (D)", "B) +2.0 Dioptre (D)", "C) -2.0 Dioptre (D)", "D) +50 Dioptre (D)"],
+      correctIndex: 1,
+      explanation: "Always convert cm to metres: P = 100 / f(cm) = 100 / 50 = +2.0 D."
+    },
+    leaders: [
+      { name: "Aarav S. (Delhi)", mins: 325, chaps: 14, tier: "TOPPER" },
+      { name: "Riya M. (Jaipur)", mins: 275, chaps: 12, tier: "TOPPER" },
+      { name: "Kabir V. (Mumbai)", mins: 225, chaps: 10, tier: "PRO" },
+      { name: "Diya K. (Lucknow)", mins: 175, chaps: 8, tier: "PRO" },
+      { name: "Rohan P. (Pune)", mins: 150, chaps: 7, tier: "FREE" }
+    ],
     subjects: null
   },
   "Class 11 Science": {
     label: "Class 11th Science",
     streamTag: "PCM / PCB Stream",
     defaultSubs: ["Physics", "Chemistry", "Maths", "Biology", "English"],
+    teaser: {
+      subject: "Class 11 Physics (Kinematics & Units)",
+      question: "For a projectile launched at an angle θ, the horizontal range R is maximum when θ is:",
+      options: ["A) 30°", "B) 45°", "C) 60°", "D) 90°"],
+      correctIndex: 1,
+      explanation: "Range R = (u² sin 2θ) / g. Since sin 2θ is maximum (1) at 2θ = 90°, θ = 45° gives maximum range."
+    },
+    leaders: [
+      { name: "Aditya N. (Kota)", mins: 360, chaps: 15, tier: "TOPPER" },
+      { name: "Ishita V. (Delhi)", mins: 310, chaps: 13, tier: "TOPPER" },
+      { name: "Kunal S. (Hyderabad)", mins: 260, chaps: 11, tier: "PRO" },
+      { name: "Neha M. (Nagpur)", mins: 215, chaps: 9, tier: "PRO" },
+      { name: "Pranav D. (Bengaluru)", mins: 180, chaps: 7, tier: "FREE" }
+    ],
     subjects: {
       Physics: { name: "Physics (Class 11)", icon: "⚡", chapters: ["Ch 1: Units and Measurements", "Ch 2: Motion in a Straight Line", "Ch 3: Motion in a Plane", "Ch 4: Laws of Motion", "Ch 5: Work, Energy and Power", "Ch 6: System of Particles & Rotational Motion", "Ch 7: Gravitation", "Ch 8: Thermodynamics", "Ch 9: Oscillations and Waves"] },
       Chemistry: { name: "Chemistry (Class 11)", icon: "🧪", chapters: ["Ch 1: Basic Concepts of Chemistry", "Ch 2: Structure of Atom", "Ch 3: Classification of Elements", "Ch 4: Chemical Bonding", "Ch 5: Chemical Thermodynamics", "Ch 6: Equilibrium", "Ch 7: Redox Reactions", "Ch 8: Organic Chemistry Principles", "Ch 9: Hydrocarbons"] },
@@ -86,6 +142,20 @@ var MULTI_CLASS_CATALOG = {
     label: "Class 11th Commerce",
     streamTag: "Accounts / BST / Eco",
     defaultSubs: ["Accountancy", "BusinessStudies", "Economics", "English"],
+    teaser: {
+      subject: "Class 11 Accountancy (Golden Rules)",
+      question: "According to the Traditional Classification of Accounts, 'Debit the receiver, Credit the giver' applies to:",
+      options: ["A) Real Accounts", "B) Nominal Accounts", "C) Personal Accounts", "D) Valuation Accounts"],
+      correctIndex: 2,
+      explanation: "Personal Accounts follow: Debit the receiver, Credit the giver. Real is What comes in/goes out."
+    },
+    leaders: [
+      { name: "Harshita J. (Mumbai)", mins: 295, chaps: 12, tier: "TOPPER" },
+      { name: "Manav G. (Ahmedabad)", mins: 255, chaps: 10, tier: "TOPPER" },
+      { name: "Tanvi K. (Jaipur)", mins: 220, chaps: 9, tier: "PRO" },
+      { name: "chirag B. (Surat)", mins: 185, chaps: 8, tier: "PRO" },
+      { name: "Rashi A. (Delhi)", mins: 140, chaps: 6, tier: "FREE" }
+    ],
     subjects: {
       Accountancy: { name: "Accountancy (Class 11)", icon: "📊", chapters: ["Ch 1: Introduction to Accounting", "Ch 2: Theory Base of Accounting", "Ch 3: Recording of Transactions (Journal & Ledger)", "Ch 4: Bank Reconciliation Statement (BRS)", "Ch 5: Trial Balance & Rectification of Errors", "Ch 6: Depreciation, Provisions and Reserves", "Ch 7: Financial Statements of Sole Proprietorship"] },
       BusinessStudies: { name: "Business Studies (Class 11)", icon: "💼", chapters: ["Ch 1: Nature and Purpose of Business", "Ch 2: Forms of Business Organisation", "Ch 3: Public, Private and Global Enterprises", "Ch 4: Business Services", "Ch 5: Emerging Modes of Business", "Ch 6: Sources of Business Finance", "Ch 7: Internal Trade & International Business"] },
@@ -97,6 +167,20 @@ var MULTI_CLASS_CATALOG = {
     label: "Class 11th Arts",
     streamTag: "Humanities Stream",
     defaultSubs: ["History", "PolScience", "Geography", "Economics", "English"],
+    teaser: {
+      subject: "Class 11 Political Science (Constitution)",
+      question: "Which part of the Indian Constitution is known as the 'Magna Carta of India' (Fundamental Rights)?",
+      options: ["A) Part II", "B) Part III", "C) Part IV (DPSP)", "D) Part IVA"],
+      correctIndex: 1,
+      explanation: "Part III (Articles 12 to 35) guarantees Fundamental Rights to citizens."
+    },
+    leaders: [
+      { name: "Meera S. (Kolkata)", mins: 270, chaps: 11, tier: "TOPPER" },
+      { name: "Arjun D. (Delhi)", mins: 235, chaps: 10, tier: "PRO" },
+      { name: "Kavya N. (Lucknow)", mins: 190, chaps: 8, tier: "PRO" },
+      { name: "Samarth T. (Patna)", mins: 160, chaps: 7, tier: "FREE" },
+      { name: "Zoya M. (Bhopal)", mins: 130, chaps: 5, tier: "FREE" }
+    ],
     subjects: {
       History: { name: "World History (Class 11)", icon: "🏛️", chapters: ["Writing and City Life (Mesopotamia)", "An Empire Across Three Continents", "Nomadic Empires", "The Three Orders", "Changing Cultural Traditions", "Displacing Indigenous Peoples", "Paths to Modernisation"] },
       PolScience: { name: "Political Science (Class 11)", icon: "⚖️", chapters: ["Constitution: Why and How?", "Rights in the Indian Constitution", "Election and Representation", "Executive, Legislature & Judiciary", "Federalism & Local Governments", "Political Theory: Freedom, Equality & Justice"] },
@@ -109,6 +193,20 @@ var MULTI_CLASS_CATALOG = {
     label: "Class 12th Science",
     streamTag: "Boards + JEE/NEET",
     defaultSubs: ["Physics", "Chemistry", "Maths", "Biology", "English"],
+    teaser: {
+      subject: "Class 12 Physics (Electrostatics)",
+      question: "What is the SI unit of Electric Flux (Φ_E)?",
+      options: ["A) Volt / metre", "B) Newton · metre² / Coulomb (N·m²/C)", "C) Coulomb / metre²", "D) Tesla · metre²"],
+      correctIndex: 1,
+      explanation: "Electric flux Φ = E · A = (N/C) · m² = N·m²/C (or Volt·metre)."
+    },
+    leaders: [
+      { name: "Raghav IIT-Target (Kota)", mins: 410, chaps: 18, tier: "TOPPER" },
+      { name: "Shruti NEET (Delhi)", mins: 385, chaps: 16, tier: "TOPPER" },
+      { name: "Aryan K. (Jaipur)", mins: 340, chaps: 14, tier: "TOPPER" },
+      { name: "Palak S. (Chandigarh)", mins: 290, chaps: 12, tier: "PRO" },
+      { name: "Nikhil V. (Pune)", mins: 245, chaps: 10, tier: "PRO" }
+    ],
     subjects: {
       Physics: { name: "Physics (Class 12 Boards)", icon: "⚡", chapters: ["Ch 1: Electric Charges and Fields", "Ch 2: Electrostatic Potential and Capacitance", "Ch 3: Current Electricity", "Ch 4: Moving Charges and Magnetism", "Ch 5: Magnetism and Matter", "Ch 6: Electromagnetic Induction (EMI) & AC", "Ch 7: Ray Optics and Optical Instruments", "Ch 8: Wave Optics", "Ch 9: Dual Nature of Radiation and Matter", "Ch 10: Atoms and Nuclei", "Ch 11: Semiconductor Electronics"] },
       Chemistry: { name: "Chemistry (Class 12 Boards)", icon: "🧪", chapters: ["Ch 1: Solutions", "Ch 2: Electrochemistry", "Ch 3: Chemical Kinetics", "Ch 4: d- and f-Block Elements", "Ch 5: Coordination Compounds", "Ch 6: Haloalkanes and Haloarenes", "Ch 7: Alcohols, Phenols and Ethers", "Ch 8: Aldehydes, Ketones and Carboxylic Acids", "Ch 9: Amines", "Ch 10: Biomolecules"] },
@@ -121,6 +219,20 @@ var MULTI_CLASS_CATALOG = {
     label: "Class 12th Commerce",
     streamTag: "Boards + CUET Prep",
     defaultSubs: ["Accountancy", "BusinessStudies", "Economics", "English"],
+    teaser: {
+      subject: "Class 12 Accountancy (Partnership)",
+      question: "In the absence of a Partnership Deed, interest on a partner's loan to the firm is allowed at:",
+      options: ["A) 10% per annum", "B) 6% per annum", "C) 12% per annum", "D) No interest is allowed"],
+      correctIndex: 1,
+      explanation: "As per the Indian Partnership Act 1932, partners get 6% p.a. interest on loans advanced to the firm when no deed exists."
+    },
+    leaders: [
+      { name: "Siddharth SRCC-Aim (Delhi)", mins: 375, chaps: 15, tier: "TOPPER" },
+      { name: "Muskan J. (Mumbai)", mins: 330, chaps: 14, tier: "TOPPER" },
+      { name: "Yuvraj M. (Jaipur)", mins: 280, chaps: 11, tier: "PRO" },
+      { name: "Nandini R. (Indore)", mins: 240, chaps: 10, tier: "PRO" },
+      { name: "Parth G. (Ahmedabad)", mins: 195, chaps: 8, tier: "FREE" }
+    ],
     subjects: {
       Accountancy: { name: "Accountancy (Class 12 Boards)", icon: "📊", chapters: ["Part A: Accounting for Partnership Firms (Fundamentals)", "Part A: Reconstitution — Admission, Retirement & Death", "Part A: Dissolution of a Partnership Firm", "Part A: Accounting for Share Capital & Debentures", "Part B: Analysis of Financial Statements", "Part B: Accounting Ratios", "Part B: Cash Flow Statement"] },
       BusinessStudies: { name: "Business Studies (Class 12 Boards)", icon: "💼", chapters: ["Ch 1: Nature and Significance of Management", "Ch 2: Principles of Management (Fayol & Taylor)", "Ch 3: Business Environment", "Ch 4: Planning & Organising", "Ch 5: Staffing, Directing & Controlling", "Ch 6: Financial Management & Financial Markets", "Ch 7: Marketing Management & Consumer Protection"] },
@@ -132,6 +244,20 @@ var MULTI_CLASS_CATALOG = {
     label: "Class 12th Arts",
     streamTag: "Humanities Boards",
     defaultSubs: ["History", "PolScience", "Geography", "Economics", "English"],
+    teaser: {
+      subject: "Class 12 History (Bricks, Beads & Bones)",
+      question: "Which Harappan site is famous for its advanced water management system and reservoirs cut into rock?",
+      options: ["A) Kalibangan", "B) Lothal", "C) Dholavira", "D) Banawali"],
+      correctIndex: 2,
+      explanation: "Dholavira (in Gujarat) had sophisticated rock-cut water reservoirs to store rainwater in an arid climate."
+    },
+    leaders: [
+      { name: "Anिका UPSC-Aim (Delhi)", mins: 345, chaps: 14, tier: "TOPPER" },
+      { name: "Ritvik S. (Prayagraj)", mins: 300, chaps: 12, tier: "TOPPER" },
+      { name: "Simran K. (Chandigarh)", mins: 255, chaps: 10, tier: "PRO" },
+      { name: "tushar B. (Patna)", mins: 210, chaps: 9, tier: "PRO" },
+      { name: "Aditi V. (Jaipur)", mins: 175, chaps: 7, tier: "FREE" }
+    ],
     subjects: {
       History: { name: "Indian History (Class 12 Boards)", icon: "🏛️", chapters: ["Part 1: Bricks, Beads and Bones (Harappan)", "Part 1: Kings, Farmers and Towns", "Part 1: Thinkers, Beliefs and Buildings", "Part 2: Through the Eyes of Travellers", "Part 2: Bhakti-Sufi Traditions & Vijayanagara", "Part 3: Rebels and the Raj (1857)", "Part 3: Mahatma Gandhi and the Nationalist Movement", "Part 3: Framing the Constitution"] },
       PolScience: { name: "Political Science (Class 12 Boards)", icon: "⚖️", chapters: ["Book 1: The End of Bipolarity", "Book 1: Contemporary Centres of Power & South Asia", "Book 1: International Organisations, Security & Environment", "Book 2: Challenges of Nation Building", "Book 2: Politics of Planned Development & Foreign Policy", "Book 2: Crisis of Democratic Order & Regional Aspirations"] },
@@ -142,7 +268,6 @@ var MULTI_CLASS_CATALOG = {
   }
 };
 
-// Keep current in-memory user profile synced with MongoDB
 window._activeStudentProfile = null;
 
 function getCurrentUser() {
@@ -204,7 +329,6 @@ function applyClassSyllabusToPage(classKey) {
   }
 }
 
-// Run immediately before DOMContentLoaded so index.html renders the selected class subjects
 (function preloadClassData() {
   var initialClass = getSelectedStudentClass();
   if (initialClass) {
@@ -367,7 +491,6 @@ async function handleStudentSignIn(e) {
   location.reload();
 }
 
-// Switch Class from Navbar Dropdown & Save Directly to MongoDB Database
 async function switchClassInDatabase(newClassKey) {
   var config = MULTI_CLASS_CATALOG[newClassKey];
   if (!config) return;
@@ -391,7 +514,6 @@ async function switchClassInDatabase(newClassKey) {
   location.reload();
 }
 
-// Inject "Classes" Dropdown Menu in Navbar
 function injectNavbarClassDropdown() {
   var nav = document.querySelector(".nav-links");
   if (!nav || document.getElementById("navClassDropdown") || window.location.pathname.indexOf("admin.html") !== -1) return;
@@ -428,7 +550,6 @@ function injectNavbarClassDropdown() {
   nav.insertBefore(wrapper, nav.firstChild);
 }
 
-// Full-Screen First-Visit Modal: Asks "Which Class Are You In?" + Saves to MongoDB Database
 var _pickedOnboardingClass = "Class 10";
 
 function showDatabaseClassModal(forceOpen, preselectedClass) {
@@ -477,269 +598,4 @@ function showDatabaseClassModal(forceOpen, preselectedClass) {
         '<input type="email" id="obEmail" class="input" placeholder="Your Email ID *" value="' + prefillEmail + '" required />' +
         '<input type="tel" id="obPhone" class="input" placeholder="WhatsApp Number *" value="' + prefillPhone + '" required />' +
       '</div>' +
-      '<button type="submit" id="obSubmitBtn" class="btn btn-electric" style="width:100%;margin-top:12px;padding:12px;font-size:0.95rem;">Save Class to Database &amp; Open My Study Hub →</button>' +
-    '</form>' +
-  '</div>';
-
-  document.body.appendChild(overlay);
-
-  var form = document.getElementById("onboardingDbForm");
-  form.onsubmit = async function (ev) {
-    ev.preventDefault();
-    var btn = document.getElementById("obSubmitBtn");
-    btn.textContent = "Syncing with MongoDB Cloud...";
-    btn.disabled = true;
-
-    var nameVal = document.getElementById("obName").value.trim();
-    var emailVal = document.getElementById("obEmail").value.trim().toLowerCase();
-    var phoneVal = document.getElementById("obPhone").value.trim();
-    var chosenCfg = MULTI_CLASS_CATALOG[_pickedOnboardingClass] || MULTI_CLASS_CATALOG["Class 10"];
-
-    var newProfile = {
-      name: nameVal,
-      email: emailVal,
-      phone: phoneVal,
-      studentClass: _pickedOnboardingClass,
-      tier: (u && u.tier) ? u.tier : "free",
-      studyMinutes: (u && u.studyMinutes) ? u.studyMinutes : 0,
-      pomodoroSessions: (u && u.pomodoroSessions) ? u.pomodoroSessions : 0,
-      selectedSubjects: chosenCfg.defaultSubs,
-      completedChapters: (u && u.completedChapters) ? u.completedChapters : [],
-      examDates: (u && u.examDates) ? u.examDates : {},
-      personalNotes: (u && u.personalNotes) ? u.personalNotes : [],
-      mockScores: (u && u.mockScores) ? u.mockScores : []
-    };
-
-    try {
-      var res = await fetch(CONFIG.API_BASE_URL + "/auth/signin", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: nameVal,
-          email: emailVal,
-          phone: phoneVal,
-          studentClass: _pickedOnboardingClass,
-          selectedSubjects: chosenCfg.defaultSubs
-        })
-      });
-      var data = await res.json();
-      if (data && data.success && data.student) {
-        newProfile = data.student;
-        newProfile.studentClass = _pickedOnboardingClass;
-        newProfile.selectedSubjects = chosenCfg.defaultSubs;
-        await fetch(CONFIG.API_BASE_URL + "/student/sync", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: emailVal,
-            studentClass: _pickedOnboardingClass,
-            selectedSubjects: chosenCfg.defaultSubs
-          })
-        });
-      }
-    } catch (err) {
-      console.warn("Saved with fallback:", err);
-    }
-
-    localStorage.setItem("bp_subjects", JSON.stringify(chosenCfg.defaultSubs));
-    saveCurrentUser(newProfile);
-
-    sendInstantEmail("Class Selected (" + _pickedOnboardingClass + "): " + nameVal, {
-      Student_Name: nameVal,
-      Class_And_Stream: _pickedOnboardingClass,
-      Email: emailVal,
-      WhatsApp: phoneVal,
-      Time: new Date().toLocaleString()
-    });
-
-    location.reload();
-  };
-}
-
-window.pickClassTile = function (btnEl, classKey) {
-  _pickedOnboardingClass = classKey;
-  var all = document.querySelectorAll("#onboardingClassGrid .class-option-btn");
-  for (var i = 0; i < all.length; i++) {
-    all[i].classList.remove("active-class-choice");
-  }
-  btnEl.classList.add("active-class-choice");
-  var ind = document.getElementById("selectedClassIndicator");
-  if (ind && MULTI_CLASS_CATALOG[classKey]) {
-    ind.textContent = "Selected: " + MULTI_CLASS_CATALOG[classKey].label + " (" + MULTI_CLASS_CATALOG[classKey].streamTag + ")";
-  }
-};
-
-function openLoginModal() {
-  var m = document.getElementById("loginModal");
-  if (m) m.classList.add("active");
-  else showDatabaseClassModal(true);
-}
-
-function closeLoginModal() {
-  var m = document.getElementById("loginModal");
-  if (m) m.classList.remove("active");
-}
-
-function getActiveCoupons() {
-  return JSON.parse(localStorage.getItem("bp_coupons") || "null") || DEFAULT_COUPONS;
-}
-
-function getMockTests() {
-  var custom = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
-  var defaults = (typeof STUDY_DATA !== "undefined" && STUDY_DATA.defaultMockTests) ? STUDY_DATA.defaultMockTests : [];
-  return custom.concat(defaults);
-}
-
-function getTopperNotes() {
-  var custom = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
-  var defaults = (typeof STUDY_DATA !== "undefined" && STUDY_DATA.fiveMinNotes) ? STUDY_DATA.fiveMinNotes : [];
-  return custom.concat(defaults);
-}
-
-function initLiveActivityTicker() {
-  var navbar = document.querySelector(".navbar");
-  if (!navbar || document.getElementById("liveActivityTicker") || window.location.pathname.indexOf("admin.html") !== -1) return;
-
-  var user = getCurrentUser();
-  var clsLabel = (user && user.studentClass) ? user.studentClass : "Board";
-  var userPersonalFeed = user
-    ? '<span class="ticker-item"><span class="ticker-dot"></span>Welcome back, <strong>' + user.name.split(" ")[0] + ' (' + clsLabel + ')</strong>! Tier: <strong>' + (user.tier || "free").toUpperCase() + '</strong></span>'
-    : '<span class="ticker-item"><span class="ticker-dot"></span><strong>64 Students (Classes 8th–12th)</strong> completed a 25-min Pomodoro sprint today!</span>';
-
-  var tickerHTML = '<div class="live-ticker-wrap" id="liveActivityTicker">' +
-    '<div class="live-ticker-track">' +
-      userPersonalFeed +
-      '<span class="ticker-item">⚡ <strong>Aarav S. (Class 12 Science)</strong> just unlocked <strong>Topper VIP (Rs 49)</strong></span>' +
-      '<span class="ticker-item">🔥 <strong>Riya M. (Class 10)</strong> scored <strong>10/10</strong> in the Science Rapid MCQ Mock Test</span>' +
-      '<span class="ticker-item">👑 <strong>Kabir V. (Class 11 Commerce)</strong> downloaded the <strong>Accountancy Cheat Sheet PDF</strong></span>' +
-      '<span class="ticker-item">🎟️ Use Coupon <strong>SPARSH20</strong> for an instant <strong>20% OFF</strong> on Pro &amp; Topper plans!</span>' +
-    '</div>' +
-  '</div>';
-
-  navbar.insertAdjacentHTML("afterend", tickerHTML);
-}
-
-function initFloatingWhatsApp() {
-  if (document.getElementById("waSupportBtn") || window.location.pathname.indexOf("admin.html") !== -1) return;
-
-  var adminWhatsAppNumber = "919876543210";
-  var user = getCurrentUser();
-  var studentInfo = user ? " (Name: " + user.name + ", Class: " + (user.studentClass || "Class 10") + ")" : "";
-  var prefilledMsg = encodeURIComponent("Hi Sparsh Team! I need help with Sparsh BoardPrep Pro/Topper VIP activation" + studentInfo + ".");
-
-  var btn = document.createElement("a");
-  btn.id = "waSupportBtn";
-  btn.className = "wa-float-btn";
-  btn.href = "https://wa.me/" + adminWhatsAppNumber + "?text=" + prefilledMsg;
-  btn.target = "_blank";
-  btn.rel = "noopener noreferrer";
-  btn.innerHTML = '<span class="wa-float-icon">💬</span><span class="wa-text">WhatsApp Support / Instant Unlock</span>';
-
-  document.body.appendChild(btn);
-}
-
-function initViralConversionWidgets() {
-  var isHomePage = window.location.pathname === "/" || window.location.pathname.indexOf("index.html") !== -1;
-  var mainContainer = document.querySelector("main.container") || document.querySelector("main");
-  if (!isHomePage || !mainContainer || document.getElementById("viralWidgetsSection")) return;
-
-  var user = getCurrentUser();
-  var currentCls = getSelectedStudentClass() || "Class 10";
-  var defaultLeaders = [
-    { name: "Aarav S. (12th Sci)", mins: 325, chaps: 14, tier: "TOPPER" },
-    { name: "Riya M. (10th)", mins: 275, chaps: 12, tier: "TOPPER" },
-    { name: "Kabir V. (11th Com)", mins: 225, chaps: 10, tier: "PRO" },
-    { name: "Diya K. (9th)", mins: 175, chaps: 8, tier: "PRO" },
-    { name: "Rohan P. (8th)", mins: 150, chaps: 7, tier: "FREE" }
-  ];
-
-  if (user && user.name) {
-    defaultLeaders.push({
-      name: user.name.split(" ")[0] + " (You - " + currentCls + ")",
-      mins: Math.max(user.studyMinutes || 25, 25),
-      chaps: (user.completedChapters || []).length || 2,
-      tier: (user.tier || "free").toUpperCase()
-    });
-    defaultLeaders.sort(function (a, b) { return b.mins - a.mins; });
-  }
-
-  var top5 = defaultLeaders.slice(0, 5);
-  var medals = ["🥇", "🥈", "🥉", "⚡", "⚡"];
-  var rowsHtml = "";
-
-  for (var i = 0; i < top5.length; i++) {
-    var s = top5[i];
-    rowsHtml += '<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:rgba(255,255,255,0.03);border:1px solid rgba(0,242,254,0.18);border-radius:10px;">' +
-      '<div><strong>' + medals[i] + " " + (i + 1) + ". " + s.name + '</strong> <span class="badge badge-' + s.tier.toLowerCase() + '" style="margin-left:6px;font-size:0.68rem;">' + s.tier + '</span></div>' +
-      '<div style="text-align:right;font-size:0.82rem;color:#a5f3fc;"><strong>' + s.mins + ' mins</strong> · ' + s.chaps + ' chaps</div>' +
-    '</div>';
-  }
-
-  var section = document.createElement("section");
-  section.id = "viralWidgetsSection";
-  section.className = "grid-2";
-  section.style.marginTop = "28px";
-
-  section.innerHTML = '<div class="card">' +
-      '<span class="badge badge-pro">🔥 DAILY EXAM TEASER (' + currentCls.toUpperCase() + ')</span>' +
-      '<h3 style="margin:8px 0;">1-Click Question of the Day</h3>' +
-      '<p style="font-size:0.92rem;color:#e2e8f0;margin-bottom:14px;"><strong>Q:</strong> Power of a convex lens of focal length <strong>50 cm</strong> is:</p>' +
-      '<div style="display:grid;gap:8px;" id="dailyQuizOptions">' +
-        '<button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="window.checkDailyQuiz(this, false)">A) +0.5 Dioptre (D)</button>' +
-        '<button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="window.checkDailyQuiz(this, true)">B) +2.0 Dioptre (D)</button>' +
-        '<button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="window.checkDailyQuiz(this, false)">C) -2.0 Dioptre (D)</button>' +
-        '<button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="window.checkDailyQuiz(this, false)">D) +50 Dioptre (D)</button>' +
-      '</div>' +
-      '<div id="dailyQuizFeedback" style="display:none;margin-top:14px;padding:12px;border-radius:10px;background:rgba(0,242,254,0.08);border:1px solid var(--border-cyan);"></div>' +
-    '</div>' +
-    '<div class="card">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-        '<span class="badge badge-topper">🏆 ALL-INDIA LEADERBOARD</span>' +
-        '<small style="color:var(--text-muted);font-size:0.75rem;">Classes 8th–12th</small>' +
-      '</div>' +
-      '<h3 style="margin:8px 0;">Top 5 Weekly Scholars</h3>' +
-      '<p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;">Run 25-min Pomodoro sprints &amp; tick chapters to climb the ranks!</p>' +
-      '<div style="display:grid;gap:8px;">' + rowsHtml + '</div>' +
-    '</div>';
-
-  mainContainer.appendChild(section);
-}
-
-window.checkDailyQuiz = function (btnEl, isCorrect) {
-  var box = document.getElementById("dailyQuizFeedback");
-  var allBtns = document.querySelectorAll("#dailyQuizOptions button");
-  for (var i = 0; i < allBtns.length; i++) {
-    allBtns[i].disabled = true;
-  }
-
-  if (isCorrect) {
-    btnEl.style.borderColor = "#10b981";
-    btnEl.style.background = "rgba(16,185,129,0.2)";
-    box.innerHTML = '<strong style="color:#10b981;">✅ Spot On! (+1 Mark)</strong>' +
-      '<p style="font-size:0.84rem;margin:6px 0 10px;">Formula: P = 100 / f(cm) = 100 / 50 = +2.0 D.</p>' +
-      '<a href="pricing.html" class="btn btn-electric" style="width:100%;">Unlock Full Mock Tests &amp; Cheat Sheets (Rs 29) →</a>';
-  } else {
-    btnEl.style.borderColor = "#ef4444";
-    btnEl.style.background = "rgba(239,68,68,0.2)";
-    box.innerHTML = '<strong style="color:#f87171;">❌ Close! Correct Answer is B (+2.0 D)</strong>' +
-      '<p style="font-size:0.84rem;margin:6px 0 10px;">Always convert cm to metres first: P = 100 / 50 = +2.0 D.</p>' +
-      '<a href="pricing.html" class="btn btn-electric" style="width:100%;">Master All Formulas with Pro Cheat Sheets (Rs 29) →</a>';
-  }
-  box.style.display = "block";
-};
-
-document.addEventListener("keydown", function (e) {
-  if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
-    window.location.href = "admin.html";
-  }
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-  updateNavbarUser();
-  injectNavbarClassDropdown();
-  showDatabaseClassModal(false);
-  fetchLatestProfileFromDatabase();
-  initLiveActivityTicker();
-  initFloatingWhatsApp();
-  initViralConversionWidgets();
-});
+      '<button type="submit" id="obSubmitBtn" class="btn btn-electric" style="width:100%;margin-top:12px;padding:12px;font-size:0.9
