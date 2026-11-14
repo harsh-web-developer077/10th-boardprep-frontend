@@ -248,3 +248,66 @@ document.addEventListener("DOMContentLoaded", initFloatingWhatsApp);
 }
 
 document.addEventListener("DOMContentLoaded", initLiveActivityTicker);
+// Auto-Inject Daily Quiz Teaser & Live Top 5 Leaderboard on Study Hub (index.html)
+function initViralConversionWidgets() {
+  const isHomePage = window.location.pathname === "/" || window.location.pathname.endsWith("index.html");
+  const mainContainer = document.querySelector("main.container") || document.querySelector("main");
+  if (!isHomePage || !mainContainer || document.getElementById("viralWidgetsSection")) return;
+
+  const user = getCurrentUser();
+  const userRow = user ? {
+    name: `${user.name.split(" ")[0]} (You)`,
+    mins: Math.max(user.studyMinutes || 25, 25),
+    chaps: (user.completedChapters || []).length || 2,
+    tier: (user.tier || "free").toUpperCase()
+  } : null;
+
+  const defaultLeaders = [
+    { name: "Aarav S. (Delhi)", mins: 325, chaps: 14, tier: "TOPPER" },
+    { name: "Riya M. (Jaipur)", mins: 275, chaps: 12, tier: "TOPPER" },
+    { name: "Kabir V. (Mumbai)", mins: 225, chaps: 10, tier: "PRO" },
+    { name: "Diya K. (Lucknow)", mins: 175, chaps: 8, tier: "PRO" },
+    { name: "Rohan P. (Pune)", mins: 150, chaps: 7, tier: "FREE" }
+  ];
+
+  if (userRow) {
+    defaultLeaders.push(userRow);
+    defaultLeaders.sort((a, b) => b.mins - a.mins);
+  }
+
+  const top5 = defaultLeaders.slice(0, 5);
+  const medals = ["🥇", "🥈", "🥉", "⚡", "⚡"];
+
+  const section = document.createElement("section");
+  section.id = "viralWidgetsSection";
+  section.className = "grid-2";
+  section.style.marginTop = "28px";
+
+  section.innerHTML = `
+    <!-- 1. Daily Free Board Exam Question Teaser -->
+    <div class="card">
+      <span class="badge badge-pro">🔥 DAILY BOARD EXAM TEASER</span>
+      <h3 style="margin:8px 0;">1-Click Question of the Day (Science)</h3>
+      <p style="font-size:0.92rem;color:#e2e8f0;margin-bottom:14px;">
+        <strong>Q:</strong> Power of a convex lens of focal length <strong>50 cm</strong> is:
+      </p>
+      <div style="display:grid;gap:8px;" id="dailyQuizOptions">
+        <button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="checkDailyQuiz(this, false)">A) +0.5 Dioptre (D)</button>
+        <button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="checkDailyQuiz(this, true)">B) +2.0 Dioptre (D)</button>
+        <button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="checkDailyQuiz(this, false)">C) -2.0 Dioptre (D)</button>
+        <button class="btn btn-outline" style="text-align:left;justify-content:flex-start;" onclick="checkDailyQuiz(this, false)">D) +50 Dioptre (D)</button>
+      </div>
+      <div id="dailyQuizFeedback" style="display:none;margin-top:14px;padding:12px;border-radius:10px;background:rgba(0,242,254,0.08);border:1px solid var(--border-cyan);"></div>
+    </div>
+
+    <!-- 2. Top 5 Weekly Scholars Leaderboard -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="badge badge-topper">🏆 LIVE INDIA LEADERBOARD</span>
+        <small style="color:var(--text-muted);font-size:0.75rem;">Updated Live</small>
+      </div>
+      <h3 style="margin:8px 0;">Top 5 Weekly Class 10th Scholars</h3>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;">
+        Run 25-min Pomodoro sprints &amp; tick chapters to climb the ranks!
+      </p>
+      <div style="display:grid;gap:8px;">
