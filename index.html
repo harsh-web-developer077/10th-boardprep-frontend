@@ -152,26 +152,60 @@
 
     function getUserPreferences() {
       const u = getCurrentUser();
-      const selectedSubjects = u?.selectedSubjects?.length
+      const localSubs = JSON.parse(localStorage.getItem("bp_subjects") || '["Maths","Science","SST","English","Hindi","IT_AI"]');
+      const localChaps = JSON.parse(localStorage.getItem("bp_chapters") || "[]");
+      const localDates = JSON.parse(localStorage.getItem("bp_examdates") || "{}");
+
+      const selectedSubjects = (u?.selectedSubjects && u.selectedSubjects.length > 0)
         ? u.selectedSubjects
-        : JSON.parse(localStorage.getItem("bp_subjects") || '["Maths","Science","SST","English","Hindi","IT_AI"]');
-      const completedChapters = u?.completedChapters || JSON.parse(localStorage.getItem("bp_chapters") || "[]");
-      const examDates = u?.examDates || JSON.parse(localStorage.getItem("bp_examdates") || "{}");
+        : localSubs;
+
+      const completedChapters = (u?.completedChapters && u.completedChapters.length > 0)
+        ? u.completedChapters
+        : localChaps;
+
+      const examDates = (u?.examDates && Object.keys(u.examDates).length > 0)
+        ? u.examDates
+        : localDates;
+
       return { selectedSubjects, completedChapters, examDates };
     }
 
     function saveUserPreferences(selectedSubjects, completedChapters, examDates) {
+      // 1. Always save in Browser LocalStorage immediately
       localStorage.setItem("bp_subjects", JSON.stringify(selectedSubjects));
       localStorage.setItem("bp_chapters", JSON.stringify(completedChapters));
       localStorage.setItem("bp_examdates", JSON.stringify(examDates));
+
+      // 2. If Signed In, update User Object & Sync to MongoDB
       const u = getCurrentUser();
       if (u) {
         u.selectedSubjects = selectedSubjects;
         u.completedChapters = completedChapters;
         u.examDates = examDates;
         saveCurrentUser(u);
-        syncUserToBackend();
+        syncUserToBackend({
+          selectedSubjects,
+          completedChapters,
+          examDates
+        });
       }
+      showSaveToast("✅ Progress Saved!");
+    }
+
+    // Little popup indicator so user knows it saved
+    function showSaveToast(msg) {
+      let toast = document.getElementById("saveToast");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "saveToast";
+        toast.style.cssText = "position:fixed;bottom:20px;right:20px;background:#00f2fe;color:#030812;padding:8px 16px;border-radius:99px;font-weight:800;font-size:0.85rem;box-shadow:0 0 20px rgba(0,242,254,0.5);z-index:9999;transition:opacity 0.3s;";
+        document.body.appendChild(toast);
+      }
+      toast.textContent = msg;
+      toast.style.opacity = "1";
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => { toast.style.opacity = "0"; }, 1800);
     }
 
     function renderSubjectSetup() {
