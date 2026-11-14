@@ -105,14 +105,18 @@ async function handleStudentSignIn(e) {
   const email = document.getElementById("loginEmail").value.trim().toLowerCase();
   const phone = document.getElementById("loginPhone").value.trim();
 
+const existingChaps = JSON.parse(localStorage.getItem("bp_chapters") || "[]");
+  const existingDates = JSON.parse(localStorage.getItem("bp_examdates") || "{}");
+  const existingSubs = JSON.parse(localStorage.getItem("bp_subjects") || '["Maths", "Science", "SST", "English", "Hindi", "IT_AI"]');
+
   let userObj = {
     name, email, phone,
     tier: "free",
     studyMinutes: 0,
     pomodoroSessions: 0,
-    selectedSubjects: ["Maths", "Science", "SST", "English", "Hindi", "IT_AI"],
-    completedChapters: [],
-    examDates: {},
+    selectedSubjects: existingSubs,
+    completedChapters: existingChaps,
+    examDates: existingDates,
     personalNotes: [],
     mockScores: [],
     lastActive: new Date().toISOString()
