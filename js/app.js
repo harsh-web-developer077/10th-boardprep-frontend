@@ -1,7 +1,7 @@
 const CONFIG = {
-  API_BASE_URL: "https://one0th-boardprep-backend.onrender.com/api", // Apna Render Backend URL
-  ADMIN_EMAIL: "harshjaju07@gmail.com",                          // FormSubmit Instant Email Receiver
-  UPI_ID: "your-upi-id@upi",                                     // Apna UPI ID Placeholder
+  API_BASE_URL: "https://one0th-boardprep-backend.onrender.com/api",
+  ADMIN_EMAIL: "harshjaju07@gmail.com",
+  UPI_ID: "your-upi-id@upi",
   MERCHANT_NAME: "Sparsh Digital Engineering",
   ADMIN_PIN: "sonujaju"
 };
@@ -39,8 +39,12 @@ const DEFAULT_COUPONS = [
 ];
 
 function getCurrentUser() {
-  const raw = localStorage.getItem("bp_user");
-  return raw ? JSON.parse(raw) : null;
+  try {
+    const raw = localStorage.getItem("bp_user");
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
 }
 
 function saveCurrentUser(user) {
@@ -57,8 +61,8 @@ function updateNavbarUser() {
   const user = getCurrentUser();
   const btn = document.getElementById("navUserBtn");
   if (!btn) return;
-  if (user) {
-    btn.innerHTML = `⚡ ${user.name.split(' ')[0]} <span class="badge badge-${user.tier || 'free'}">${(user.tier || 'free').toUpperCase()}</span>`;
+  if (user && user.name) {
+    btn.innerHTML = `⚡ ${user.name.split(" ")[0]} <span class="badge badge-${user.tier || "free"}">${(user.tier || "free").toUpperCase()}</span>`;
   } else {
     btn.innerHTML = `Sign In / Register`;
   }
@@ -66,24 +70,25 @@ function updateNavbarUser() {
 
 async function syncUserToBackend(extraPayload = {}) {
   const u = getCurrentUser();
-  if (!u) return;
+  if (!u || !u.email) return;
   try {
     await fetch(`${CONFIG.API_BASE_URL}/student/sync`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         email: u.email,
-        completedChapters: u.completedChapters,
-        selectedSubjects: u.selectedSubjects,
-        examDates: u.examDates,
-        personalNotes: u.personalNotes,
+        completedChapters: u.completedChapters || [],
+        selectedSubjects: u.selectedSubjects || [],
+        examDates: u.examDates || {},
+        personalNotes: u.personalNotes || [],
         ...extraPayload
       })
     });
-  } catch (e) {}
+  } catch (e) {
+    console.warn("Sync fallback active:", e);
+  }
 }
 
-// FormSubmit.co Instant Email Alert
 async function sendInstantEmail(subject, payloadObj) {
   try {
     await fetch(`https://formsubmit.co/ajax/${CONFIG.ADMIN_EMAIL}`, {
@@ -96,7 +101,9 @@ async function sendInstantEmail(subject, payloadObj) {
         ...payloadObj
       })
     });
-  } catch (e) {}
+  } catch (e) {
+    console.warn("FormSubmit notice:", e);
+  }
 }
 
 async function handleStudentSignIn(e) {
@@ -105,12 +112,14 @@ async function handleStudentSignIn(e) {
   const email = document.getElementById("loginEmail").value.trim().toLowerCase();
   const phone = document.getElementById("loginPhone").value.trim();
 
-const existingChaps = JSON.parse(localStorage.getItem("bp_chapters") || "[]");
+  const existingChaps = JSON.parse(localStorage.getItem("bp_chapters") || "[]");
   const existingDates = JSON.parse(localStorage.getItem("bp_examdates") || "{}");
-  const existingSubs = JSON.parse(localStorage.getItem("bp_subjects") || '["Maths", "Science", "SST", "English", "Hindi", "IT_AI"]');
+  const existingSubs = JSON.parse(localStorage.getItem("bp_subjects") || '["Maths","Science","SST","English","Hindi","IT_AI"]');
 
   let userObj = {
-    name, email, phone,
+    name,
+    email,
+    phone,
     tier: "free",
     studyMinutes: 0,
     pomodoroSessions: 0,
@@ -129,17 +138,26 @@ const existingChaps = JSON.parse(localStorage.getItem("bp_chapters") || "[]");
       body: JSON.stringify({ name, email, phone })
     });
     const data = await res.json();
-    if (data.success && data.student) userObj = data.student;
-  } catch (err) {}
+    if (data.success && data.student) {
+      userObj = {
+        ...data.student,
+        completedChapters: data.student.completedChapters?.length ? data.student.completedChapters : existingChaps,
+        examDates: (data.student.examDates && Object.keys(data.student.examDates).length) ? data.student.examDates : existingDates
+      };
+    }
+  } catch (err) {
+    console.warn("Offline fallback during sign-in:", err);
+  }
 
   saveCurrentUser(userObj);
+  syncUserToBackend();
 
   sendInstantEmail(`🚀 New Student Signed In: ${name}`, {
     Event: "New Student Registration on Sparsh BoardPrep",
     Student_Name: name,
     Email: email,
     WhatsApp: phone,
-    Tier: userObj.tier.toUpperCase(),
+    Tier: (userObj.tier || "free").toUpperCase(),
     Time: new Date().toLocaleString()
   });
 
@@ -151,27 +169,33 @@ function openLoginModal() {
   const m = document.getElementById("loginModal");
   if (m) m.classList.add("active");
 }
+
 function closeLoginModal() {
   const m = document.getElementById("loginModal");
   if (m) m.classList.remove("active");
 }
 
-// Get Coupons & Mock Tests Helpers
 function getActiveCoupons() {
   return JSON.parse(localStorage.getItem("bp_coupons") || "null") || DEFAULT_COUPONS;
 }
+
 function getMockTests() {
   const custom = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
-  return [...custom, ...STUDY_DATA.defaultMockTests];
+  const defaults = (typeof STUDY_DATA !== "undefined" && STUDY_DATA.defaultMockTests) ? STUDY_DATA.defaultMockTests : [];
+  return [...custom, ...defaults];
 }
+
 function getTopperNotes() {
   const custom = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
-  return [...custom, ...STUDY_DATA.fiveMinNotes];
+  const defaults = (typeof STUDY_DATA !== "undefined" && STUDY_DATA.fiveMinNotes) ? STUDY_DATA.fiveMinNotes : [];
+  return [...custom, ...defaults];
 }
-document.addEventListener("DOMContentLoaded", updateNavbarUser);
-// Secret Admin Trigger: Press Ctrl + Shift + A anywhere on the site
+
+// Secret Admin Shortcut: Ctrl + Shift + A
 document.addEventListener("keydown", (e) => {
   if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
     window.location.href = "admin.html";
   }
 });
+
+document.addEventListener("DOMContentLoaded", updateNavbarUser);
