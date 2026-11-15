@@ -713,3 +713,162 @@ footer {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   background: #070d1f;
 }
+/* =========================================================
+   COMPLETE MOBILE & TABLET RESPONSIVENESS (ALL PAGES + ADMIN)
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Compact Stackable Navbar for Mobile */
+  .navbar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 12px 14px !important;
+  }
+
+  .navbar .brand {
+    justify-content: center !important;
+    text-align: left !important;
+  }
+
+  .nav-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem !important;
+    padding: 6px 10px !important;
+    border-radius: 8px !important;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .nav-class-dropdown-wrap {
+    width: 100% !important;
+    justify-content: center !important;
+    order: -1;
+  }
+
+  .nav-class-select {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 8px 12px !important;
+    font-size: 0.84rem !important;
+  }
+
+  #navUserBtn {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 9px 12px !important;
+    font-size: 0.84rem !important;
+  }
+
+  /* Hero Section Scaling */
+  .hero {
+    padding: 22px 6px 16px !important;
+  }
+
+  .hero h1 {
+    font-size: 1.65rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .hero p {
+    font-size: 0.88rem !important;
+  }
+
+  /* Stack all 2-col and 3-col grids into 1 clean column on mobile */
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .card {
+    padding: 16px 14px !important;
+    border-radius: 14px !important;
+  }
+
+  /* 6-Subject 600-Mark Calculator Mobile Fit */
+  .sub6-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #marksNeededOut {
+    font-size: 1.85rem !important;
+  }
+
+  /* Class Onboarding & Reader Modals */
+  .class-modal-box,
+  .modal-box {
+    padding: 18px 14px !important;
+    max-height: 88vh !important;
+    overflow-y: auto !important;
+    width: 100% !important;
+  }
+
+  .class-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  /* Admin Dashboard Forms & Tables Mobile Fix */
+  form[onsubmit*="adminSaveClassPricing"],
+  form[onsubmit*="adminAddCoupon"],
+  form[onsubmit*="adminAddBookOffer"] div,
+  form[onsubmit*="adminSaveClassTeaser"] div,
+  form[onsubmit*="adminAddSamplePaper"] div {
+    grid-template-columns: 1fr !important;
+  }
+
+  table th,
+  table td {
+    padding: 8px 6px !important;
+    font-size: 0.76rem !important;
+    white-space: nowrap;
+  }
+
+  /* Small Corner Chatbot Mobile Fit */
+  .bp-chat-fab {
+    width: 44px !important;
+    height: 44px !important;
+    bottom: 14px !important;
+    right: 14px !important;
+    font-size: 1.15rem !important;
+  }
+
+  .bp-chat-window {
+    right: 10px !important;
+    left: 10px !important;
+    bottom: 66px !important;
+    width: auto !important;
+    max-width: none !important;
+    height: 68vh !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .class-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero h1 {
+    font-size: 1.45rem !important;
+  }
+
+  .agency-ribbon {
+    font-size: 0.72rem !important;
+    padding: 6px 10px !important;
+  }
+}
