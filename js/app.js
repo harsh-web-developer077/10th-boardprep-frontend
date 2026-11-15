@@ -1015,47 +1015,9 @@ function applyDynamicClassPricingOnPage() {
   }
 }
 
-// Automatic Website View, Unique Visitor & Live Student Name Tracker
-function initWebsiteTrafficTracker() {
-  if (window.location.pathname.indexOf("admin.html") !== -1) return;
-
-  var vid = localStorage.getItem("bp_visitor_id");
-  var isNew = false;
-  if (!vid) {
-    vid = "v_" + Date.now() + "_" + Math.random().toString(36).substring(2, 8);
-    localStorage.setItem("bp_visitor_id", vid);
-    isNew = true;
-  }
-
-  function pingTrafficServer(heartbeatOnly) {
-    var u = getCurrentUser();
-    var pageName = window.location.pathname.split("/").pop() || "index.html";
-
-    fetch(CONFIG.API_BASE_URL + "/portal/track-visit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        visitorId: vid,
-        name: (u && u.name) ? u.name : "Guest Scholar (Not Signed In)",
-        email: (u && u.email) ? u.email : "-",
-        studentClass: (u && u.studentClass) ? u.studentClass : (getSelectedStudentClass() || "Class 10"),
-        tier: u ? getActiveClassTier(u) : "free",
-        page: pageName,
-        isNewVisitor: isNew && !heartbeatOnly,
-        isHeartbeat: Boolean(heartbeatOnly)
-      })
-    }).catch(function () {});
-    isNew = false;
-  }
-
-  pingTrafficServer(false);
-
-  setInterval(function () {
-    if (document.visibilityState === "visible") {
-      pingTrafficServer(true);
-    }
-  }, 30000);
-}
+function initLiveActivityTicker() {
+  var navbar = document.querySelector(".navbar");
+  if (!navbar || document.getElementById("liveActivityTicker") || window.location.pathname.indexOf("admin.html") !== -1) return;
 
   var user = getCurrentUser();
   var currentCls = getSelectedStudentClass() || "Class 10";
@@ -1321,7 +1283,7 @@ window.checkDailyQuiz = function (btnEl, isCorrect) {
   box.style.display = "block";
 };
 
-// Automatic Website View, Unique Visitor & Live Online Heartbeat Tracker
+// Automatic Website View, Unique Visitor & Live Student Name Tracker
 function initWebsiteTrafficTracker() {
   if (window.location.pathname.indexOf("admin.html") !== -1) return;
 
@@ -1334,11 +1296,19 @@ function initWebsiteTrafficTracker() {
   }
 
   function pingTrafficServer(heartbeatOnly) {
+    var u = getCurrentUser();
+    var pageName = window.location.pathname.split("/").pop() || "index.html";
+
     fetch(CONFIG.API_BASE_URL + "/portal/track-visit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         visitorId: vid,
+        name: (u && u.name) ? u.name : "Guest Scholar (Not Signed In)",
+        email: (u && u.email) ? u.email : "-",
+        studentClass: (u && u.studentClass) ? u.studentClass : (getSelectedStudentClass() || "Class 10"),
+        tier: u ? getActiveClassTier(u) : "free",
+        page: pageName,
         isNewVisitor: isNew && !heartbeatOnly,
         isHeartbeat: Boolean(heartbeatOnly)
       })
@@ -1352,7 +1322,7 @@ function initWebsiteTrafficTracker() {
     if (document.visibilityState === "visible") {
       pingTrafficServer(true);
     }
-  }, 45000);
+  }, 30000);
 }
 
 document.addEventListener("keydown", function (e) {
