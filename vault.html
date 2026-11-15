@@ -3,422 +3,279 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vault, 600-Mark Score Calculator & Mock Tests | Sparsh BoardPrep</title>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="Sparsh Digital Engineering" />
+  <meta name="theme-color" content="#00f2fe" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="canonical" href="https://boards-prep-1cm1.onrender.com/vault.html" />
+  <meta property="og:site_name" content="Sparsh BoardPrep" />
+  <meta property="og:title" content="Sparsh BoardPrep | Syllabus, 600-Mark Calculator, Mock Tests & Topper Vault" />
+  <meta property="og:description" content="6-Subject 600-Mark Calculator, Pro 10-Mark MCQ Mock Tests, Cheat Sheets, Solved Sample Papers & 5-Min Exam Notes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://boards-prep-1cm1.onrender.com/vault.html" />
+  <title>Cheat Sheets, 600-Mark Calculator, Mock Tests & Sample Papers | Sparsh BoardPrep</title>
   <link rel="stylesheet" href="css/style.css" />
   <style>
-    /* Keep Navbar compact on 1 single line even with Class Dropdown */
-    .navbar .brand strong {
-      display: block;
-      font-size: 1.05rem;
-      line-height: 1.15;
-    }
-    .navbar .brand small {
-      display: block;
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
-      color: var(--cyan-electric);
-      margin-top: 2px;
-    }
-    .calc-row {
+    .sub6-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 0.8fr;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 10px;
-      align-items: center;
-      padding: 8px 10px;
+      margin-top: 12px;
+    }
+    .sub6-box {
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(0, 242, 254, 0.14);
+      border: 1px solid rgba(0, 242, 254, 0.18);
       border-radius: 10px;
-      margin-bottom: 8px;
+      padding: 10px 12px;
     }
-    @media (max-width: 640px) {
-      .calc-row {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-    .mcq-option-btn {
-      width: 100%;
-      text-align: left;
-      justify-content: flex-start;
-      padding: 10px 14px;
-      margin-bottom: 8px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(0, 242, 254, 0.22);
-      color: #e2e8f0;
-      cursor: pointer;
-      font-size: 0.88rem;
-      transition: all 0.2s ease;
-    }
-    .mcq-option-btn:hover:not(:disabled) {
-      background: rgba(0, 242, 254, 0.14);
-      border-color: var(--cyan-electric);
-    }
-    .mcq-option-btn.correct-choice {
-      background: rgba(16, 185, 129, 0.22) !important;
-      border-color: #10b981 !important;
-      color: #ffffff !important;
+    .sub6-box label {
+      display: block;
+      font-size: 0.78rem;
+      color: #a5f3fc;
       font-weight: 700;
+      margin-bottom: 6px;
     }
-    .mcq-option-btn.wrong-choice {
-      background: rgba(239, 68, 68, 0.22) !important;
-      border-color: #ef4444 !important;
-      color: #fca5a5 !important;
+    .sub6-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .sub6-inputs input {
+      margin: 0 !important;
+      padding: 6px 8px !important;
+      font-size: 0.84rem !important;
     }
   </style>
 </head>
 <body>
-  <canvas id="waveCanvas"></canvas>
+  <canvas id="electric-waves"></canvas>
 
-  <!-- Top Promo Banner (Matches index.html, notes.html, pricing.html) -->
-  <div class="agency-ribbon">
-    ⚡ Built by <strong>Sparsh Digital Engineering</strong> — Want a custom AI website or business portal?
-    <a href="https://sparsh-portfolio-ihrz.onrender.com/booking.html" target="_blank">Get 20% OFF Today ↗</a>
-  </div>
-
-  <!-- Exact Same Navbar Structure as index.html -->
   <header class="navbar">
     <a href="index.html" class="brand">
-      <div class="brand-logo">S</div>
-      <div>
-        <strong>Sparsh BoardPrep</strong>
-        <small>CLASS 10TH ELECTRIC OS</small>
-      </div>
+      <div class="brand-badge">S</div>
+      <div>Sparsh BoardPrep <small style="display:block;font-size:0.7rem;color:#00f2fe;">VAULT &amp; MOCK TESTS</small></div>
     </a>
     <nav class="nav-links">
       <a href="index.html">Study Hub</a>
       <a href="vault.html" class="active">Vault &amp; Mock Tests</a>
       <a href="notes.html">My Notes</a>
       <a href="pricing.html">Plans &amp; Coupons</a>
+      <button id="navUserBtn" class="btn btn-electric" onclick="window.location.href='index.html'">Sign In / Register</button>
     </nav>
   </header>
 
-  <main class="container" style="padding-bottom:70px;">
-    <!-- Centered Hero Matching Other Pages -->
+  <main class="container">
     <section class="hero">
-      <div class="hero-badge" id="vaultClassBadge">✦ REVISION VAULT &amp; LIVE MOCK TESTS</div>
-      <h1 id="vaultHeroTitle">Exam Vault, <span class="text-gradient">600-Mark Calculator &amp; Mock Tests.</span></h1>
-      <p id="vaultHeroSub">
-        Calculate your target board score out of 600 across 6 subjects, practice live MCQ Mock Tests, and download Solved Sample Papers &amp; 5-Min VIP Notes.
+      <span class="eyebrow" id="vaultEyebrow">✦ AI-Generated Study Vault &amp; Live Testing</span>
+      <h1 id="vaultMainHeading">Cheat Sheets, <span class="gradient-text">Mock Tests &amp; Topper Papers.</span></h1>
+      <p id="vaultSubText">Unlock Pro Cheat Sheets &amp; 10-Mark Rapid Mock Tests, or go Topper VIP for Solved Sample Papers &amp; 5-Minute Exam Center Notes.</p>
+    </section>
+
+    <!-- 6-Subject 600-Mark Score & Target Calculator (Free for All) -->
+    <section class="card" style="margin-bottom:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h2 id="calcHeading">🎯 6-Subject Board Score Calculator (Out of 600)</h2>
+        <button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.78rem;" onclick="reset600Calculator()">↺ Reset Marks</button>
+      </div>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-top:4px;">
+        Enter your expected <strong>Theory (out of 80)</strong> + <strong>Internal/Practical (out of 20)</strong> marks in all 6 subjects to calculate your score out of <strong>600</strong>.
       </p>
-    </section>
 
-    <!-- =========================================================
-         SECTION 1: FUNCTIONAL 6-SUBJECT (OUT OF 600) SCORE CALCULATOR
-         ========================================================= -->
-    <section class="card" style="margin-bottom:32px;" id="scoreCalculatorSection">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-        <div>
-          <span class="badge badge-pro">🧮 6-SUBJECT BOARD SCORE PREDICTOR (OUT OF 600)</span>
-          <h2 style="margin:6px 0 2px;">600-Mark Board Exam Score &amp; Percentage Calculator</h2>
-          <p style="font-size:0.84rem;color:var(--text-muted);">
-            Enter your expected Theory marks (out of 80) and Internal/Practical marks (out of 20) for all 6 subjects below.
-          </p>
-        </div>
-        <button type="button" class="btn btn-outline" onclick="resetScoreCalculator()">↺ Reset Marks</button>
-      </div>
+      <!-- 6 Subject Input Boxes -->
+      <div class="sub6-grid" id="sixSubjectInputsGrid"></div>
 
-      <!-- Header Row -->
-      <div class="calc-row" style="background:rgba(0,242,254,0.1);font-weight:800;font-size:0.8rem;color:var(--cyan-electric);">
-        <div>Subject Name (6 Subjects)</div>
-        <div>Theory Marks (Max 80)</div>
-        <div>Internal / Practical (Max 20)</div>
-        <div style="text-align:right;">Total (Out of 100)</div>
-      </div>
-
-      <!-- 6 Subject Rows Container -->
-      <div id="calcRowsContainer"></div>
-
-      <!-- Live 600-Mark Result Banner -->
-      <div style="margin-top:18px;padding:18px;border-radius:14px;background:rgba(0,242,254,0.07);border:1px solid var(--border-cyan);display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;text-align:center;">
-        <div>
-          <small style="color:var(--text-muted);font-weight:700;">GRAND TOTAL (6 SUBJECTS)</small>
-          <div id="calcTotal600" style="font-size:1.85rem;font-weight:900;color:var(--cyan-electric);margin-top:4px;">540 / 600</div>
+      <!-- 600-Mark Live Output Card (Exact Original Style) -->
+      <div class="grid-2" style="margin-top:16px;align-items:center;">
+        <div style="text-align:center;padding:18px;background:rgba(0,242,254,0.06);border-radius:14px;border:1px solid var(--border-cyan);">
+          <div style="font-size:0.82rem;color:var(--text-muted);">TOTAL SCORE ACROSS 6 SUBJECTS (OUT OF 600)</div>
+          <div id="marksNeededOut" style="font-size:2.4rem;font-weight:900;color:var(--cyan-electric);">540 / 600</div>
+          <p id="jumpTextOut" style="font-size:0.9rem;color:#a5f3fc;font-weight:700;">Overall Percentage: 90.00% · Best-5 Percentage: 91.20%</p>
         </div>
-        <div>
-          <small style="color:var(--text-muted);font-weight:700;">OVERALL PERCENTAGE (600)</small>
-          <div id="calcPercentAll" style="font-size:1.85rem;font-weight:900;color:#10b981;margin-top:4px;">90.00%</div>
-        </div>
-        <div>
-          <small style="color:var(--text-muted);font-weight:700;">BEST-5 SUBJECTS % (500)</small>
-          <div id="calcPercentBest5" style="font-size:1.85rem;font-weight:900;color:#f59e0b;margin-top:4px;">92.00%</div>
-        </div>
-        <div>
-          <small style="color:var(--text-muted);font-weight:700;">PREDICTED BOARD GRADE</small>
-          <div id="calcGradeBadge" style="font-size:1.35rem;font-weight:900;color:#c084fc;margin-top:8px;">🏆 A1 Topper</div>
+        <div style="padding:18px;background:rgba(255,255,255,0.03);border-radius:14px;border:1px solid rgba(255,255,255,0.08);">
+          <label style="font-size:0.84rem;color:var(--text-muted);display:block;margin-bottom:6px;">Your Dream Target Percentage (%)</label>
+          <input type="number" id="goalPct" value="95" min="33" max="100" oninput="calc600Goal()" style="margin-bottom:10px;" />
+          <div id="goalGapText" style="font-size:0.88rem;color:#10b981;font-weight:700;">Target: 570 / 600 (+5 marks per subject needed)</div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 2: INTERACTIVE MCQ MOCK TESTS
-         ========================================================= -->
-    <section id="mockTestsContainer" style="margin-bottom:34px;">
-      <div style="margin-bottom:14px;">
-        <span class="badge badge-pro">📝 LIVE MCQ MOCK TEST ENGINE</span>
-        <h2 style="margin:6px 0 0;">Chapter-Wise &amp; Full Syllabus Mock Tests</h2>
-      </div>
-      <div class="grid-2" id="vaultMockTestsGrid"></div>
+    <!-- SECTION 1: PRO TIER - 10-MARK MCQ MOCK TESTS -->
+    <h2 style="margin-bottom:14px;">📝 Pro 10-Mark Rapid MCQ Mock Tests <span class="badge badge-pro" id="proBadge1">PRO FEATURE</span></h2>
+    <section class="grid-2" id="mockTestGrid" style="margin-bottom:36px;"></section>
 
-      <!-- Active Quiz Runner Box -->
-      <div id="activeTestRunner" class="card" style="display:none;margin-top:20px;border:2px solid var(--cyan-electric);">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
-          <div>
-            <span class="badge badge-pro" id="runnerSubjectBadge">SUBJECT</span>
-            <h3 id="runnerTestTitle" style="margin:4px 0 0;">Mock Test Title</h3>
-          </div>
-          <div style="display:flex;gap:10px;align-items:center;">
-            <span class="badge badge-topper" id="runnerScoreBadge" style="font-size:0.85rem;">Score: 0 / 0</span>
-            <button class="btn btn-outline" style="padding:6px 12px;" onclick="closeActiveTestRunner()">✕ Close Test</button>
-          </div>
-        </div>
-        <div id="runnerQuestionsList" style="display:grid;gap:18px;"></div>
-      </div>
-    </section>
+    <!-- SECTION 2: PRO TIER - MASTER CHEAT SHEETS -->
+    <h2 style="margin-bottom:14px;">⚡ All-Subject Master Cheat Sheets <span class="badge badge-pro" id="proBadge2">PRO FEATURE</span></h2>
+    <section class="grid-3" id="cheatSheetGrid" style="margin-bottom:36px;"></section>
 
-    <!-- =========================================================
-         SECTION 3: SOLVED SAMPLE PAPERS & MASTER CHEAT SHEETS
-         ========================================================= -->
-    <section id="samplePapersContainer" style="margin-bottom:34px;">
-      <div style="margin-bottom:14px;">
-        <span class="badge badge-topper">📄 PDF VAULT &amp; SAMPLE PAPERS</span>
-        <h2 style="margin:6px 0 0;">Solved Sample Papers &amp; Printable Formula Cheat Sheets</h2>
-      </div>
-      <div class="grid-2" id="vaultSamplePapersGrid"></div>
-    </section>
+    <!-- SECTION 3: TOPPER VIP TIER - 5-MINUTE EXAM CENTER REVISION NOTES -->
+    <h2 style="margin-bottom:14px;">⏱️ 5-Minute Before Exam Rapid Revision Notes <span class="badge badge-topper" id="topperBadge1">TOPPER VIP</span></h2>
+    <section class="grid-2" id="fiveMinNotesGrid" style="margin-bottom:36px;"></section>
 
-    <!-- =========================================================
-         SECTION 4: 5-MIN BEFORE EXAM TOPPER VIP NOTES
-         ========================================================= -->
-    <section id="topperNotesContainer" style="margin-bottom:34px;">
-      <div style="margin-bottom:14px;">
-        <span class="badge badge-topper">👑 TOPPER VIP RAPID REVISION</span>
-        <h2 style="margin:6px 0 0;">5-Minute Before Exam Revision Notes</h2>
-      </div>
-      <div class="grid-2" id="vaultTopperNotesGrid"></div>
-    </section>
+    <!-- SECTION 4: TOPPER VIP TIER - FULL SOLVED SAMPLE PAPERS -->
+    <h2 style="margin-bottom:14px;">🏆 Full Solved Sample Papers &amp; Map Vault <span class="badge badge-topper" id="topperBadge2">TOPPER VIP</span></h2>
+    <section class="grid-3" id="samplePaperGrid" style="margin-bottom:36px;"></section>
+
+    <!-- SECTION 5: AFFILIATE BOOK STORE -->
+    <h2 style="margin-bottom:14px;">📚 Topper's Book &amp; Gear Store (Special Deals)</h2>
+    <section class="grid-3" id="bookOffersGrid"></section>
   </main>
+
+  <!-- Interactive Reader / PDF Print Modal + Mock Test Runner Modal -->
+  <div class="modal-backdrop" id="readerModal">
+    <div class="modal-box">
+      <div id="printableReaderArea">
+        <div id="readerBody"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:18px;">
+        <button class="btn btn-electric" id="printPdfBtn" onclick="window.print()">📥 Save / Print as PDF</button>
+        <button class="btn btn-outline" onclick="closeReaderModal()">Close Window</button>
+      </div>
+    </div>
+  </div>
 
   <script src="js/waves.js"></script>
   <script src="js/study-data.js"></script>
   <script src="js/app.js"></script>
   <script>
-    // Class-Wise Default 6 Subjects for the 600-Mark Calculator
-    var CLASS_SIX_SUBJECTS = {
-      "Class 8": ["Mathematics (Ganita Prakash)", "Science (Curiosity)", "Social Science", "English (Poorvi)", "Hindi (Malhar)", "Computer / AI Skill"],
-      "Class 9": ["Mathematics (Ganita Manjari)", "Science (Exploration)", "Social Science", "English (Kaveri)", "Hindi (Ganga)", "IT (402) / AI (417)"],
+    // Class-Wise 6 Subjects for 600-Mark Calculator
+    var SIX_SUBS_BY_CLASS = {
+      "Class 8": ["Maths (Ganita Prakash)", "Science (Curiosity)", "Social Science", "English (Poorvi)", "Hindi (Malhar)", "AI / Computer Skill"],
+      "Class 9": ["Maths (Ganita Manjari)", "Science (Exploration)", "Social Science", "English (Kaveri)", "Hindi (Ganga)", "IT (402) / AI (417)"],
       "Class 10": ["Mathematics", "Science", "Social Science (SST)", "English", "Hindi", "IT (402) / AI (417)"],
-      "Class 11 Science": ["Physics", "Chemistry", "Mathematics / Biology", "English Core", "Computer Sci / PE", "Optional / 6th Subject"],
-      "Class 11 Commerce": ["Accountancy", "Business Studies", "Economics", "English Core", "Applied Maths / IP", "Physical Education (6th)"],
-      "Class 11 Arts": ["History", "Political Science", "Geography", "Economics / Sociology", "English Core", "Physical Education (6th)"],
-      "Class 12 Science": ["Physics", "Chemistry", "Mathematics / Biology", "English Core", "Computer Sci / PE", "6th Additional Subject"],
-      "Class 12 Commerce": ["Accountancy", "Business Studies", "Macro & Indian Economics", "English Core", "Applied Maths / IP", "Physical Education (6th)"],
-      "Class 12 Arts": ["History", "Political Science", "Geography", "Economics / Psychology", "English Core", "Physical Education (6th)"]
+      "Class 11 Science": ["Physics", "Chemistry", "Maths / Biology", "English Core", "Computer Sci / PE", "6th Optional Subject"],
+      "Class 11 Commerce": ["Accountancy", "Business Studies", "Economics", "English Core", "Applied Maths / IP", "Physical Education"],
+      "Class 11 Arts": ["History", "Political Science", "Geography", "Economics / Sociology", "English Core", "Physical Education"],
+      "Class 12 Science": ["Physics", "Chemistry", "Maths / Biology", "English Core", "Computer Sci / PE", "6th Additional Subject"],
+      "Class 12 Commerce": ["Accountancy", "Business Studies", "Macro & Indian Eco", "English Core", "Applied Maths / IP", "Physical Education"],
+      "Class 12 Arts": ["History", "Political Science", "Geography", "Economics / Psych", "English Core", "Physical Education"]
     };
 
-    function initSixSubjectCalculator() {
-      var currentCls = getSelectedStudentClass() || "Class 10";
-      var subNames = CLASS_SIX_SUBJECTS[currentCls] || CLASS_SIX_SUBJECTS["Class 10"];
-      var savedMarks = JSON.parse(localStorage.getItem("bp_calc600_" + currentCls) || "null");
-
-      var defaultTheory = [72, 74, 70, 75, 73, 76];
-      var defaultInternal = [20, 20, 19, 20, 19, 20];
-
-      var html = "";
-      for (var i = 0; i < 6; i++) {
-        var sName = (savedMarks && savedMarks[i] && savedMarks[i].name) ? savedMarks[i].name : subNames[i];
-        var th = (savedMarks && savedMarks[i] && typeof savedMarks[i].th === "number") ? savedMarks[i].th : defaultTheory[i];
-        var pr = (savedMarks && savedMarks[i] && typeof savedMarks[i].pr === "number") ? savedMarks[i].pr : defaultInternal[i];
-
-        html += '<div class="calc-row">' +
-          '<input type="text" class="input calc-sub-name" data-idx="' + i + '" value="' + sName + '" oninput="recalculate600Score()" style="padding:7px 10px;font-weight:700;font-size:0.84rem;" />' +
-          '<input type="number" class="input calc-th" data-idx="' + i + '" min="0" max="80" value="' + th + '" oninput="recalculate600Score()" placeholder="Theory (0-80)" style="padding:7px 10px;" />' +
-          '<input type="number" class="input calc-pr" data-idx="' + i + '" min="0" max="20" value="' + pr + '" oninput="recalculate600Score()" placeholder="Internal (0-20)" style="padding:7px 10px;" />' +
-          '<div id="calcRowTotal_' + i + '" style="text-align:right;font-weight:800;font-size:0.95rem;color:#a5f3fc;">' + (th + pr) + ' / 100</div>' +
-        '</div>';
-      }
-
-      document.getElementById("calcRowsContainer").innerHTML = html;
-      recalculate600Score();
-    }
-
-    function recalculate600Score() {
-      var currentCls = getSelectedStudentClass() || "Class 10";
-      var names = document.querySelectorAll(".calc-sub-name");
-      var thInputs = document.querySelectorAll(".calc-th");
-      var prInputs = document.querySelectorAll(".calc-pr");
-
-      var subjectTotals = [];
-      var saveArr = [];
-      var grandTotal = 0;
-
-      for (var i = 0; i < 6; i++) {
-        var thVal = Math.min(80, Math.max(0, Number(thInputs[i].value) || 0));
-        var prVal = Math.min(20, Math.max(0, Number(prInputs[i].value) || 0));
-        var rowSum = thVal + prVal;
-
-        var rowLabel = document.getElementById("calcRowTotal_" + i);
-        if (rowLabel) rowLabel.textContent = rowSum + " / 100";
-
-        subjectTotals.push(rowSum);
-        grandTotal += rowSum;
-        saveArr.push({
-          name: names[i].value,
-          th: thVal,
-          pr: prVal
-        });
-      }
-
-      localStorage.setItem("bp_calc600_" + currentCls, JSON.stringify(saveArr));
-
-      var overallPct = (grandTotal / 600) * 100;
-
-      // Sort descending to calculate CBSE Best-5 Percentage (out of 500)
-      var sorted = subjectTotals.slice().sort(function (a, b) { return b - a; });
-      var best5Total = sorted[0] + sorted[1] + sorted[2] + sorted[3] + sorted[4];
-      var best5Pct = (best5Total / 500) * 100;
-
-      document.getElementById("calcTotal600").textContent = grandTotal + " / 600";
-      document.getElementById("calcPercentAll").textContent = overallPct.toFixed(2) + "%";
-      document.getElementById("calcPercentBest5").textContent = best5Pct.toFixed(2) + "%";
-
-      var gradeEl = document.getElementById("calcGradeBadge");
-      if (overallPct >= 95) gradeEl.textContent = "👑 A1+ District Topper";
-      else if (overallPct >= 90) gradeEl.textContent = "🏆 A1 Scholar";
-      else if (overallPct >= 80) gradeEl.textContent = "⚡ A2 Distinction";
-      else if (overallPct >= 70) gradeEl.textContent = "✅ B1 First Division";
-      else if (overallPct >= 50) gradeEl.textContent = "📈 B2 Needs Revision";
-      else gradeEl.textContent = "⚠️ Focus Mode Needed";
-    }
-
-    function resetScoreCalculator() {
-      var currentCls = getSelectedStudentClass() || "Class 10";
-      localStorage.removeItem("bp_calc600_" + currentCls);
-      initSixSubjectCalculator();
-    }
-
-    // Built-in Class Vault Content so every class has rich Mock Tests, Sample Papers & VIP Notes
-    var BUILTIN_CLASS_VAULT = {
+    // Class-Wise Default Cheat Sheets, Sample Papers, Mock Tests & 5-Min Notes (For Classes 8, 9, 11, 12)
+    var EXTRA_CLASS_VAULT = {
       "Class 8": {
-        papers: [
-          { id: "d8_sp1", title: "Ganita Prakash (New NCERT) All Formulas & Identities Sheet", subject: "Maths", requiredTier: "pro", content: "• Square of (a+b) = a² + 2ab + b²\n• Baudhayana-Pythagoras Theorem: a² + b² = c²\n• Compound Interest: A = P(1 + R/100)^n" },
-          { id: "d8_sp2", title: "Curiosity Science Solved Model Paper 2026-27", subject: "Science", requiredTier: "topper", content: "• Microorganisms & Health\n• Heating & Magnetic Effects of Electric Current\n• Particulate Nature of Matter & Light Mirrors/Lenses" }
+        cheatSheets: [
+          { badge: "GANITA PRAKASH", title: "Class 8 New NCERT Maths All Formulas & Identities Sheet", content: "<h2>Class 8 Ganita Prakash Formula Sheet</h2><p>• Square & Cube Identities<br>• Baudhayana-Pythagoras Theorem: a² + b² = c²<br>• Proportional Reasoning & Compound Interest Formulas</p>" },
+          { badge: "CURIOSITY SCIENCE", title: "Class 8 Curiosity Science Key Definitions & Diagrams", content: "<h2>Class 8 Curiosity Science Revision</h2><p>• Microorganisms & Health<br>• Heating & Magnetic Effects of Current<br>• Light Mirrors & Lenses Ray Rules</p>" }
+        ],
+        samplePapers: [
+          { badge: "SOLVED MODEL PAPER", title: "Class 8 New NCERT (2026-27) Full Solved Sample Paper", content: "<h2>Class 8 Solved Sample Paper</h2><p>Complete step-by-step solutions for Ganita Prakash & Curiosity Science annual pattern.</p>" }
         ],
         mocks: [
           {
-            id: "d8_mt1", title: "Class 8 Curiosity Science & Ganita Prakash Rapid Test", subject: "Science & Maths",
+            subject: "Class 8 Science & Maths",
+            title: "Curiosity Science & Ganita Prakash 10-Mark Rapid MCQ Test",
             questions: [
               { q: "Which microorganism converts milk into curd?", options: ["Amoeba", "Lactobacillus", "Rhizobium", "Yeast"], answer: 1 },
-              { q: "In a right triangle with legs 6 cm and 8 cm, the hypotenuse is:", options: ["12 cm", "10 cm", "14 cm", "9 cm"], answer: 1 },
+              { q: "In a right triangle with perpendicular sides 6 cm and 8 cm, the hypotenuse is:", options: ["12 cm", "10 cm", "14 cm", "9 cm"], answer: 1 },
               { q: "Which effect of electric current is used in an electric fuse?", options: ["Magnetic effect", "Heating effect", "Chemical effect", "Optical effect"], answer: 1 }
             ]
           }
         ],
         notes: [
-          { id: "d8_n1", title: "Curiosity Science: Light, Force & Pressure 5-Min Summary", subject: "Science", points: ["Pressure = Force / Area (SI Unit: Pascal)", "Convex mirrors always form diminished, virtual images", "Metals are good conductors; Nichrome is used in heating elements"] }
+          { subject: "Class 8 Science", title: "Light, Force & Pressure 5-Min Exam Note", points: ["Pressure = Force / Area (Pascal)", "Convex mirrors always form virtual, diminished images", "Nichrome wire is used in heating elements"] }
         ]
       },
       "Class 9": {
-        papers: [
-          { id: "d9_sp1", title: "Ganita Manjari & Science Exploration Master Formula Sheet", subject: "Maths & Science", requiredTier: "pro", content: "• Linear Momentum: p = m × v\n• Mechanical Advantage of Lever = Load / Effort\n• Work Done W = F × s cos(θ)\n• Wave Speed v = ν × λ" },
-          { id: "d9_sp2", title: "Class 9 New NCERT (2026-27) Solved Sample Paper", subject: "All Subjects", requiredTier: "topper", content: "• Section A: 20 Competency MCQs\n• Section B: Simple Machines (Pulleys, Levers) Numericals\n• Section C: Coordinate Geometry & Algebraic Identities" }
+        cheatSheets: [
+          { badge: "GANITA MANJARI", title: "Class 9 New NCERT Maths Coordinate, Polynomials & Geometry Sheet", content: "<h2>Class 9 Ganita Manjari Cheat Sheet</h2><p>• Coordinate Axes & Quadrants<br>• Linear Polynomials & Algebraic Identities<br>• Sequences, Progressions & Probability Rules</p>" },
+          { badge: "SCIENCE EXPLORATION", title: "Class 9 Science Exploration (Simple Machines, Motion & Atom) Sheet", content: "<h2>Class 9 Science Exploration</h2><p>• Equations of Motion & Linear Momentum (p = mv)<br>• Simple Machines: Levers (Class 1, 2, 3), Pulleys, Inclined Plane<br>• Structure of Atom & Valency</p>" }
+        ],
+        samplePapers: [
+          { badge: "2026-27 NEW SYLLABUS", title: "Class 9 New NCERT Full Solved Sample Question Paper", content: "<h2>Class 9 Solved Sample Paper</h2><p>Includes 20 Competency MCQs, Simple Machines numericals, and Kaveri/Ganga writing formats.</p>" }
         ],
         mocks: [
           {
-            id: "d9_mt1", title: "Class 9 Science Exploration (New NCERT) MCQ Test", subject: "Science",
+            subject: "Class 9 Science Exploration",
+            title: "Motion, Simple Machines & Cell Biology Rapid MCQ Test",
             questions: [
               { q: "Which organelle is known as the powerhouse of the cell?", options: ["Ribosome", "Mitochondria", "Golgi body", "Lysosome"], answer: 1 },
-              { q: "If mass is doubled and velocity is halved, momentum becomes:", options: ["Double", "Half", "Remains same", "Four times"], answer: 2 },
-              { q: "Which simple machine uses a grooved wheel and rope?", options: ["Wedge", "Pulley", "Inclined Plane", "Screw"], answer: 1 }
+              { q: "If mass is doubled and velocity is halved, linear momentum will:", options: ["Double", "Halve", "Remain the same", "Quadruple"], answer: 2 },
+              { q: "Which simple machine uses a grooved wheel and rope to lift loads?", options: ["Wedge", "Pulley", "Inclined Plane", "Screw"], answer: 1 }
             ]
           }
         ],
         notes: [
-          { id: "d9_n1", title: "Work, Energy & Simple Machines (New Syllabus) VIP Note", subject: "Science", points: ["Class 1 Lever: Fulcrum in middle (See-saw, Scissors)", "Class 2 Lever: Load in middle (Wheelbarrow, Nutcracker)", "Kinetic Energy KE = ½ mv²"] }
-        ]
-      },
-      "Class 10": {
-        papers: [
-          { id: "d10_sp1", title: "CBSE Class 10 Maths & Science All-Chapter Formula Sheet", subject: "Maths & Science", requiredTier: "pro", content: "• Mirror Formula: 1/v + 1/u = 1/f\n• Lens Power: P = 100 / f(cm)\n• Quadratic Formula: x = [-b ± √(b² - 4ac)] / 2a\n• Arithmetic Progression: a_n = a + (n-1)d" },
-          { id: "d10_sp2", title: "CBSE Class 10 Board Solved Sample Question Paper", subject: "Science & Maths", requiredTier: "topper", content: "• Full 80-Mark Blueprint Solutions\n• Case-Study Questions + Assertion-Reason Tricks\n• Topper Step-Marking Presentation Guide" }
-        ],
-        mocks: [
-          {
-            id: "d10_mt_fallback", title: "Class 10 Science & Maths High-Weightage Board MCQ Test", subject: "Science & Maths",
-            questions: [
-              { q: "Power of a convex lens of focal length 50 cm is:", options: ["+0.5 D", "+2.0 D", "-2.0 D", "+50 D"], answer: 1 },
-              { q: "SI unit of electrical resistivity is:", options: ["Ohm", "Ohm-metre (Ω·m)", "Ampere", "Volt/metre"], answer: 1 },
-              { q: "If the discriminant D = b² - 4ac = 0, the quadratic equation has:", options: ["No real roots", "Two equal real roots", "Two distinct real roots", "Imaginary roots"], answer: 1 },
-              { q: "Which gas is flushed into chips packets to prevent rancidity?", options: ["Oxygen", "Nitrogen", "Hydrogen", "Carbon dioxide"], answer: 1 },
-              { q: "Value of sin²(30°) + cos²(30°) is always:", options: ["0", "1", "1/2", "√3/2"], answer: 1 }
-            ]
-          }
-        ],
-        notes: [
-          { id: "d10_n_fallback", title: "Class 10 Science Chemical Reactions & Light Optics 5-Min Note", subject: "Science", points: ["Precipitation reactions produce insoluble salts (e.g. BaSO4 white ppt)", "Concave mirror forms real & inverted images except when object is between P and F", "Refractive Index n = c / v (Speed of light in vacuum / speed in medium)"] }
+          { subject: "Class 9 Science", title: "Simple Machines, Force & Work 5-Min VIP Note", points: ["Mechanical Advantage (MA) = Load / Effort", "Class 1 Lever has Fulcrum in the middle (See-saw, Scissors)", "Kinetic Energy KE = ½ mv²"] }
         ]
       },
       "Class 11 Science": {
-        papers: [
-          { id: "d11s_sp1", title: "Class 11 Physics & Chemistry Complete Derivations & Formulas", subject: "Physics & Chemistry", requiredTier: "pro", content: "• Projectile Max Range: R_max = u²/g at θ = 45°\n• Escape Velocity: v_e = √(2gR) = 11.2 km/s\n• Gibbs Free Energy: ΔG = ΔH - TΔS (Spontaneous if ΔG < 0)" },
-          { id: "d11s_sp2", title: "Class 11 PCM/PCB Annual Final Exam Solved Paper", subject: "Physics, Chem, Maths/Bio", requiredTier: "topper", content: "• Rotational Motion & Thermodynamics Solved Numericals\n• Chemical Bonding (VSEPR & MOT) & Hydrocarbons Conversions" }
+        cheatSheets: [
+          { badge: "PHYSICS 11TH", title: "Kinematics, Rotational Motion & Thermodynamics Formula Sheet", content: "<h2>Class 11 Physics Master Formulas</h2><p>• Projectile Range R = (u² sin 2θ)/g<br>• Escape Velocity v_e = √(2gR) = 11.2 km/s<br>• First Law of Thermodynamics: ΔQ = ΔU + ΔW</p>" },
+          { badge: "CHEMISTRY 11TH", title: "Chemical Bonding (VSEPR/MOT), Equilibrium & GOC Cheat Sheet", content: "<h2>Class 11 Chemistry Master Sheet</h2><p>• Hybridization & Molecular Geometry Table<br>• Gibbs Free Energy ΔG = ΔH - TΔS<br>• Inductive, Mesomeric & Hyperconjugation Effects</p>" }
+        ],
+        samplePapers: [
+          { badge: "PCM / PCB SOLVED", title: "Class 11 Science Annual Exam Full Solved Paper", content: "<h2>Class 11 Science Solved Paper</h2><p>Step-by-step derivations and numerical solutions for Physics, Chemistry, and Maths/Biology.</p>" }
         ],
         mocks: [
           {
-            id: "d11s_mt1", title: "Class 11 Physics & Chemistry Core MCQ Test", subject: "PCM / PCB",
+            subject: "Class 11 PCM / PCB",
+            title: "Kinematics, Chemical Bonding & Calculus Limits MCQ Test",
             questions: [
-              { q: "Horizontal range of a projectile is maximum at angle:", options: ["30°", "45°", "60°", "90°"], answer: 1 },
-              { q: "According to VSEPR theory, the shape of SF6 molecule is:", options: ["Tetrahedral", "Square Planar", "Octahedral", "Trigonal Bipyramidal"], answer: 2 },
-              { q: "Value of Escape Velocity on Earth's surface is approximately:", options: ["9.8 km/s", "11.2 km/s", "8.0 km/s", "15.4 km/s"], answer: 1 }
+              { q: "Horizontal range of a projectile is maximum when launch angle is:", options: ["30°", "45°", "60°", "90°"], answer: 1 },
+              { q: "According to VSEPR theory, the geometry of SF6 is:", options: ["Tetrahedral", "Octahedral", "Square Planar", "Trigonal Bipyramidal"], answer: 1 },
+              { q: "Escape velocity on Earth's surface is:", options: ["9.8 km/s", "11.2 km/s", "8.2 km/s", "15.0 km/s"], answer: 1 }
             ]
           }
         ],
         notes: [
-          { id: "d11s_n1", title: "Thermodynamics & Chemical Bonding 5-Min Revision", subject: "Physics & Chemistry", points: ["First Law: ΔQ = ΔU + ΔW", "Isochoric Process: ΔV = 0, so Work Done W = 0", "Bond Order = ½ (Bonding e⁻ - Antibonding e⁻)"] }
+          { subject: "Class 11 Physics & Chem", title: "Thermodynamics & VSEPR Theory 5-Min VIP Note", points: ["Isochoric process: ΔV = 0 so Work W = 0", "Bond Order = ½ (N_b - N_a)", "Spontaneous reaction requires ΔG < 0"] }
         ]
       },
       "Class 11 Commerce": {
-        papers: [
-          { id: "d11c_sp1", title: "Class 11 Accountancy Rules, BRS & Depreciation Cheat Sheet", subject: "Accountancy", requiredTier: "pro", content: "• Personal A/c: Debit Receiver, Credit Giver\n• Real A/c: Debit What Comes In, Credit What Goes Out\n• Nominal A/c: Debit All Expenses/Losses, Credit Incomes/Gains" },
-          { id: "d11c_sp2", title: "Class 11 Commerce (Accounts, BST, Eco) Solved Sample Paper", subject: "Commerce", requiredTier: "topper", content: "• Financial Statements with Adjustments Solved Qs\n• Elasticity of Demand & Statistics Correlation Numericals" }
+        cheatSheets: [
+          { badge: "ACCOUNTANCY 11TH", title: "Journal, BRS, Trial Balance & Financial Adjustments Sheet", content: "<h2>Class 11 Accountancy Cheat Sheet</h2><p>• Golden Rules & Modern Rules of Debit/Credit<br>• Bank Reconciliation Statement (BRS) Plus/Minus Table<br>• Final Accounts Adjustments Summary</p>" }
+        ],
+        samplePapers: [
+          { badge: "COMMERCE SOLVED", title: "Class 11 Accountancy, BST & Microeconomics Solved Sample Paper", content: "<h2>Class 11 Commerce Solved Paper</h2><p>Includes Trading & P&L A/c with Balance Sheet adjustments and Statistics numericals.</p>" }
         ],
         mocks: [
           {
-            id: "d11c_mt1", title: "Class 11 Accountancy & Microeconomics Rapid Test", subject: "Commerce",
+            subject: "Class 11 Commerce",
+            title: "Accountancy Golden Rules, BRS & Microeconomics MCQ Test",
             questions: [
-              { q: "'Debit the receiver, Credit the giver' applies to:", options: ["Real A/c", "Nominal A/c", "Personal A/c", "Asset A/c"], answer: 2 },
-              { q: "When price rises and demand falls, the slope of Demand Curve is:", options: ["Upward", "Downward (Negative)", "Vertical", "Horizontal"], answer: 1 }
+              { q: "'Debit the receiver, Credit the giver' is the rule for:", options: ["Real A/c", "Nominal A/c", "Personal A/c", "Valuation A/c"], answer: 2 },
+              { q: "Slope of a normal Demand Curve is:", options: ["Positive", "Negative (Downward)", "Zero", "Infinite"], answer: 1 }
             ]
           }
         ],
         notes: [
-          { id: "d11c_n1", title: "BRS & Trial Balance Adjustments 5-Min VIP Note", subject: "Accountancy", points: ["Closing Stock outside Trial Balance is shown in Trading A/c Cr. & Balance Sheet Assets", "Prepaid Expenses: Deduct from Expense & show in Assets"] }
+          { subject: "Class 11 Accountancy", title: "Financial Statements Adjustments 5-Min VIP Note", points: ["Closing Stock outside Trial Balance goes to Trading Cr. & Balance Sheet Assets", "Outstanding Expenses: Add to Expense & show in Liabilities"] }
         ]
       },
       "Class 11 Arts": {
-        papers: [
-          { id: "d11a_sp1", title: "Class 11 Pol Science (Constitution) & History Key Dates Sheet", subject: "Humanities", requiredTier: "pro", content: "• Part III (Art 12-35): Fundamental Rights\n• Part IV (Art 36-51): Directive Principles (DPSP)\n• 42nd Amendment (1976): Added Fundamental Duties (Art 51A)" }
+        cheatSheets: [
+          { badge: "HUMANITIES 11TH", title: "Indian Constitution Articles & World History Timeline Sheet", content: "<h2>Class 11 Humanities Cheat Sheet</h2><p>• Fundamental Rights (Articles 12–35) & 5 Writs<br>• Mesopotamia, Roman Empire & Three Orders Timelines</p>" }
+        ],
+        samplePapers: [
+          { badge: "ARTS SOLVED PAPER", title: "Class 11 History, Political Science & Geography Solved Paper", content: "<h2>Class 11 Humanities Solved Paper</h2><p>Source-based answers, map work, and long-answer presentation templates.</p>" }
         ],
         mocks: [
           {
-            id: "d11a_mt1", title: "Class 11 Political Science & History MCQ Test", subject: "Humanities",
+            subject: "Class 11 Humanities",
+            title: "Indian Constitution & World History Rapid MCQ Test",
             questions: [
-              { q: "Which Part of the Indian Constitution contains Fundamental Rights?", options: ["Part II", "Part III", "Part IV", "Part V"], answer: 1 },
-              { q: "Mesopotamian civilization developed between which two rivers?", options: ["Nile & Indus", "Tigris & Euphrates", "Ganga & Yamuna", "Danube & Rhine"], answer: 1 }
+              { q: "Which Part of the Indian Constitution guarantees Fundamental Rights?", options: ["Part II", "Part III", "Part IV", "Part V"], answer: 1 },
+              { q: "Mesopotamia was located between which two rivers?", options: ["Nile & Indus", "Tigris & Euphrates", "Ganga & Yamuna", "Danube & Rhine"], answer: 1 }
             ]
           }
         ],
         notes: [
-          { id: "d11a_n1", title: "Indian Constitution Articles & Writs 5-Min Note", subject: "Political Science", points: ["Article 32: Right to Constitutional Remedies (5 Writs)", "Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo-Warranto"] }
+          { subject: "Class 11 Pol Science", title: "5 Constitutional Writs (Article 32) 5-Min Note", points: ["Habeas Corpus: To have the body of", "Mandamus: We command (to public official)", "Quo-Warranto: By what authority"] }
         ]
       },
       "Class 12 Science": {
-        papers: [
-          { id: "d12s_sp1", title: "Class 12 Physics All Derivations & Organic Chemistry Name Reactions", subject: "Physics & Chemistry", requiredTier: "pro", content: "• Gauss's Law: Φ = q_in / ε₀\n• Lens Maker's Formula: 1/f = (n - 1)(1/R₁ - 1/R₂)\n• Nernst Equation: E = E° - (0.0591/n) log Q\n• Reimer-Tiemann, Cannizzaro, Aldol & Hoffmann Bromamide Reactions" },
-          { id: "d12s_sp2", title: "CBSE Class 12 Science (PCM/PCB) Solved Board Sample Paper 2026", subject: "Physics, Chem, Maths, Bio", requiredTier: "topper", content: "• Complete 70-Mark Physics & Chemistry Step-by-Step Solutions\n• Calculus Integrals/AOD & 3D Geometry Shortest Distance Solved Qs" }
+        cheatSheets: [
+          { badge: "PHYSICS 12TH BOARDS", title: "Electrostatics, Current, Optics & Modern Physics Formula Sheet", content: "<h2>Class 12 Physics All Formulas</h2><p>• Gauss Law: Φ = q/ε₀<br>• Lens Maker Formula & Mirror Formula<br>• Nernst & Photoelectric Equations</p>" },
+          { badge: "ORGANIC CHEM 12TH", title: "All 28 Named Reactions, Reagents & Distinction Tests Sheet", content: "<h2>Class 12 Organic Chemistry Sheet</h2><p>• Aldol, Cannizzaro, Reimer-Tiemann, Hoffmann Bromamide, Sandmeyer<br>• Lucas Test, Tollens Test, Fehling Test & Iodoform Test</p>" }
+        ],
+        samplePapers: [
+          { badge: "CBSE 12TH SCIENCE", title: "Class 12 Physics, Chemistry & Calculus Solved Board Sample Paper", content: "<h2>Class 12 Science Solved Board Paper</h2><p>Complete step-marking solutions for 5-mark derivations, numericals, and case studies.</p>" }
         ],
         mocks: [
           {
-            id: "d12s_mt1", title: "Class 12 Physics, Chemistry & Calculus High-Yield MCQ Test", subject: "Class 12 Science",
+            subject: "Class 12 Science",
+            title: "Electrostatics, Named Reactions & Calculus Board MCQ Test",
             questions: [
               { q: "SI unit of Electric Flux is:", options: ["V/m", "N·m²/C", "C/m²", "Tesla"], answer: 1 },
               { q: "Which reaction converts an amide into a primary amine with one less carbon?", options: ["Wurtz Reaction", "Hoffmann Bromamide Degradation", "Sandmeyer Reaction", "Aldol Condensation"], answer: 1 },
@@ -427,246 +284,381 @@
           }
         ],
         notes: [
-          { id: "d12s_n1", title: "Electrostatics, Optics & Modern Physics 5-Min VIP Note", subject: "Physics", points: ["Axial Electric Field of Dipole: E = 2kp / r³", "Total Internal Reflection requires light travelling from Denser to Rarer medium with i > i_c", "Einstein Photoelectric Eq: hν = Φ₀ + K_max"] }
+          { subject: "Class 12 Physics & Chem", title: "Optics, Semiconductors & Coordination Compounds 5-Min VIP Note", points: ["Total Internal Reflection requires light going from Denser to Rarer medium with i > i_c", "Lucas Reagent (Conc. HCl + Anhydrous ZnCl2) gives immediate turbidity with 3° Alcohols"] }
         ]
       },
       "Class 12 Commerce": {
-        papers: [
-          { id: "d12c_sp1", title: "Class 12 Partnership, Share Capital & Accounting Ratios Formula Sheet", subject: "Accountancy", requiredTier: "pro", content: "• Sacrificing Ratio = Old Ratio - New Ratio\n• Current Ratio = Current Assets / Current Liabilities (Ideal 2:1)\n• No Partnership Deed: Interest on Loan = 6% p.a., Profit shared Equally" },
-          { id: "d12c_sp2", title: "CBSE Class 12 Commerce (Accounts, BST, Macro/Indian Eco) Solved Paper", subject: "Commerce Boards", requiredTier: "topper", content: "• Pro-Rata Share Forfeiture & Re-issue Solved Numerical\n• Cash Flow Statement (Operating, Investing, Financing) Format\n• National Income (Value Added, Income & Expenditure Methods)" }
+        cheatSheets: [
+          { badge: "ACCOUNTANCY 12TH", title: "Partnership Goodwill, Share Capital & Accounting Ratios Sheet", content: "<h2>Class 12 Accountancy Master Formulas</h2><p>• Sacrificing Ratio = Old - New | Gaining Ratio = New - Old<br>• Share Forfeiture & Pro-Rata Allotment Journal Entries<br>• Liquidity, Solvency, Activity & Profitability Ratios</p>" },
+          { badge: "MACRO & INDIAN ECO", title: "National Income Formulas, Money Multiplier & 1991 Reforms Sheet", content: "<h2>Class 12 Economics Master Sheet</h2><p>• Value Added, Income & Expenditure Methods<br>• Investment Multiplier k = 1 / (1 - MPC) = 1 / MPS</p>" }
+        ],
+        samplePapers: [
+          { badge: "CBSE 12TH COMMERCE", title: "Class 12 Accountancy, BST & Economics Solved Board Paper", content: "<h2>Class 12 Commerce Solved Paper</h2><p>Includes Cash Flow Statement, Partnership Admission/Retirement, and BST Case Studies.</p>" }
         ],
         mocks: [
           {
-            id: "d12c_mt1", title: "Class 12 Accountancy, BST & Macroeconomics Rapid Test", subject: "Class 12 Commerce",
+            subject: "Class 12 Commerce",
+            title: "Partnership, Share Capital, BST & Macroeconomics MCQ Test",
             questions: [
-              { q: "In the absence of a Partnership Deed, interest on partner's loan is:", options: ["10% p.a.", "6% p.a.", "12% p.a.", "Nil"], answer: 1 },
-              { q: "Who is known as the Father of Scientific Management?", options: ["Henri Fayol", "F.W. Taylor", "Philip Kotler", "Peter Drucker"], answer: 1 },
-              { q: "If MPC = 0.8, the value of Investment Multiplier (k) is:", options: ["4", "5", "2", "8"], answer: 1 }
+              { q: "In the absence of a Partnership Deed, interest on partner's loan is allowed at:", options: ["10% p.a.", "6% p.a.", "12% p.a.", "Nil"], answer: 1 },
+              { q: "Who is known as the Father of Scientific Management?", options: ["Henri Fayol", "F.W. Taylor", "Philip Kotler", "Elton Mayo"], answer: 1 },
+              { q: "If MPC = 0.8, the Investment Multiplier (k) is:", options: ["4", "5", "2", "10"], answer: 1 }
             ]
           }
         ],
         notes: [
-          { id: "d12c_n1", title: "Macroeconomics National Income & Money Banking 5-Min VIP Note", subject: "Economics", points: ["Money Multiplier = 1 / LRR", "GDP_MP to NNP_FC (National Income): Subtract Depreciation & Net Indirect Taxes, Add NFIA", "Repo Rate increase reduces money supply (controls inflation)"] }
+          { subject: "Class 12 Commerce", title: "Cash Flow Statement & National Income 5-Min VIP Note", points: ["Operating, Investing, and Financing Activities classification", "GDP_MP to NNP_FC: Subtract Depreciation & Net Indirect Taxes, Add NFIA"] }
         ]
       },
       "Class 12 Arts": {
-        papers: [
-          { id: "d12a_sp1", title: "Class 12 History Timelines & Contemporary World Politics Cheat Sheet", subject: "Humanities", requiredTier: "pro", content: "• Harappan Sites: Lothal (Dockyard), Dholavira (Water Reservoirs), Kalibangan (Ploughed Field)\n• 1991: Disintegration of USSR & End of Cold War\n• 1991 Economic Reforms in India: LPG (Liberalisation, Privatisation, Globalisation)" },
-          { id: "d12a_sp2", title: "CBSE Class 12 Humanities (History, Pol Sci, Geography) Solved Sample Paper", subject: "Humanities Boards", requiredTier: "topper", content: "• 8-Mark Source-Based & Map-Work Solutions\n• Mahatma Gandhi Nationalist Movement & Framing the Constitution Answers" }
+        cheatSheets: [
+          { badge: "HUMANITIES 12TH", title: "Indian History Timelines (Harappa to 1947) & Pol Science Sheet", content: "<h2>Class 12 Humanities Master Sheet</h2><p>• Harappan Sites & Discoverers<br>• Bhakti-Sufi, Vijayanagara & 1857 Revolt Centres<br>• Cold War to Contemporary South Asia & UN Organs</p>" }
+        ],
+        samplePapers: [
+          { badge: "CBSE 12TH ARTS", title: "Class 12 History, Political Science & Geography Solved Board Paper", content: "<h2>Class 12 Humanities Solved Paper</h2><p>Includes 8-mark essays, source-based passages, and India/World Map locations.</p>" }
         ],
         mocks: [
           {
-            id: "d12a_mt1", title: "Class 12 History & Political Science Board MCQ Test", subject: "Class 12 Arts",
+            subject: "Class 12 Humanities",
+            title: "Harappan Civilization, National Movement & Pol Science MCQ Test",
             questions: [
-              { q: "Which Harappan site is famous for rock-cut water reservoirs?", options: ["Kalibangan", "Lothal", "Dholavira", "Ropar"], answer: 2 },
-              { q: "In which year did the Soviet Union (USSR) disintegrate?", options: ["1989", "1991", "1995", "1985"], answer: 1 }
+              { q: "Which Harappan site is famous for rock-cut water reservoirs?", options: ["Kalibangan", "Lothal", "Dholavira", "Banawali"], answer: 2 },
+              { q: "In which year did the Soviet Union (USSR) disintegrate?", options: ["1989", "1991", "1993", "1985"], answer: 1 }
             ]
           }
         ],
         notes: [
-          { id: "d12a_n1", title: "Harappan Civilization, 1857 Revolt & Cold War 5-Min VIP Note", subject: "History & Pol Sci", points: ["Cunningham was first Director-General of ASI; Marshall announced discovery of Indus Valley in 1924", "Subsidiary Alliance was introduced by Lord Wellesley in 1798"] }
+          { subject: "Class 12 History & Pol Sci", title: "1857 Revolt Leaders & Nation Building 5-Min VIP Note", points: ["1857 Leaders: Kanpur (Nana Sahib), Jhansi (Rani Lakshmi Bai), Awadh (Begum Hazrat Mahal), Bihar (Kunwar Singh)", "States Reorganisation Act was passed in 1956 on linguistic basis"] }
         ]
       }
     };
 
-    var _activeTestObj = null;
-    var _currentScore = 0;
-    var _answeredCount = 0;
+    var currentCls = getSelectedStudentClass() || "Class 10";
+    var clsCfg = (typeof MULTI_CLASS_CATALOG !== "undefined" && MULTI_CLASS_CATALOG[currentCls]) ? MULTI_CLASS_CATALOG[currentCls] : { label: "Class 10th Boards" };
+    var user = getCurrentUser();
+    var activeTier = (typeof getActiveClassTier === "function") ? getActiveClassTier(user) : ((user && user.tier) || "free");
+    var isPro = activeTier === "pro" || activeTier === "topper";
+    var isTopper = activeTier === "topper";
+    var prices = (typeof getClassPricing === "function") ? getClassPricing(currentCls) : { pro: 29, topper: 49 };
 
-    async function loadAndRenderVaultPage() {
-      var oldDup = document.getElementById("uploadedPapersSection");
-      if (oldDup) oldDup.remove();
+    // Update headings & badges with dynamic class & pricing
+    document.getElementById("vaultEyebrow").textContent = "✦ " + clsCfg.label + " Study Vault & Live Testing";
+    document.getElementById("calcHeading").textContent = "🎯 " + clsCfg.label + " 6-Subject Score Calculator (Out of 600)";
+    document.getElementById("vaultSubText").textContent = "Unlock " + clsCfg.label + " Pro Cheat Sheets & 10-Mark Rapid Mock Tests (₹" + prices.pro + "), or go Topper VIP (₹" + prices.topper + ") for Solved Sample Papers & 5-Minute Exam Center Notes.";
+    document.getElementById("proBadge1").textContent = "PRO ₹" + prices.pro + " FEATURE";
+    document.getElementById("proBadge2").textContent = "PRO ₹" + prices.pro + " FEATURE";
+    document.getElementById("topperBadge1").textContent = "TOPPER VIP ₹" + prices.topper;
+    document.getElementById("topperBadge2").textContent = "TOPPER VIP ₹" + prices.topper;
 
-      initSixSubjectCalculator();
+    // =========================================================
+    // 6-SUBJECT (OUT OF 600) SCORE & TARGET CALCULATOR
+    // =========================================================
+    function init600Calculator() {
+      var subs = SIX_SUBS_BY_CLASS[currentCls] || SIX_SUBS_BY_CLASS["Class 10"];
+      var saved = JSON.parse(localStorage.getItem("bp_calc600_" + currentCls) || "null");
+      var defTh = [72, 74, 70, 75, 73, 76];
+      var defPr = [20, 20, 19, 20, 19, 20];
+
+      var html = "";
+      for (var i = 0; i < 6; i++) {
+        var th = (saved && saved[i]) ? saved[i].th : defTh[i];
+        var pr = (saved && saved[i]) ? saved[i].pr : defPr[i];
+        html += '<div class="sub6-box">' +
+          '<label>Subject ' + (i + 1) + ': ' + subs[i] + '</label>' +
+          '<div class="sub6-inputs">' +
+            '<input type="number" class="th6-inp" data-idx="' + i + '" min="0" max="80" value="' + th + '" oninput="calc600Goal()" title="Theory out of 80" placeholder="/80" />' +
+            '<input type="number" class="pr6-inp" data-idx="' + i + '" min="0" max="20" value="' + pr + '" oninput="calc600Goal()" title="Internal out of 20" placeholder="/20" />' +
+            '<span id="sub6Sum_' + i + '" style="font-size:0.82rem;font-weight:800;color:#00f2fe;min-width:52px;text-align:right;">' + (th + pr) + '/100</span>' +
+          '</div>' +
+        '</div>';
+      }
+      document.getElementById("sixSubjectInputsGrid").innerHTML = html;
+      calc600Goal();
+    }
+
+    function calc600Goal() {
+      var thList = document.querySelectorAll(".th6-inp");
+      var prList = document.querySelectorAll(".pr6-inp");
+      var totals = [];
+      var toSave = [];
+      var sum600 = 0;
+
+      for (var i = 0; i < thList.length; i++) {
+        var t = Math.min(80, Math.max(0, Number(thList[i].value) || 0));
+        var p = Math.min(20, Math.max(0, Number(prList[i].value) || 0));
+        var s = t + p;
+        var lbl = document.getElementById("sub6Sum_" + i);
+        if (lbl) lbl.textContent = s + "/100";
+        totals.push(s);
+        toSave.push({ th: t, pr: p });
+        sum600 += s;
+      }
+
+      localStorage.setItem("bp_calc600_" + currentCls, JSON.stringify(toSave));
+
+      var pct600 = (sum600 / 600) * 100;
+      var sorted = totals.slice().sort(function (a, b) { return b - a; });
+      var best5Sum = (sorted[0] || 0) + (sorted[1] || 0) + (sorted[2] || 0) + (sorted[3] || 0) + (sorted[4] || 0);
+      var pctBest5 = (best5Sum / 500) * 100;
+
+      document.getElementById("marksNeededOut").textContent = sum600 + " / 600";
+      document.getElementById("jumpTextOut").textContent =
+        "6-Subject %: " + pct600.toFixed(2) + "% · Best-5 Subjects: " + best5Sum + "/500 (" + pctBest5.toFixed(2) + "%)";
+
+      var goalPct = Math.min(100, Math.max(0, Number(document.getElementById("goalPct").value) || 95));
+      var targetMarks600 = Math.round((goalPct / 100) * 600);
+      var diff = targetMarks600 - sum600;
+      var gapEl = document.getElementById("goalGapText");
+
+      if (diff <= 0) {
+        gapEl.style.color = "#10b981";
+        gapEl.textContent = "🎉 You are already hitting your " + goalPct + "% dream target (" + targetMarks600 + " / 600)!";
+      } else {
+        gapEl.style.color = "#f59e0b";
+        gapEl.textContent = "Target: " + targetMarks600 + " / 600 — You need +" + diff + " total marks (+" + Math.ceil(diff / 6) + " per subject).";
+      }
+    }
+
+    function reset600Calculator() {
+      localStorage.removeItem("bp_calc600_" + currentCls);
+      init600Calculator();
+    }
+
+    // =========================================================
+    // BUILD COMBINED VAULT ARRAYS (ADMIN + CLASS DEFAULTS)
+    // =========================================================
+    var _vaultMockTests = [];
+    var _vaultCheatSheets = [];
+    var _vaultFiveMinNotes = [];
+    var _vaultSamplePapers = [];
+
+    function prepareClassVaultData() {
+      var extra = EXTRA_CLASS_VAULT[currentCls] || null;
+
+      // 1. Mock Tests
+      var customMocks = JSON.parse(localStorage.getItem("bp_mocktests") || "[]").filter(function (m) {
+        if (!m.targetClass) return currentCls === "Class 10";
+        return m.targetClass === "All" || m.targetClass === currentCls;
+      });
+      var baseMocks = (currentCls === "Class 10" && typeof STUDY_DATA !== "undefined" && STUDY_DATA.defaultMockTests)
+        ? STUDY_DATA.defaultMockTests
+        : ((extra && extra.mocks) ? extra.mocks : []);
+      _vaultMockTests = customMocks.concat(baseMocks);
+
+      // 2. Uploaded Sample Papers & Cheat Sheets from Admin
+      var uploadedDocs = JSON.parse(localStorage.getItem("bp_samplepapers") || "[]").filter(function (d) {
+        if (!d.targetClass) return currentCls === "Class 10";
+        return d.targetClass === "All" || d.targetClass === currentCls;
+      });
+      var adminCheatSheets = uploadedDocs.filter(function (d) { return d.requiredTier === "pro" || d.requiredTier === "free"; }).map(function (d) {
+        return {
+          badge: d.subject || "PRO CHEAT SHEET",
+          title: d.title,
+          pdfLink: d.pdfLink || "",
+          content: "<h2>" + d.title + "</h2><p style='white-space:pre-line;'>" + (d.content || "") + "</p>"
+        };
+      });
+      var adminSamplePapers = uploadedDocs.filter(function (d) { return d.requiredTier === "topper"; }).map(function (d) {
+        return {
+          badge: d.subject || "TOPPER SAMPLE PAPER",
+          title: d.title,
+          pdfLink: d.pdfLink || "",
+          content: "<h2>" + d.title + "</h2><p style='white-space:pre-line;'>" + (d.content || "") + "</p>"
+        };
+      });
+
+      var baseCS = (currentCls === "Class 10" && typeof STUDY_DATA !== "undefined" && STUDY_DATA.cheatSheets)
+        ? STUDY_DATA.cheatSheets
+        : ((extra && extra.cheatSheets) ? extra.cheatSheets : []);
+      _vaultCheatSheets = adminCheatSheets.concat(baseCS);
+
+      var baseSP = (currentCls === "Class 10" && typeof STUDY_DATA !== "undefined" && STUDY_DATA.samplePapers)
+        ? STUDY_DATA.samplePapers
+        : ((extra && extra.samplePapers) ? extra.samplePapers : []);
+      _vaultSamplePapers = adminSamplePapers.concat(baseSP);
+
+      // 3. 5-Min Topper Notes
+      var customNotes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]").filter(function (n) {
+        if (!n.targetClass) return currentCls === "Class 10";
+        return n.targetClass === "All" || n.targetClass === currentCls;
+      });
+      var baseNotes = (currentCls === "Class 10" && typeof STUDY_DATA !== "undefined" && STUDY_DATA.fiveMinNotes)
+        ? STUDY_DATA.fiveMinNotes
+        : ((extra && extra.notes) ? extra.notes : []);
+      _vaultFiveMinNotes = customNotes.concat(baseNotes);
+    }
+
+    function renderAllVaultGrids() {
+      // Remove duplicate section if app.js injected one
+      var dup = document.getElementById("uploadedPapersSection");
+      if (dup) dup.remove();
+
+      prepareClassVaultData();
+
+      // 1. Render Mock Tests
+      document.getElementById("mockTestGrid").innerHTML = _vaultMockTests.map(function (t, idx) {
+        var qLen = (t.questions && t.questions.length) ? t.questions.length : 10;
+        return '<div class="card">' +
+          '<span class="badge badge-pro">' + (t.subject || clsCfg.label) + ' · ' + qLen + ' MARKS MCQ</span>' +
+          '<h3 style="margin:10px 0;">' + t.title + '</h3>' +
+          '<p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;">Board-level MCQs with instant auto-grading &amp; score tracking.</p>' +
+          (isPro
+            ? '<button class="btn btn-electric" onclick="startMockTest(' + idx + ')">▶ Start ' + qLen + '-Mark Test</button>'
+            : '<a href="pricing.html" class="btn btn-outline">🔒 Unlock in Pro (₹' + prices.pro + ') →</a>') +
+        '</div>';
+      }).join("");
+
+      // 2. Render Cheat Sheets
+      document.getElementById("cheatSheetGrid").innerHTML = _vaultCheatSheets.map(function (cs, i) {
+        return '<div class="card">' +
+          '<span class="badge badge-pro">' + (cs.badge || "PRO CHEAT SHEET") + '</span>' +
+          '<h3 style="margin:10px 0;">' + cs.title + '</h3>' +
+          (isPro
+            ? '<button class="btn btn-electric" onclick="openDocReader(\'cs\', ' + i + ')">📖 Read &amp; Download PDF</button>'
+            : '<a href="pricing.html" class="btn btn-outline">🔒 Unlock in Pro (₹' + prices.pro + ') →</a>') +
+        '</div>';
+      }).join("");
+
+      // 3. Render 5-Min Topper Notes
+      document.getElementById("fiveMinNotesGrid").innerHTML = _vaultFiveMinNotes.map(function (n, i) {
+        var bulletArr = n.points || n.bullets || [];
+        return '<div class="card">' +
+          '<span class="badge badge-topper">TOPPER VIP · ' + (n.subject || "5-MIN REVISION") + '</span>' +
+          '<h3 style="margin:10px 0;">' + n.title + '</h3>' +
+          (isTopper
+            ? '<ul style="padding-left:18px;font-size:0.88rem;color:#e2e8f0;margin-bottom:12px;">' +
+                bulletArr.map(function (b) { return '<li>' + b + '</li>'; }).join("") +
+              '</ul>' +
+              '<button class="btn btn-outline" onclick="openDocReader(\'5min\', ' + i + ')">📥 Print Pocket Note</button>'
+            : '<p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:12px;">🔒 Ultra-crisp 5-minute exam-center revision points unlocked in Topper VIP (₹' + prices.topper + ').</p>' +
+              '<a href="pricing.html" class="btn btn-electric">Unlock VIP (₹' + prices.topper + ') →</a>') +
+        '</div>';
+      }).join("");
+
+      // 4. Render Solved Sample Papers
+      document.getElementById("samplePaperGrid").innerHTML = _vaultSamplePapers.map(function (sp, i) {
+        return '<div class="card">' +
+          '<span class="badge badge-topper">' + (sp.badge || "TOPPER VIP PAPER") + '</span>' +
+          '<h3 style="margin:10px 0;">' + sp.title + '</h3>' +
+          (isTopper
+            ? '<button class="btn btn-electric" onclick="openDocReader(\'sp\', ' + i + ')">🏆 Open Solved Paper &amp; PDF</button>'
+            : '<a href="pricing.html" class="btn btn-electric">🔒 Unlock in Topper VIP (₹' + prices.topper + ') →</a>') +
+        '</div>';
+      }).join("");
+    }
+
+    function openDocReader(type, idx) {
+      document.getElementById("printPdfBtn").style.display = "inline-flex";
+      var html = "";
+      if (type === "cs") {
+        var cs = _vaultCheatSheets[idx];
+        if (cs.pdfLink) {
+          window.open(cs.pdfLink, "_blank");
+          return;
+        }
+        html = cs.content;
+      }
+      if (type === "sp") {
+        var sp = _vaultSamplePapers[idx];
+        if (sp.pdfLink) {
+          window.open(sp.pdfLink, "_blank");
+          return;
+        }
+        html = sp.content;
+      }
+      if (type === "5min") {
+        var n = _vaultFiveMinNotes[idx];
+        var bulletArr = n.points || n.bullets || [];
+        html = "<h2>" + n.title + "</h2><ul>" + bulletArr.map(function (b) { return '<li style="margin:8px 0;">' + b + '</li>'; }).join("") + "</ul>";
+      }
+      document.getElementById("readerBody").innerHTML = html;
+      document.getElementById("readerModal").classList.add("active");
+    }
+
+    var activeTest = null;
+    function startMockTest(idx) {
+      activeTest = _vaultMockTests[idx];
+      if (!activeTest || !activeTest.questions) return;
+      document.getElementById("printPdfBtn").style.display = "none";
+
+      var qHtml = activeTest.questions.map(function (qObj, qIdx) {
+        return '<div style="margin-bottom:16px;padding:12px;background:rgba(0,242,254,0.05);border-radius:10px;">' +
+          '<p style="font-weight:700;margin-bottom:8px;">Q' + (qIdx + 1) + '. ' + qObj.q + '</p>' +
+          (qObj.options || []).map(function (opt, oIdx) {
+            return '<label style="display:block;font-size:0.88rem;cursor:pointer;margin:4px 0;">' +
+              '<input type="radio" name="mcq_' + qIdx + '" value="' + oIdx + '" style="width:auto;margin-right:8px;" /> ' + opt +
+            '</label>';
+          }).join("") +
+        '</div>';
+      }).join("");
+
+      document.getElementById("readerBody").innerHTML =
+        '<h2>📝 ' + activeTest.title + ' (' + activeTest.questions.length + ' Marks)</h2>' +
+        '<div style="margin-top:14px;">' + qHtml + '</div>' +
+        '<button class="btn btn-electric" style="width:100%;" onclick="submitMockTest()">Submit Test &amp; Check Score →</button>' +
+        '<div id="mockResultBox" style="margin-top:14px;"></div>';
+
+      document.getElementById("readerModal").classList.add("active");
+    }
+
+    function submitMockTest() {
+      var score = 0;
+      activeTest.questions.forEach(function (qObj, qIdx) {
+        var chosen = document.querySelector('input[name="mcq_' + qIdx + '"]:checked');
+        var correctAns = (typeof qObj.answer !== "undefined") ? Number(qObj.answer) : Number(qObj.ans);
+        if (chosen && Number(chosen.value) === correctAns) score++;
+      });
+
+      var totalQ = activeTest.questions.length;
+      document.getElementById("mockResultBox").innerHTML =
+        '<div style="padding:16px;border-radius:12px;background:rgba(16,185,129,0.18);border:1px solid #10b981;text-align:center;">' +
+          '<h3>🎉 You Scored ' + score + ' / ' + totalQ + ' Marks!</h3>' +
+        '</div>';
+
+      if (user) {
+        user.mockScores = user.mockScores || [];
+        user.mockScores.push({ title: activeTest.title, score: score + "/" + totalQ, date: new Date().toLocaleDateString() });
+        saveCurrentUser(user);
+        syncUserToBackend({ newMockScore: { title: activeTest.title, score: score + "/" + totalQ } });
+      }
+    }
+
+    function closeReaderModal() {
+      document.getElementById("readerModal").classList.remove("active");
+    }
+
+    async function initPublicData() {
+      init600Calculator();
+      var offers = JSON.parse(localStorage.getItem("bp_offers") || "null") || DEFAULT_OFFERS;
 
       try {
         var res = await fetch(CONFIG.API_BASE_URL + "/portal/content");
-        var data = await res.json();
-        if (data && data.success && data.data) {
-          if (Array.isArray(data.data.mockTests)) localStorage.setItem("bp_mocktests", JSON.stringify(data.data.mockTests));
-          if (Array.isArray(data.data.topperNotes)) localStorage.setItem("bp_toppernotes", JSON.stringify(data.data.topperNotes));
-          if (Array.isArray(data.data.samplePapers)) localStorage.setItem("bp_samplepapers", JSON.stringify(data.data.samplePapers));
+        var resJson = await res.json();
+        if (resJson && resJson.success && resJson.data) {
+          var d = resJson.data;
+          if (Array.isArray(d.affiliateOffers) && d.affiliateOffers.length) offers = d.affiliateOffers;
+          if (Array.isArray(d.mockTests) && d.mockTests.length) localStorage.setItem("bp_mocktests", JSON.stringify(d.mockTests));
+          if (Array.isArray(d.topperNotes) && d.topperNotes.length) localStorage.setItem("bp_toppernotes", JSON.stringify(d.topperNotes));
+          if (Array.isArray(d.samplePapers) && d.samplePapers.length) localStorage.setItem("bp_samplepapers", JSON.stringify(d.samplePapers));
+          if (Array.isArray(d.coupons) && d.coupons.length) localStorage.setItem("bp_coupons", JSON.stringify(d.coupons));
         }
       } catch (e) {
-        console.warn("Vault using local cache:", e);
+        console.warn("Using cached vault data:", e);
       }
 
-      var currentCls = getSelectedStudentClass() || "Class 10";
-      var clsCfg = MULTI_CLASS_CATALOG[currentCls] || MULTI_CLASS_CATALOG["Class 10"];
-      var user = getCurrentUser();
-      var activeTier = getActiveClassTier(user);
-      var prices = getClassPricing(currentCls);
-      var builtin = BUILTIN_CLASS_VAULT[currentCls] || BUILTIN_CLASS_VAULT["Class 10"];
+      renderAllVaultGrids();
 
-      document.getElementById("vaultClassBadge").textContent = "✦ " + clsCfg.label.toUpperCase() + " · ACTIVE TIER: " + activeTier.toUpperCase();
-      document.getElementById("vaultHeroTitle").innerHTML = clsCfg.label + ' <span class="text-gradient">600-Mark Calculator &amp; Exam Vault.</span>';
-
-      // 1. Render Mock Tests
-      var adminMocks = JSON.parse(localStorage.getItem("bp_mocktests") || "[]").filter(function (m) {
-        return !m.targetClass || m.targetClass === "All" || m.targetClass === currentCls;
-      });
-      var studyDataMocks = (currentCls === "Class 10" && typeof STUDY_DATA !== "undefined" && STUDY_DATA.defaultMockTests) ? STUDY_DATA.defaultMockTests : [];
-      var allMocks = adminMocks.concat(studyDataMocks).concat(builtin.mocks || []);
-      window._loadedVaultMocks = allMocks;
-
-      var mtHtml = "";
-      for (var m = 0; m < allMocks.length; m++) {
-        var test = allMocks[m];
-        var qLen = (test.questions && test.questions.length) ? test.questions.length : 0;
-        mtHtml += '<div class="card">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-            '<span class="badge badge-pro">🎯 ' + (test.subject || clsCfg.label) + '</span>' +
-            '<small style="color:#a5f3fc;font-weight:700;">' + qLen + ' MCQs</small>' +
-          '</div>' +
-          '<h3 style="margin:8px 0 6px;">' + test.title + '</h3>' +
-          '<p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:12px;">Instant evaluation with live score calculation &amp; answer key.</p>' +
-          '<button class="btn btn-electric" style="width:100%;" onclick="startInteractiveMockTest(' + m + ')">▶ Start MCQ Mock Test (' + qLen + ' Qs) →</button>' +
+      document.getElementById("bookOffersGrid").innerHTML = offers.map(function (o) {
+        return '<div class="card">' +
+          '<span class="badge badge-pro">' + (o.badge || "DEAL") + '</span>' +
+          '<h3 style="margin:10px 0;">' + o.title + '</h3>' +
+          '<p style="color:#00f2fe;font-weight:800;margin-bottom:14px;">' + o.priceText + '</p>' +
+          '<a href="' + o.link + '" target="_blank" rel="noopener" class="btn btn-electric">Check Best Price ↗</a>' +
         '</div>';
-      }
-      document.getElementById("vaultMockTestsGrid").innerHTML = mtHtml;
-
-      // 2. Render Sample Papers & Cheat Sheets
-      var adminPapers = JSON.parse(localStorage.getItem("bp_samplepapers") || "[]").filter(function (sp) {
-        return !sp.targetClass || sp.targetClass === "All" || sp.targetClass === currentCls;
-      });
-      var allPapers = adminPapers.concat(builtin.papers || []);
-      var spHtml = "";
-
-      for (var i = 0; i < allPapers.length; i++) {
-        var sp = allPapers[i];
-        var reqTier = sp.requiredTier || "pro";
-        var isUnlocked = (reqTier === "free") || (reqTier === "pro" && (activeTier === "pro" || activeTier === "topper")) || (reqTier === "topper" && activeTier === "topper");
-        var badgeCls = reqTier === "topper" ? "badge-topper" : "badge-pro";
-        var badgeTxt = reqTier === "topper" ? "👑 TOPPER VIP SAMPLE PAPER" : "⚡ PRO MASTER CHEAT SHEET";
-        var unlockCost = reqTier === "topper" ? prices.topper : prices.pro;
-
-        var bodyAction = "";
-        if (isUnlocked) {
-          if (sp.pdfLink) {
-            bodyAction += '<a href="' + sp.pdfLink + '" target="_blank" rel="noopener" class="btn btn-electric" style="width:100%;margin-top:10px;">📄 Open / Download Full PDF →</a>';
-          }
-          if (sp.content) {
-            bodyAction += '<div style="margin-top:10px;padding:12px;background:rgba(0,242,254,0.06);border:1px solid rgba(0,242,254,0.2);border-radius:10px;font-size:0.84rem;white-space:pre-line;color:#e2e8f0;">' + sp.content + '</div>';
-          }
-        } else {
-          bodyAction = '<p style="font-size:0.82rem;color:var(--text-muted);margin:8px 0;">Locked for Free tier in ' + clsCfg.label + '.</p>' +
-            '<a href="pricing.html" class="btn btn-outline" style="width:100%;">🔒 Unlock ' + clsCfg.label + ' ' + reqTier.toUpperCase() + ' (Rs ' + unlockCost + ') →</a>';
-        }
-
-        spHtml += '<div class="card">' +
-          '<span class="badge ' + badgeCls + '">' + badgeTxt + '</span>' +
-          '<h3 style="margin:8px 0 4px;">' + sp.title + '</h3>' +
-          '<small style="color:var(--cyan-electric);font-weight:700;">' + (sp.subject || clsCfg.label) + '</small>' +
-          bodyAction +
-        '</div>';
-      }
-      document.getElementById("vaultSamplePapersGrid").innerHTML = spHtml;
-
-      // 3. Render 5-Min Before Exam VIP Notes
-      var adminNotes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]").filter(function (n) {
-        return !n.targetClass || n.targetClass === "All" || n.targetClass === currentCls;
-      });
-      var studyDataNotes = (currentCls === "Class 10" && typeof STUDY_DATA !== "undefined" && STUDY_DATA.fiveMinNotes) ? STUDY_DATA.fiveMinNotes : [];
-      var allNotes = adminNotes.concat(studyDataNotes).concat(builtin.notes || []);
-
-      var tnHtml = "";
-      for (var n = 0; n < allNotes.length; n++) {
-        var note = allNotes[n];
-        var pts = note.points || [];
-        var listHtml = "";
-        if (activeTier === "topper" || activeTier === "pro") {
-          listHtml = '<ul style="padding-left:18px;margin-top:10px;font-size:0.85rem;color:#e2e8f0;display:grid;gap:6px;">' +
-            pts.map(function (pt) { return '<li>' + pt + '</li>'; }).join("") +
-          '</ul>';
-        } else {
-          listHtml = '<p style="font-size:0.83rem;color:#cbd5e1;margin:8px 0;">• ' + (pts[0] || "High-yield revision point...") + '</p>' +
-            '<a href="pricing.html" class="btn btn-outline" style="width:100%;margin-top:6px;">🔒 Unlock Full 5-Min VIP Note (Rs ' + prices.topper + ') →</a>';
-        }
-
-        tnHtml += '<div class="card">' +
-          '<span class="badge badge-topper">👑 5-MIN VIP REVISION · ' + (note.subject || clsCfg.label) + '</span>' +
-          '<h3 style="margin:8px 0 4px;">' + note.title + '</h3>' +
-          listHtml +
-        '</div>';
-      }
-      document.getElementById("vaultTopperNotesGrid").innerHTML = tnHtml;
+      }).join("");
     }
 
-    function startInteractiveMockTest(index) {
-      var test = (window._loadedVaultMocks || [])[index];
-      if (!test || !test.questions) return;
-
-      _activeTestObj = test;
-      _currentScore = 0;
-      _answeredCount = 0;
-
-      var runner = document.getElementById("activeTestRunner");
-      document.getElementById("runnerSubjectBadge").textContent = test.subject || "MOCK TEST";
-      document.getElementById("runnerTestTitle").textContent = test.title;
-      document.getElementById("runnerScoreBadge").textContent = "Score: 0 / " + test.questions.length;
-
-      var qHtml = "";
-      for (var i = 0; i < test.questions.length; i++) {
-        var qObj = test.questions[i];
-        var opts = qObj.options || [];
-        var btns = "";
-        for (var j = 0; j < opts.length; j++) {
-          btns += '<button type="button" class="mcq-option-btn" onclick="answerVaultMcq(this, ' + i + ', ' + j + ', ' + Number(qObj.answer) + ')">' +
-            opts[j] +
-          '</button>';
-        }
-
-        qHtml += '<div style="padding:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;">' +
-          '<p style="font-weight:700;margin-bottom:10px;color:#fff;">Q' + (i + 1) + '. ' + qObj.q + '</p>' +
-          '<div id="qBox_' + i + '">' + btns + '</div>' +
-        '</div>';
-      }
-
-      document.getElementById("runnerQuestionsList").innerHTML = qHtml;
-      runner.style.display = "block";
-      runner.scrollIntoView({ behavior: "smooth" });
-    }
-
-    function answerVaultMcq(btnEl, qIdx, pickedIdx, correctIdx) {
-      var box = document.getElementById("qBox_" + qIdx);
-      if (!box) return;
-      var allBtns = box.querySelectorAll("button");
-      for (var i = 0; i < allBtns.length; i++) {
-        allBtns[i].disabled = true;
-        if (i === correctIdx) {
-          allBtns[i].classList.add("correct-choice");
-        }
-      }
-
-      if (pickedIdx === correctIdx) {
-        _currentScore++;
-      } else {
-        btnEl.classList.add("wrong-choice");
-      }
-
-      _answeredCount++;
-      var total = _activeTestObj.questions.length;
-      document.getElementById("runnerScoreBadge").textContent = "Score: " + _currentScore + " / " + total;
-
-      if (_answeredCount === total) {
-        syncUserToBackend({
-          newMockScore: {
-            testTitle: _activeTestObj.title,
-            score: _currentScore,
-            total: total,
-            date: new Date().toISOString()
-          }
-        });
-      }
-    }
-
-    function closeActiveTestRunner() {
-      document.getElementById("activeTestRunner").style.display = "none";
-    }
-
-    document.addEventListener("DOMContentLoaded", function () {
-      loadAndRenderVaultPage();
-    });
+    initPublicData();
   </script>
 </body>
 </html>
