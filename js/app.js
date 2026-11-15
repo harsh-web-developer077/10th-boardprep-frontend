@@ -1,7 +1,7 @@
 const CONFIG = {
   API_BASE_URL: "https://one0th-boardprep-backend.onrender.com/api",
   ADMIN_EMAIL: "harshjaju07@gmail.com",
-  UPI_ID: "your-upi-id@upi",
+  UPI_ID: "Please use our phone Number for payments: +917424874911",
   MERCHANT_NAME: "Sparsh Digital Engineering",
   ADMIN_PIN: "sonujaju"
 };
@@ -1050,7 +1050,7 @@ function initSmallCornerChatbot() {
   var prices = getClassPricing(currentCls);
   var user = getCurrentUser();
   var studentInfo = user ? " (Name: " + user.name + ", Class: " + currentCls + ")" : "";
-  var waUrl = "https://wa.me/919876543210?text=" + encodeURIComponent("Hi Sparsh Team! I need help with Sparsh BoardPrep" + studentInfo + ".");
+  var waUrl = "https://wa.me/918302491321?text=" + encodeURIComponent("Hi Sparsh Team! I need help with Sparsh BoardPrep" + studentInfo + ".");
 
   var fab = document.createElement("button");
   fab.id = "bpChatFab";
