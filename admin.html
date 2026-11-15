@@ -111,26 +111,31 @@
       </div>
     </div>
 
-    <!-- KPI Stats -->
-    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px;">
+    <!-- KPI Stats (Now with 5th Card: Live Website Views & Online Users!) -->
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:28px;">
+      <div class="card" style="border-color:rgba(16,185,129,0.45);">
+        <small style="color:var(--text-muted);">WEBSITE VIEWS &amp; LIVE USERS</small>
+        <h2 id="kpiTotalViews" style="font-size:1.85rem;color:#38bdf8;margin:6px 0;">0 Views</h2>
+        <small id="kpiLiveOnline" style="color:#10b981;font-weight:800;">🟢 0 Online Now · 0 Unique</small>
+      </div>
       <div class="card">
         <small style="color:var(--text-muted);">STUDENTS IN VIEW</small>
-        <h2 id="kpiStudents" style="font-size:2rem;color:var(--cyan-electric);margin:6px 0;">0</h2>
+        <h2 id="kpiStudents" style="font-size:1.85rem;color:var(--cyan-electric);margin:6px 0;">0</h2>
         <small id="kpiClassLabel" style="color:#a5f3fc;">Across selected filter</small>
       </div>
       <div class="card">
         <small style="color:var(--text-muted);">ACTIVE PAID MEMBERSHIPS</small>
-        <h2 id="kpiPaid" style="font-size:2rem;color:#10b981;margin:6px 0;">0</h2>
+        <h2 id="kpiPaid" style="font-size:1.85rem;color:#10b981;margin:6px 0;">0</h2>
         <small>Class-specific Pro &amp; Topper VIP</small>
       </div>
       <div class="card">
         <small style="color:var(--text-muted);">PENDING UPI REQUESTS</small>
-        <h2 id="kpiPending" style="font-size:2rem;color:#f59e0b;margin:6px 0;">0</h2>
+        <h2 id="kpiPending" style="font-size:1.85rem;color:#f59e0b;margin:6px 0;">0</h2>
         <small>Awaiting 1-click unlock</small>
       </div>
       <div class="card">
         <small style="color:var(--text-muted);">STUDY MINUTES LOGGED</small>
-        <h2 id="kpiMinutes" style="font-size:2rem;color:#c084fc;margin:6px 0;">0</h2>
+        <h2 id="kpiMinutes" style="font-size:1.85rem;color:#c084fc;margin:6px 0;">0</h2>
         <small>Pomodoro sprints completed</small>
       </div>
     </section>
@@ -510,10 +515,26 @@
         _enteredPin = val;
         document.getElementById("adminPinOverlay").style.display = "none";
         loadAdminCloudData();
+        refreshLiveTrafficCard();
       } else {
         document.getElementById("pinError").style.display = "block";
       }
     }
+
+    async function refreshLiveTrafficCard() {
+      try {
+        var res = await fetch(CONFIG.API_BASE_URL + "/admin/live-stats");
+        var data = await res.json();
+        if (data && data.success) {
+          var vEl = document.getElementById("kpiTotalViews");
+          var lEl = document.getElementById("kpiLiveOnline");
+          if (vEl) vEl.textContent = (data.totalViews || 0) + " Views";
+          if (lEl) lEl.textContent = "🟢 " + (data.liveOnline || 0) + " Online Now · " + (data.uniqueVisitors || 0) + " Unique";
+        }
+      } catch (e) {}
+    }
+
+    setInterval(refreshLiveTrafficCard, 15000);
 
     function copyAiMcqPrompt() {
       var cls = document.getElementById("mtClass").value;
@@ -583,6 +604,13 @@
         if (data && data.success) {
           _adminStudents = data.students || [];
           _adminPayments = data.payments || [];
+
+          if (typeof data.totalViews === "number") {
+            document.getElementById("kpiTotalViews").textContent = data.totalViews + " Views";
+            document.getElementById("kpiLiveOnline").textContent =
+              "🟢 " + (data.liveOnline || 0) + " Online Now · " + (data.uniqueVisitors || 0) + " Unique";
+          }
+
           if (data.portal) {
             if (Array.isArray(data.portal.mockTests)) localStorage.setItem("bp_mocktests", JSON.stringify(data.portal.mockTests));
             if (Array.isArray(data.portal.topperNotes)) localStorage.setItem("bp_toppernotes", JSON.stringify(data.portal.topperNotes));
@@ -597,6 +625,7 @@
         _adminStudents = JSON.parse(localStorage.getItem("bp_all_students") || "[]");
       }
       renderAdminTables();
+      refreshLiveTrafficCard();
     }
 
     function getStudentTierForClass(stu, clsName) {
@@ -922,7 +951,7 @@
       renderCustomContentLists();
     }
 
-    // Topper 5-Min Notes Functions (Saves both points and bullets for 100% compatibility)
+    // Topper 5-Min Notes Functions
     function adminAddTopperNote(e) {
       e.preventDefault();
       var targetClass = document.getElementById("tnClass").value;
