@@ -39,14 +39,14 @@ const DEFAULT_COUPONS = [
 ];
 
 var MULTI_CLASS_CATALOG = {
- "Class 8": {
+  "Class 8": {
     label: "Class 8th (New NCERT)",
     streamTag: "Ganita Prakash & Curiosity",
     proPrice: 19,
     topperPrice: 39,
     defaultSubs: ["Maths", "Science", "SST", "English", "Hindi"],
     teaser: {
-      subject: "Class 8 Science (Curiosity)",
+      subject: "Class 8 Ganita Prakash & Curiosity",
       question: "In the Baudhayana-Pythagoras Theorem, if the two perpendicular sides of a right triangle are 6 cm and 8 cm, the hypotenuse is:",
       options: ["A) 12 cm", "B) 10 cm", "C) 14 cm", "D) 9 cm"],
       correctIndex: 1,
@@ -430,7 +430,6 @@ var MULTI_CLASS_CATALOG = {
 
 window._activeStudentProfile = null;
 
-// Strictly returns the membership tier ONLY for the currently active class!
 function getActiveClassTier(userObj) {
   if (!userObj) return "free";
   var cls = userObj.studentClass || "Class 10";
@@ -486,7 +485,6 @@ function getSelectedStudentClass() {
   return null;
 }
 
-// Returns dynamic Pro & Topper prices for any class (checks admin custom pricing first)
 function getClassPricing(classKey) {
   var cls = classKey || getSelectedStudentClass() || "Class 10";
   var customMap = JSON.parse(localStorage.getItem("bp_class_pricing") || "{}");
@@ -514,7 +512,7 @@ function applyClassSyllabusToPage(classKey) {
 
   var heroH1 = document.querySelector(".hero h1");
   if (heroH1 && (window.location.pathname === "/" || window.location.pathname.indexOf("index.html") !== -1)) {
-    heroH1.innerHTML = 'Your Personal <span class="text-gradient">' + config.label + ' Command Center.</span>';
+    heroH1.innerHTML = 'Your Personal <span class="gradient-text">' + config.label + ' Command Center.</span>';
   }
   var brandSub = document.querySelector(".brand small");
   if (brandSub && window.location.pathname.indexOf("admin.html") === -1) {
@@ -543,14 +541,15 @@ function updateNavbarUser() {
     btn = document.createElement("button");
     btn.id = "navUserBtn";
     btn.className = "btn btn-electric";
-    btn.onclick = function () {
-      if (document.getElementById("loginModal")) openLoginModal();
-      else showDatabaseClassModal(true);
-    };
     nav.appendChild(btn);
   }
 
   if (!btn) return;
+  btn.onclick = function () {
+    if (document.getElementById("loginModal")) openLoginModal();
+    else showDatabaseClassModal(true);
+  };
+
   if (user && user.name) {
     var firstName = user.name.split(" ")[0];
     var activeTier = getActiveClassTier(user);
@@ -601,6 +600,12 @@ async function fetchLatestProfileFromDatabase() {
       if (Array.isArray(pData.data.samplePapers) && pData.data.samplePapers.length) {
         localStorage.setItem("bp_samplepapers", JSON.stringify(pData.data.samplePapers));
       }
+      if (Array.isArray(pData.data.coupons) && pData.data.coupons.length) {
+        localStorage.setItem("bp_coupons", JSON.stringify(pData.data.coupons));
+      }
+      if (Array.isArray(pData.data.affiliateOffers) && pData.data.affiliateOffers.length) {
+        localStorage.setItem("bp_offers", JSON.stringify(pData.data.affiliateOffers));
+      }
       if (pData.data.customTeasers) {
         localStorage.setItem("bp_custom_teasers", JSON.stringify(pData.data.customTeasers));
       }
@@ -632,6 +637,7 @@ async function fetchLatestProfileFromDatabase() {
   }
 }
 
+// Awaited FormSubmit Email Sender (With keepalive: true so reload never cancels it!)
 async function sendInstantEmail(subject, payloadObj) {
   var bodyData = Object.assign({
     _subject: subject,
@@ -642,6 +648,7 @@ async function sendInstantEmail(subject, payloadObj) {
   try {
     await fetch("https://formsubmit.co/ajax/" + CONFIG.ADMIN_EMAIL, {
       method: "POST",
+      keepalive: true,
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(bodyData)
     });
@@ -704,7 +711,7 @@ async function handleStudentSignIn(e) {
 
   saveCurrentUser(userObj);
 
-  sendInstantEmail("New Student Signed In (" + (userObj.studentClass || currentClass) + "): " + name, {
+  await sendInstantEmail("New Student Signed In (" + (userObj.studentClass || currentClass) + "): " + name, {
     Event: "Student Registration on Sparsh BoardPrep",
     Student_Name: name,
     Class_Stream: userObj.studentClass || currentClass,
@@ -718,7 +725,6 @@ async function handleStudentSignIn(e) {
   location.reload();
 }
 
-// Switch Class from Navbar Dropdown -> Resets Tier to that Class's Separate Membership!
 async function switchClassInDatabase(newClassKey) {
   var config = MULTI_CLASS_CATALOG[newClassKey];
   if (!config) return;
@@ -821,6 +827,7 @@ function showDatabaseClassModal(forceOpen, preselectedClass) {
   var prefillName = (u && u.name) ? u.name : "";
   var prefillEmail = (u && u.email) ? u.email : "";
   var prefillPhone = (u && u.phone) ? u.phone : "";
+  var initPrices = getClassPricing(_pickedOnboardingClass);
 
   overlay.innerHTML = '<div class="class-modal-box">' +
     '<span class="badge badge-pro">⚡ SPARSH BOARDPREP MULTI-CLASS OS</span>' +
@@ -828,7 +835,7 @@ function showDatabaseClassModal(forceOpen, preselectedClass) {
     '<p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:12px;">Step 1: Select your class below. Step 2: Enter your details to save your syllabus directly to our cloud database.</p>' +
     '<div class="class-grid" id="onboardingClassGrid">' + buttonsHtml + '</div>' +
     '<form id="onboardingDbForm" style="margin-top:18px;text-align:left;background:rgba(255,255,255,0.03);padding:16px;border-radius:12px;border:1px solid rgba(0,242,254,0.2);">' +
-      '<div style="font-size:0.82rem;font-weight:800;color:var(--cyan-electric);margin-bottom:10px;" id="selectedClassIndicator">Selected: ' + MULTI_CLASS_CATALOG[_pickedOnboardingClass].label + '</div>' +
+      '<div style="font-size:0.82rem;font-weight:800;color:var(--cyan-electric);margin-bottom:10px;" id="selectedClassIndicator">Selected: ' + MULTI_CLASS_CATALOG[_pickedOnboardingClass].label + ' (Pro: Rs ' + initPrices.pro + ' | Topper VIP: Rs ' + initPrices.topper + ')</div>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">' +
         '<input type="text" id="obName" class="input" placeholder="Your Full Name *" value="' + prefillName + '" required />' +
         '<input type="email" id="obEmail" class="input" placeholder="Your Email ID *" value="' + prefillEmail + '" required />' +
@@ -907,7 +914,8 @@ function showDatabaseClassModal(forceOpen, preselectedClass) {
     localStorage.setItem("bp_subjects", JSON.stringify(chosenCfg.defaultSubs));
     saveCurrentUser(newProfile);
 
-    sendInstantEmail("Class Selected (" + _pickedOnboardingClass + "): " + nameVal, {
+    await sendInstantEmail("New Student Registered (" + _pickedOnboardingClass + "): " + nameVal, {
+      Event: "Student Class Onboarding & Sign-In",
       Student_Name: nameVal,
       Class_And_Stream: _pickedOnboardingClass,
       Email: emailVal,
@@ -978,7 +986,6 @@ function getSamplePapers() {
   });
 }
 
-// Automatically updates pricing.html cards & UPI QR amounts to match the student's selected Class!
 function applyDynamicClassPricingOnPage() {
   if (window.location.pathname.indexOf("pricing.html") === -1) return;
   var currentCls = getSelectedStudentClass() || "Class 10";
@@ -990,7 +997,6 @@ function applyDynamicClassPricingOnPage() {
     heroP.innerHTML = 'Showing customized membership plans for <strong style="color:var(--cyan-electric);">' + clsCfg.label + ' (' + clsCfg.streamTag + ')</strong>. Membership unlocks resources strictly for this class.';
   }
 
-  // Update price text & onclick buttons on pricing.html
   var allCards = document.querySelectorAll(".card");
   for (var i = 0; i < allCards.length; i++) {
     var card = allCards[i];
@@ -1008,65 +1014,6 @@ function applyDynamicClassPricingOnPage() {
         .replace(/49\)/g, prices.topper + ")");
     }
   }
-}
-
-// Automatically renders Admin-uploaded Sample Papers & Cheat Sheets on vault.html
-function renderUploadedSamplePapersOnVault() {
-  if (window.location.pathname.indexOf("vault.html") === -1) return;
-  var mainContainer = document.querySelector("main.container") || document.querySelector("main");
-  if (!mainContainer || document.getElementById("uploadedPapersSection")) return;
-
-  var currentCls = getSelectedStudentClass() || "Class 10";
-  var clsCfg = MULTI_CLASS_CATALOG[currentCls] || MULTI_CLASS_CATALOG["Class 10"];
-  var papers = getSamplePapers();
-  var user = getCurrentUser();
-  var activeTier = getActiveClassTier(user);
-  var prices = getClassPricing(currentCls);
-
-  var section = document.createElement("section");
-  section.id = "uploadedPapersSection";
-  section.style.marginTop = "28px";
-
-  var cardsHtml = "";
-  if (papers.length === 0) {
-    cardsHtml = '<div class="card" style="grid-column:1 / -1;text-align:center;color:var(--text-muted);">New ' + clsCfg.label + ' Solved Sample Papers &amp; Formula PDFs are being uploaded by Admin. Check back soon!</div>';
-  } else {
-    for (var i = 0; i < papers.length; i++) {
-      var sp = papers[i];
-      var reqTier = sp.requiredTier || "pro";
-      var isUnlocked = (reqTier === "free") || (reqTier === "pro" && (activeTier === "pro" || activeTier === "topper")) || (reqTier === "topper" && activeTier === "topper");
-      var badgeClass = reqTier === "topper" ? "badge-topper" : "badge-pro";
-      var badgeLabel = reqTier === "topper" ? "👑 TOPPER VIP SAMPLE PAPER" : "⚡ PRO CHEAT SHEET";
-      var unlockPrice = reqTier === "topper" ? prices.topper : prices.pro;
-
-      var actionHtml = "";
-      if (isUnlocked) {
-        if (sp.pdfLink) {
-          actionHtml += '<a href="' + sp.pdfLink + '" target="_blank" rel="noopener" class="btn btn-electric" style="width:100%;margin-top:10px;">📄 Open / Download PDF →</a>';
-        }
-        if (sp.content) {
-          actionHtml += '<div style="margin-top:10px;padding:10px;background:rgba(0,0,0,0.3);border-radius:8px;font-size:0.82rem;white-space:pre-line;color:#e2e8f0;">' + sp.content + '</div>';
-        }
-      } else {
-        actionHtml = '<a href="pricing.html" class="btn btn-outline" style="width:100%;margin-top:10px;">🔒 Unlock in ' + clsCfg.label + ' (' + reqTier.toUpperCase() + ' Rs ' + unlockPrice + ') →</a>';
-      }
-
-      cardsHtml += '<div class="card">' +
-        '<span class="badge ' + badgeClass + '">' + badgeLabel + '</span>' +
-        '<h3 style="margin:8px 0 4px;">' + sp.title + '</h3>' +
-        '<small style="color:var(--cyan-electric);font-weight:700;">' + sp.subject + ' · ' + (sp.targetClass || currentCls) + '</small>' +
-        actionHtml +
-      '</div>';
-    }
-  }
-
-  section.innerHTML = '<div style="margin-bottom:14px;">' +
-      '<span class="badge badge-topper">📚 ' + clsCfg.label.toUpperCase() + ' SAMPLE PAPERS &amp; CHEAT SHEETS</span>' +
-      '<h2 style="margin:6px 0 0;">Solved Sample Papers &amp; Printable Formula Sheets</h2>' +
-    '</div>' +
-    '<div class="grid-2">' + cardsHtml + '</div>';
-
-  mainContainer.insertBefore(section, mainContainer.firstChild);
 }
 
 function initLiveActivityTicker() {
@@ -1096,7 +1043,6 @@ function initLiveActivityTicker() {
   navbar.insertAdjacentHTML("afterend", tickerHTML);
 }
 
-// Small 46px Bottom-Right AI Study Buddy Chatbot (With Built-in WhatsApp Support)
 function initSmallCornerChatbot() {
   if (document.getElementById("bpChatFab") || window.location.pathname.indexOf("admin.html") !== -1) return;
 
@@ -1350,7 +1296,6 @@ document.addEventListener("DOMContentLoaded", function () {
   showDatabaseClassModal(false);
   fetchLatestProfileFromDatabase();
   applyDynamicClassPricingOnPage();
-  renderUploadedSamplePapersOnVault();
   initLiveActivityTicker();
   initSmallCornerChatbot();
   initViralConversionWidgets();
