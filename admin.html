@@ -71,13 +71,18 @@
     </div>
   </div>
 
+  <!-- Navbar Matching Exact Brand-Badge Style -->
   <header class="navbar">
     <a href="index.html" class="brand">
-      <div class="brand-logo">S</div>
-      <div>Sparsh BoardPrep <small>⚡ THUNDERSTORM ADMIN OS (8TH–12TH)</small></div>
+      <div class="brand-badge">S</div>
+      <div>
+        <strong>Sparsh BoardPrep</strong>
+        <small style="display:block;font-size:0.7rem;color:#00f2fe;">⚡ THUNDERSTORM ADMIN OS (8TH–12TH)</small>
+      </div>
     </a>
     <nav class="nav-links">
       <a href="index.html">← Live Student Portal</a>
+      <a href="vault.html">View Live Vault</a>
       <button class="btn btn-electric" onclick="loadAdminCloudData()">🔄 Sync MongoDB Cloud</button>
     </nav>
   </header>
@@ -93,8 +98,8 @@
         <label style="font-size:0.85rem;color:var(--text-muted);font-weight:700;">Filter View by Class:</label>
         <select id="adminClassFilter" class="nav-class-select" onchange="renderAdminTables()">
           <option value="All">🌍 All Classes (8th to 12th)</option>
-          <option value="Class 8">Class 8th (Rs 19 / Rs 39)</option>
-          <option value="Class 9">Class 9th (Rs 19 / Rs 39)</option>
+          <option value="Class 8">Class 8th (New NCERT · Rs 19 / Rs 39)</option>
+          <option value="Class 9">Class 9th (New NCERT · Rs 19 / Rs 39)</option>
           <option value="Class 10">Class 10th Boards (Rs 29 / Rs 49)</option>
           <option value="Class 11 Science">Class 11th Science (Rs 39 / Rs 69)</option>
           <option value="Class 11 Commerce">Class 11th Commerce (Rs 39 / Rs 69)</option>
@@ -173,15 +178,15 @@
       </div>
     </section>
 
-    <!-- 3. 10-QUESTION MOCK TEST BUILDER + SAMPLE PAPER & PDF UPLOADER -->
+    <!-- 3. SMART AI 10-QUESTION MOCK TEST BUILDER + SAMPLE PAPER & PDF UPLOADER -->
     <section class="grid-2" style="margin-bottom:28px;">
-      <!-- 10-Question Multi-Mode Mock Test Builder -->
+      <!-- 10-Question Multi-Mode Mock Test Builder (Default: Easy AI Copy-Paste) -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <span class="badge badge-pro">📝 10-QUESTION MOCK TEST BUILDER</span>
           <div style="display:flex;gap:6px;">
-            <button type="button" id="tabSingleBtn" class="admin-tab-btn active" onclick="switchMockMode('single')">➕ 1-by-1 Builder</button>
-            <button type="button" id="tabBulkBtn" class="admin-tab-btn" onclick="switchMockMode('bulk')">⚡ Bulk Paste (10 Qs)</button>
+            <button type="button" id="tabBulkBtn" class="admin-tab-btn active" onclick="switchMockMode('bulk')">⚡ Easy AI Copy-Paste</button>
+            <button type="button" id="tabSingleBtn" class="admin-tab-btn" onclick="switchMockMode('single')">➕ 1-by-1 Builder</button>
           </div>
         </div>
         <h3 style="margin:8px 0;">Create Full 10-Mark MCQ Test</h3>
@@ -189,8 +194,8 @@
         <div style="display:grid;gap:10px;margin-top:10px;">
           <select id="mtClass" class="input">
             <option value="Class 10">Target: Class 10th Boards</option>
-            <option value="Class 8">Target: Class 8th</option>
-            <option value="Class 9">Target: Class 9th</option>
+            <option value="Class 8">Target: Class 8th (New NCERT)</option>
+            <option value="Class 9">Target: Class 9th (New NCERT)</option>
             <option value="Class 11 Science">Target: Class 11th Science</option>
             <option value="Class 11 Commerce">Target: Class 11th Commerce</option>
             <option value="Class 11 Arts">Target: Class 11th Arts</option>
@@ -199,11 +204,22 @@
             <option value="Class 12 Arts">Target: Class 12th Arts</option>
             <option value="All">🌍 Target: All Classes</option>
           </select>
-          <input type="text" id="mtTitle" class="input" placeholder="Test Title (e.g. Class 12 Physics Electrostatics 10-MCQ Test)" />
-          <input type="text" id="mtSubject" class="input" placeholder="Subject (e.g. Physics / Accountancy / Science)" />
+          <input type="text" id="mtTitle" class="input" placeholder="Test Title (e.g. Class 10 Science Light 10-Mark Rapid Test)" />
+          <input type="text" id="mtSubject" class="input" placeholder="Subject (e.g. Science / Maths / Physics / Accountancy)" />
 
-          <!-- Mode A: 1-by-1 Question Queue Builder -->
-          <div id="mockSingleBox" style="background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;border:1px solid rgba(0,242,254,0.18);display:grid;gap:8px;">
+          <!-- Mode A (Default): 1-Click AI / Plain-Text Copy-Paste -->
+          <div id="mockBulkBox" style="background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;border:1px solid rgba(0,242,254,0.18);">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <small style="color:#a5f3fc;font-weight:700;">
+                Paste normal MCQs (`Q1... A) B) C) D) Answer: B`) OR pipe lines!
+              </small>
+              <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:0.74rem;" onclick="copyAiMcqPrompt()">📋 Copy AI Prompt for 10 MCQs</button>
+            </div>
+            <textarea id="mtBulkText" class="input" rows="7" placeholder="Q1. Power of a convex lens of focal length 50 cm is:&#10;A) +0.5 D&#10;B) +2.0 D&#10;C) -2.0 D&#10;D) +50 D&#10;Answer: B&#10;&#10;Q2. SI unit of electric charge is:&#10;A) Volt&#10;B) Ampere&#10;C) Coulomb&#10;D) Ohm&#10;Answer: C"></textarea>
+          </div>
+
+          <!-- Mode B: 1-by-1 Question Queue Builder -->
+          <div id="mockSingleBox" style="display:none;background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;border:1px solid rgba(0,242,254,0.18);gap:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <strong style="font-size:0.82rem;color:var(--cyan-electric);" id="qQueueCounter">Questions Added: 0 / 10</strong>
               <button type="button" class="del-mini-btn" onclick="clearQuestionQueue()">Clear Queue</button>
@@ -213,15 +229,6 @@
             <input type="number" id="mtAnswer" class="input" placeholder="Correct Option Index (0 = A, 1 = B, 2 = C, 3 = D)" min="0" max="3" />
             <button type="button" class="btn btn-outline" onclick="addQuestionToQueue()">➕ Add Question to Test Queue</button>
             <div id="qQueuePreview" style="display:grid;gap:6px;max-height:150px;overflow-y:auto;"></div>
-          </div>
-
-          <!-- Mode B: 1-Click Bulk Paste (10 Questions at once) -->
-          <div id="mockBulkBox" style="display:none;background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;border:1px solid rgba(0,242,254,0.18);">
-            <small style="color:#a5f3fc;display:block;margin-bottom:6px;">
-              Paste up to 10 lines. Format per line:<br>
-              <code>Question Text | Opt A, Opt B, Opt C, Opt D | CorrectIndex(0-3)</code>
-            </small>
-            <textarea id="mtBulkText" class="input" rows="6" placeholder="Power of convex lens of f=50cm? | +0.5 D, +2.0 D, -2.0 D, +50 D | 1&#10;SI unit of electric charge? | Volt, Ampere, Coulomb, Ohm | 2"></textarea>
           </div>
 
           <button type="button" class="btn btn-electric" onclick="publishCompleteMockTest()">🚀 Publish Full Mock Test to Selected Class →</button>
@@ -238,8 +245,8 @@
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <select id="spClass" class="input" required>
               <option value="Class 10">Class 10th Boards</option>
-              <option value="Class 8">Class 8th</option>
-              <option value="Class 9">Class 9th</option>
+              <option value="Class 8">Class 8th (New NCERT)</option>
+              <option value="Class 9">Class 9th (New NCERT)</option>
               <option value="Class 11 Science">Class 11th Science</option>
               <option value="Class 11 Commerce">Class 11th Commerce</option>
               <option value="Class 11 Arts">Class 11th Arts</option>
@@ -264,7 +271,7 @@
       </div>
     </section>
 
-    <!-- 4. 5-Min Topper VIP Notes + Class-Wise Price Controller -->
+    <!-- 4. 5-Min Topper VIP Notes + Class-Wise Price & Daily Teaser Controller -->
     <section class="grid-2" style="margin-bottom:28px;">
       <!-- 5-Min Topper VIP Notes Builder -->
       <div class="card">
@@ -273,8 +280,8 @@
         <form onsubmit="adminAddTopperNote(event)" style="display:grid;gap:10px;margin-top:10px;">
           <select id="tnClass" class="input" required>
             <option value="Class 10">Target: Class 10th Boards</option>
-            <option value="Class 8">Target: Class 8th</option>
-            <option value="Class 9">Target: Class 9th</option>
+            <option value="Class 8">Target: Class 8th (New NCERT)</option>
+            <option value="Class 9">Target: Class 9th (New NCERT)</option>
             <option value="Class 11 Science">Target: Class 11th Science</option>
             <option value="Class 11 Commerce">Target: Class 11th Commerce</option>
             <option value="Class 11 Arts">Target: Class 11th Arts</option>
@@ -340,6 +347,39 @@
         </form>
       </div>
     </section>
+
+    <!-- 5. DISCOUNT COUPONS & AFFILIATE BOOK STORE MANAGER -->
+    <section class="grid-2">
+      <!-- Coupon Code Manager -->
+      <div class="card">
+        <span class="badge badge-pro">🎟️ DISCOUNT COUPON MANAGER</span>
+        <h3 style="margin:8px 0;">Create Promo / Referral Coupons</h3>
+        <form onsubmit="adminAddCoupon(event)" style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:10px;">
+          <input type="text" id="cpCode" class="input" placeholder="Code (e.g. HARSH30)" required />
+          <input type="number" id="cpDiscount" class="input" placeholder="Discount % (e.g. 30)" min="5" max="95" required />
+          <button type="submit" class="btn btn-electric">Add Coupon</button>
+        </form>
+        <div id="adminCouponList" style="margin-top:14px;display:grid;gap:8px;"></div>
+      </div>
+
+      <!-- Affiliate Book & Gear Store Manager -->
+      <div class="card">
+        <span class="badge badge-topper">📚 AFFILIATE BOOK STORE MANAGER</span>
+        <h3 style="margin:8px 0;">Add Book / Study Deal to Vault</h3>
+        <form onsubmit="adminAddBookOffer(event)" style="display:grid;gap:8px;margin-top:10px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input type="text" id="boTitle" class="input" placeholder="Book Title (e.g. Oswaal Sample Paper)" required />
+            <input type="text" id="boPrice" class="input" placeholder="Price Text (e.g. Rs 299 - 35% OFF)" required />
+          </div>
+          <div style="display:grid;grid-template-columns:140px 1fr auto;gap:8px;">
+            <input type="text" id="boBadge" class="input" placeholder="Badge (BESTSELLER)" required />
+            <input type="url" id="boLink" class="input" placeholder="Affiliate / Amazon Link (https://...)" required />
+            <button type="submit" class="btn btn-electric">Add Deal</button>
+          </div>
+        </form>
+        <div id="adminOfferList" style="margin-top:14px;display:grid;gap:8px;max-height:160px;overflow-y:auto;"></div>
+      </div>
+    </section>
   </main>
 
   <script src="js/study-data.js"></script>
@@ -397,14 +437,12 @@
       function animateStorm() {
         ctx.clearRect(0, 0, w, h);
 
-        // Ambient sky flash during lightning strike
         if (flashAlpha > 0) {
           ctx.fillStyle = "rgba(0, 242, 254, " + flashAlpha + ")";
           ctx.fillRect(0, 0, w, h);
           flashAlpha -= 0.012;
         }
 
-        // Draw diagonal electric rain streaks
         ctx.lineWidth = 1.2;
         for (var i = 0; i < raindrops.length; i++) {
           var r = raindrops[i];
@@ -423,12 +461,10 @@
           if (r.x < 0) r.x = w;
         }
 
-        // Randomly trigger lightning bolt
         if (Math.random() < 0.018) {
           spawnLightningBolt();
         }
 
-        // Draw active lightning bolts
         for (var b = bolts.length - 1; b >= 0; b--) {
           var bolt = bolts[b];
           ctx.save();
@@ -459,12 +495,12 @@
     })();
 
     // =========================================================
-    // 2. MULTI-CLASS ADMIN LOGIC (10-Q MOCKS, PAPERS, TIERS)
+    // 2. MULTI-CLASS ADMIN LOGIC + SMART AI MCQ AUTO-PARSER
     // =========================================================
     var _adminStudents = [];
     var _adminPayments = [];
     var _enteredPin = "sonujaju";
-    var _mockMode = "single";
+    var _mockMode = "bulk";
     var _questionQueue = [];
 
     function verifyAdminPin(e) {
@@ -479,6 +515,65 @@
       }
     }
 
+    function copyAiMcqPrompt() {
+      var cls = document.getElementById("mtClass").value;
+      var sub = document.getElementById("mtSubject").value.trim() || "Science / Maths";
+      var promptText = "Generate 10 board-level MCQs for " + cls + " on '" + sub + "' in this exact format with a blank line between each question:\n\nQ1. Question text here?\nA) First option\nB) Second option\nC) Third option\nD) Fourth option\nAnswer: B";
+      navigator.clipboard.writeText(promptText);
+      alert("AI Prompt Copied! Paste it into ChatGPT or Gemini, copy the 10 questions it generates, and paste them into the box below.");
+    }
+
+    // Smart Auto-Parser: Accepts normal copy-pasted MCQs (Q1... A) B) C) D) Answer: B) OR pipe format!
+    function parseSmartMcqText(rawText) {
+      var parsed = [];
+      var blocks = rawText.trim().split(/\n\s*\n/);
+
+      for (var b = 0; b < blocks.length; b++) {
+        var lines = blocks[b].split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+        if (lines.length >= 5) {
+          var qLine = lines[0].replace(/^(Q\d+[\.\:\)]|\d+[\.\:\)])\s*/i, "");
+          var opts = [];
+          var ansIdx = 0;
+
+          for (var j = 1; j < lines.length; j++) {
+            var ln = lines[j];
+            if (/^(ans|answer|correct)/i.test(ln)) {
+              var m = ln.match(/[:\-]?\s*([A-Da-d0-3])/);
+              if (m) {
+                var ch = m[1].toUpperCase();
+                if (ch === "A" || ch === "0") ansIdx = 0;
+                else if (ch === "B" || ch === "1") ansIdx = 1;
+                else if (ch === "C" || ch === "2") ansIdx = 2;
+                else if (ch === "D" || ch === "3") ansIdx = 3;
+              }
+            } else if (opts.length < 4) {
+              opts.push(ln.replace(/^[A-Da-d1-4][\.\)\:]\s*/, ""));
+            }
+          }
+          if (qLine && opts.length >= 2) {
+            parsed.push({ q: qLine, options: opts, answer: ansIdx, ans: ansIdx });
+          }
+        }
+      }
+
+      if (parsed.length === 0) {
+        var rawLines = rawText.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+        for (var i = 0; i < rawLines.length; i++) {
+          var parts = rawLines[i].split("|").map(function (p) { return p.trim(); });
+          if (parts.length >= 3) {
+            var idx = Number(parts[2]) || 0;
+            parsed.push({
+              q: parts[0],
+              options: parts[1].split(",").map(function (o) { return o.trim(); }),
+              answer: idx,
+              ans: idx
+            });
+          }
+        }
+      }
+      return parsed;
+    }
+
     async function loadAdminCloudData() {
       try {
         var res = await fetch(CONFIG.API_BASE_URL + "/admin/overview", {
@@ -489,21 +584,13 @@
           _adminStudents = data.students || [];
           _adminPayments = data.payments || [];
           if (data.portal) {
-            if (Array.isArray(data.portal.mockTests)) {
-              localStorage.setItem("bp_mocktests", JSON.stringify(data.portal.mockTests));
-            }
-            if (Array.isArray(data.portal.topperNotes)) {
-              localStorage.setItem("bp_toppernotes", JSON.stringify(data.portal.topperNotes));
-            }
-            if (Array.isArray(data.portal.samplePapers)) {
-              localStorage.setItem("bp_samplepapers", JSON.stringify(data.portal.samplePapers));
-            }
-            if (data.portal.customTeasers) {
-              localStorage.setItem("bp_custom_teasers", JSON.stringify(data.portal.customTeasers));
-            }
-            if (data.portal.classPricing) {
-              localStorage.setItem("bp_class_pricing", JSON.stringify(data.portal.classPricing));
-            }
+            if (Array.isArray(data.portal.mockTests)) localStorage.setItem("bp_mocktests", JSON.stringify(data.portal.mockTests));
+            if (Array.isArray(data.portal.topperNotes)) localStorage.setItem("bp_toppernotes", JSON.stringify(data.portal.topperNotes));
+            if (Array.isArray(data.portal.samplePapers)) localStorage.setItem("bp_samplepapers", JSON.stringify(data.portal.samplePapers));
+            if (Array.isArray(data.portal.coupons) && data.portal.coupons.length) localStorage.setItem("bp_coupons", JSON.stringify(data.portal.coupons));
+            if (Array.isArray(data.portal.affiliateOffers) && data.portal.affiliateOffers.length) localStorage.setItem("bp_offers", JSON.stringify(data.portal.affiliateOffers));
+            if (data.portal.customTeasers) localStorage.setItem("bp_custom_teasers", JSON.stringify(data.portal.customTeasers));
+            if (data.portal.classPricing) localStorage.setItem("bp_class_pricing", JSON.stringify(data.portal.classPricing));
           }
         }
       } catch (err) {
@@ -639,6 +726,8 @@
       var mockTests = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
       var topperNotes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
       var samplePapers = JSON.parse(localStorage.getItem("bp_samplepapers") || "[]");
+      var coupons = getActiveCoupons();
+      var affiliateOffers = JSON.parse(localStorage.getItem("bp_offers") || "null") || DEFAULT_OFFERS;
       var customTeasers = JSON.parse(localStorage.getItem("bp_custom_teasers") || "{}");
       var classPricing = JSON.parse(localStorage.getItem("bp_class_pricing") || "{}");
 
@@ -650,6 +739,8 @@
             mockTests: mockTests,
             topperNotes: topperNotes,
             samplePapers: samplePapers,
+            coupons: coupons,
+            affiliateOffers: affiliateOffers,
             customTeasers: customTeasers,
             classPricing: classPricing
           })
@@ -662,10 +753,10 @@
     // 10-Question Mock Test Queue Functions
     function switchMockMode(mode) {
       _mockMode = mode;
-      document.getElementById("tabSingleBtn").className = mode === "single" ? "admin-tab-btn active" : "admin-tab-btn";
       document.getElementById("tabBulkBtn").className = mode === "bulk" ? "admin-tab-btn active" : "admin-tab-btn";
-      document.getElementById("mockSingleBox").style.display = mode === "single" ? "grid" : "none";
+      document.getElementById("tabSingleBtn").className = mode === "single" ? "admin-tab-btn active" : "admin-tab-btn";
       document.getElementById("mockBulkBox").style.display = mode === "bulk" ? "block" : "none";
+      document.getElementById("mockSingleBox").style.display = mode === "single" ? "grid" : "none";
     }
 
     function addQuestionToQueue() {
@@ -688,10 +779,12 @@
         return;
       }
 
+      var idx = Number(ansVal) || 0;
       _questionQueue.push({
         q: qText,
         options: opts,
-        answer: Number(ansVal)
+        answer: idx,
+        ans: idx
       });
 
       document.getElementById("mtQuestion").value = "";
@@ -736,33 +829,26 @@
       var finalQuestions = [];
 
       if (_mockMode === "bulk") {
-        var rawLines = document.getElementById("mtBulkText").value.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
-        for (var i = 0; i < rawLines.length; i++) {
-          var parts = rawLines[i].split("|").map(function (p) { return p.trim(); });
-          if (parts.length >= 3) {
-            var qStr = parts[0];
-            var optArr = parts[1].split(",").map(function (o) { return o.trim(); });
-            var ansIdx = Number(parts[2]) || 0;
-            finalQuestions.push({ q: qStr, options: optArr, answer: ansIdx });
-          }
-        }
+        var bulkRaw = document.getElementById("mtBulkText").value;
+        finalQuestions = parseSmartMcqText(bulkRaw);
       } else {
         finalQuestions = _questionQueue.slice();
-        // If admin typed a question in the inputs but forgot to click "+ Add Question", include it automatically
         var pendingQ = document.getElementById("mtQuestion").value.trim();
         var pendingOpts = document.getElementById("mtOptions").value.trim();
         var pendingAns = document.getElementById("mtAnswer").value;
         if (pendingQ && pendingOpts && pendingAns !== "") {
+          var idx = Number(pendingAns) || 0;
           finalQuestions.push({
             q: pendingQ,
             options: pendingOpts.split(",").map(function (s) { return s.trim(); }),
-            answer: Number(pendingAns)
+            answer: idx,
+            ans: idx
           });
         }
       }
 
       if (finalQuestions.length === 0) {
-        alert("Please add at least 1 question (up to 10 questions) before publishing!");
+        alert("Please paste questions in Q1... A) B) C) D) Answer: B format (or add questions in 1-by-1 mode) before publishing!");
         return;
       }
 
@@ -772,7 +858,7 @@
         targetClass: targetClass,
         title: title,
         subject: subject,
-        questions: finalQuestions.slice(0, 10)
+        questions: finalQuestions
       });
 
       localStorage.setItem("bp_mocktests", JSON.stringify(list));
@@ -786,7 +872,7 @@
       document.getElementById("mtBulkText").value = "";
       clearQuestionQueue();
       renderCustomContentLists();
-      alert("Published Mock Test (" + finalQuestions.length + " Questions) for " + targetClass + "!");
+      alert("Published Mock Test '" + title + "' (" + finalQuestions.length + " MCQs) for " + targetClass + "!");
     }
 
     function deleteMockTest(id) {
@@ -836,7 +922,7 @@
       renderCustomContentLists();
     }
 
-    // Topper 5-Min Notes Functions
+    // Topper 5-Min Notes Functions (Saves both points and bullets for 100% compatibility)
     function adminAddTopperNote(e) {
       e.preventDefault();
       var targetClass = document.getElementById("tnClass").value;
@@ -850,7 +936,8 @@
         targetClass: targetClass,
         title: title,
         subject: subject,
-        points: points
+        points: points,
+        bullets: points
       });
       localStorage.setItem("bp_toppernotes", JSON.stringify(list));
       syncPortalContentToCloud();
@@ -898,10 +985,62 @@
       e.target.reset();
     }
 
+    // Coupon Manager Functions
+    function adminAddCoupon(e) {
+      e.preventDefault();
+      var code = document.getElementById("cpCode").value.trim().toUpperCase();
+      var discount = Number(document.getElementById("cpDiscount").value) || 20;
+      var list = getActiveCoupons().filter(function (c) { return c.code !== code; });
+      list.unshift({ code: code, discountPercent: discount, active: true });
+      localStorage.setItem("bp_coupons", JSON.stringify(list));
+      syncPortalContentToCloud();
+      e.target.reset();
+      renderCustomContentLists();
+    }
+
+    function deleteCoupon(code) {
+      var list = getActiveCoupons().filter(function (c) { return c.code !== code; });
+      localStorage.setItem("bp_coupons", JSON.stringify(list));
+      syncPortalContentToCloud();
+      renderCustomContentLists();
+    }
+
+    // Affiliate Book Store Manager Functions
+    function adminAddBookOffer(e) {
+      e.preventDefault();
+      var title = document.getElementById("boTitle").value.trim();
+      var priceText = document.getElementById("boPrice").value.trim();
+      var badge = document.getElementById("boBadge").value.trim().toUpperCase();
+      var link = document.getElementById("boLink").value.trim();
+
+      var list = JSON.parse(localStorage.getItem("bp_offers") || "null") || DEFAULT_OFFERS.slice();
+      list.unshift({
+        _id: "off_" + Date.now(),
+        title: title,
+        priceText: priceText,
+        badge: badge,
+        link: link,
+        clicks: 1
+      });
+      localStorage.setItem("bp_offers", JSON.stringify(list));
+      syncPortalContentToCloud();
+      e.target.reset();
+      renderCustomContentLists();
+    }
+
+    function deleteBookOffer(id) {
+      var list = (JSON.parse(localStorage.getItem("bp_offers") || "null") || DEFAULT_OFFERS).filter(function (o) { return o._id !== id; });
+      localStorage.setItem("bp_offers", JSON.stringify(list));
+      syncPortalContentToCloud();
+      renderCustomContentLists();
+    }
+
     function renderCustomContentLists() {
       var mocks = JSON.parse(localStorage.getItem("bp_mocktests") || "[]");
       var notes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]");
       var papers = JSON.parse(localStorage.getItem("bp_samplepapers") || "[]");
+      var coupons = getActiveCoupons();
+      var offers = JSON.parse(localStorage.getItem("bp_offers") || "null") || DEFAULT_OFFERS;
 
       document.getElementById("adminMockList").innerHTML = mocks.map(function (m) {
         var qCount = (m.questions && m.questions.length) ? m.questions.length : 1;
@@ -922,6 +1061,20 @@
         return '<div class="q-queue-item">' +
           '<span><strong>[' + (n.targetClass || "Class 10") + ']</strong> ' + n.title + ' <small style="color:#f59e0b;">(' + n.subject + ')</small></span>' +
           '<button class="del-mini-btn" onclick="deleteTopperNote(\'' + n.id + '\')">Delete</button>' +
+        '</div>';
+      }).join("");
+
+      document.getElementById("adminCouponList").innerHTML = coupons.map(function (c) {
+        return '<div class="q-queue-item">' +
+          '<span><strong>🎟️ ' + c.code + '</strong> <small style="color:#10b981;">(' + c.discountPercent + '% OFF)</small></span>' +
+          '<button class="del-mini-btn" onclick="deleteCoupon(\'' + c.code + '\')">Delete</button>' +
+        '</div>';
+      }).join("");
+
+      document.getElementById("adminOfferList").innerHTML = offers.map(function (o) {
+        return '<div class="q-queue-item">' +
+          '<span><strong>[' + (o.badge || "DEAL") + ']</strong> ' + o.title + ' <small style="color:var(--cyan-electric);">(' + o.priceText + ')</small></span>' +
+          '<button class="del-mini-btn" onclick="deleteBookOffer(\'' + o._id + '\')">Delete</button>' +
         '</div>';
       }).join("");
     }
