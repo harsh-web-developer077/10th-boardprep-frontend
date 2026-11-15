@@ -637,7 +637,6 @@ async function fetchLatestProfileFromDatabase() {
   }
 }
 
-// Awaited FormSubmit Email Sender (With keepalive: true so reload never cancels it!)
 async function sendInstantEmail(subject, payloadObj) {
   var bodyData = Object.assign({
     _subject: subject,
@@ -1284,6 +1283,40 @@ window.checkDailyQuiz = function (btnEl, isCorrect) {
   box.style.display = "block";
 };
 
+// Automatic Website View, Unique Visitor & Live Online Heartbeat Tracker
+function initWebsiteTrafficTracker() {
+  if (window.location.pathname.indexOf("admin.html") !== -1) return;
+
+  var vid = localStorage.getItem("bp_visitor_id");
+  var isNew = false;
+  if (!vid) {
+    vid = "v_" + Date.now() + "_" + Math.random().toString(36).substring(2, 8);
+    localStorage.setItem("bp_visitor_id", vid);
+    isNew = true;
+  }
+
+  function pingTrafficServer(heartbeatOnly) {
+    fetch(CONFIG.API_BASE_URL + "/portal/track-visit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        visitorId: vid,
+        isNewVisitor: isNew && !heartbeatOnly,
+        isHeartbeat: Boolean(heartbeatOnly)
+      })
+    }).catch(function () {});
+    isNew = false;
+  }
+
+  pingTrafficServer(false);
+
+  setInterval(function () {
+    if (document.visibilityState === "visible") {
+      pingTrafficServer(true);
+    }
+  }, 45000);
+}
+
 document.addEventListener("keydown", function (e) {
   if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
     window.location.href = "admin.html";
@@ -1299,4 +1332,5 @@ document.addEventListener("DOMContentLoaded", function () {
   initLiveActivityTicker();
   initSmallCornerChatbot();
   initViralConversionWidgets();
+  initWebsiteTrafficTracker();
 });
