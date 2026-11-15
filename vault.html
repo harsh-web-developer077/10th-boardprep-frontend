@@ -3,264 +3,484 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Primary SEO Meta Tags -->
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-<meta name="author" content="Sparsh Digital Engineering" />
-<meta name="theme-color" content="#00f2fe" />
-<link rel="manifest" href="manifest.json" />
-<link rel="canonical" href="https://boards-prep-1cm1.onrender.com/vault.html" />
-<!-- OpenGraph (WhatsApp, LinkedIn & Instagram Link Previews) -->
-<meta property="og:site_name" content="Sparsh BoardPrep 10th" />
-<meta property="og:title" content="Sparsh BoardPrep 10th | CBSE Syllabus, Mock Tests & Topper Vault" />
-<meta property="og:description" content="Free Class 10th Syllabus Tracker, Custom Date Sheet, Pro 10-Mark MCQ Mock Tests, Cheat Sheets & 5-Min Exam Notes." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://boards-prep-1cm1.onrender.com/vault.html" />
-
-<!-- Twitter / X Card Tags -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Sparsh BoardPrep 10th — Electric Study OS" />
-<meta name="twitter:description" content="Track your Class 10th syllabus, take 10-mark MCQ mock tests, and unlock topper cheat sheets." />
-  <title>Cheat Sheets, 10-Mark Mock Tests, Sample Papers & 5-Min Notes | Sparsh BoardPrep</title>
+  <title>Vault, Sample Papers & Mock Tests | Sparsh BoardPrep</title>
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .mcq-option-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(0, 242, 254, 0.22);
+      color: #e2e8f0;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+    }
+    .mcq-option-btn:hover:not(:disabled) {
+      background: rgba(0, 242, 254, 0.14);
+      border-color: var(--cyan-electric);
+    }
+    .mcq-option-btn.correct-choice {
+      background: rgba(16, 185, 129, 0.22) !important;
+      border-color: #10b981 !important;
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+    .mcq-option-btn.wrong-choice {
+      background: rgba(239, 68, 68, 0.22) !important;
+      border-color: #ef4444 !important;
+      color: #fca5a5 !important;
+    }
+    .vault-filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+  </style>
 </head>
 <body>
-  <canvas id="electric-waves"></canvas>
+  <canvas id="waveCanvas"></canvas>
 
   <header class="navbar">
     <a href="index.html" class="brand">
-      <div class="brand-badge">S</div>
-      <div>Sparsh BoardPrep <small style="display:block;font-size:0.7rem;color:#00f2fe;">VAULT & MOCK TESTS</small></div>
+      <div class="brand-logo">S</div>
+      <div>Sparsh BoardPrep <small>MULTI-CLASS ELECTRIC OS</small></div>
     </a>
     <nav class="nav-links">
       <a href="index.html">Study Hub</a>
-      <a href="vault.html" class="active">Vault & Mock Tests</a>
+      <a href="vault.html" class="active">Vault &amp; Mock Tests</a>
       <a href="notes.html">My Notes</a>
-      <a href="pricing.html">Plans & Coupons</a>
-      <button id="navUserBtn" class="btn btn-electric" onclick="window.location.href='index.html'">Sign In / Register</button>
-         </nav>
+      <a href="pricing.html">Plans &amp; Coupons</a>
+    </nav>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="eyebrow">✦ AI-Generated Study Vault & Live Testing</span>
-      <h1>Cheat Sheets, <span class="gradient-text">Mock Tests & Topper Papers.</span></h1>
-      <p>Unlock Pro Cheat Sheets & 10-Mark Rapid Mock Tests (₹29), or go Topper VIP (₹49) for Solved Sample Papers & 5-Minute Exam Center Notes.</p>
+  <main class="container" style="padding-top:28px;padding-bottom:70px;">
+    <!-- Dynamic Class Hero Header -->
+    <section class="hero" style="padding:24px 0 18px;text-align:left;">
+      <span class="badge badge-pro" id="vaultClassBadge">⚡ LOADING CLASS VAULT...</span>
+      <h1 id="vaultHeroTitle" style="font-size:2rem;margin:8px 0;">Exam Vault, Sample Papers &amp; Mock Tests</h1>
+      <p id="vaultHeroSub" style="color:var(--text-muted);max-width:720px;">
+        Access class-specific Solved Sample Papers, Printable Formula Cheat Sheets, Interactive MCQ Mock Tests, and 5-Min Before Exam VIP Notes.
+      </p>
     </section>
 
-    <!-- Target Percentage Calculator (Free for All) -->
-    <section class="card" style="margin-bottom:28px;">
-      <h2>🎯 Class 10th Target Percentage Calculator (Free Tool)</h2>
-      <div class="grid-2" style="margin-top:12px;align-items:center;">
-        <div>
-          <label>Your Pre-Board Percentage (%)</label>
-          <input type="number" id="prePct" value="76" oninput="calcGoal()" />
-          <label>Your Dream Board Target (%)</label>
-          <input type="number" id="goalPct" value="95" oninput="calcGoal()" />
-        </div>
-        <div style="text-align:center;padding:18px;background:rgba(0,242,254,0.06);border-radius:14px;border:1px solid var(--border-cyan);">
-          <div style="font-size:0.82rem;color:var(--text-muted);">MARKS NEEDED OUT OF 500</div>
-          <div id="marksNeededOut" style="font-size:2.5rem;font-weight:900;color:var(--cyan-electric);">475 / 500</div>
-          <p id="jumpTextOut" style="font-size:0.88rem;color:#a5f3fc;">You need +19 marks per subject to hit your goal.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 1: PRO TIER (₹29) - 10-MARK MCQ MOCK TESTS -->
-    <h2 style="margin-bottom:14px;">📝 Pro 10-Mark Rapid MCQ Mock Tests <span class="badge badge-pro">PRO ₹29 FEATURE</span></h2>
-    <section class="grid-2" id="mockTestGrid" style="margin-bottom:36px;"></section>
-
-    <!-- SECTION 2: PRO TIER (₹29) - MASTER CHEAT SHEETS -->
-    <h2 style="margin-bottom:14px;">⚡ All-Subject Master Cheat Sheets <span class="badge badge-pro">PRO ₹29 FEATURE</span></h2>
-    <section class="grid-3" id="cheatSheetGrid" style="margin-bottom:36px;"></section>
-
-    <!-- SECTION 3: TOPPER VIP TIER (₹49) - 5-MINUTE EXAM CENTER REVISION NOTES -->
-    <h2 style="margin-bottom:14px;">⏱️ 5-Minute Before Exam Rapid Revision Notes <span class="badge badge-topper">TOPPER VIP ₹49</span></h2>
-    <section class="grid-2" id="fiveMinNotesGrid" style="margin-bottom:36px;"></section>
-
-    <!-- SECTION 4: TOPPER VIP TIER (₹49) - FULL SOLVED SAMPLE PAPERS -->
-    <h2 style="margin-bottom:14px;">🏆 Full Solved Sample Papers & Map Vault <span class="badge badge-topper">TOPPER VIP ₹49</span></h2>
-    <section class="grid-3" id="samplePaperGrid" style="margin-bottom:36px;"></section>
-
-    <!-- SECTION 5: AFFILIATE BOOK STORE -->
-    <h2 style="margin-bottom:14px;">📚 Topper's Book & Gear Store (Special Deals)</h2>
-    <section class="grid-3" id="bookOffersGrid"></section>
-  </main>
-
-  <!-- Interactive Reader / PDF Print Modal + Mock Test Runner Modal -->
-  <div class="modal-backdrop" id="readerModal">
-    <div class="modal-box">
-      <div id="printableReaderArea">
-        <div id="readerBody"></div>
-      </div>
-      <div style="display:flex;gap:10px;margin-top:18px;">
-        <button class="btn btn-electric" id="printPdfBtn" onclick="window.print()">📥 Save / Print as PDF</button>
-        <button class="btn btn-outline" onclick="closeReaderModal()">Close Window</button>
-      </div>
+    <!-- Quick Jump Tabs -->
+    <div class="vault-filter-bar">
+      <a href="#samplePapersContainer" class="btn btn-electric">📄 Sample Papers &amp; PDFs</a>
+      <a href="#mockTestsContainer" class="btn btn-outline">📝 Interactive MCQ Mock Tests</a>
+      <a href="#topperNotesContainer" class="btn btn-outline">👑 5-Min Before Exam VIP Notes</a>
     </div>
-  </div>
+
+    <!-- 1. SAMPLE PAPERS & CHEAT SHEETS SECTION -->
+    <section id="samplePapersContainer" style="margin-bottom:38px;">
+      <div style="margin-bottom:14px;">
+        <span class="badge badge-topper">📄 PDF VAULT &amp; SAMPLE PAPERS</span>
+        <h2 style="margin:6px 0 0;" id="spHeading">Solved Sample Papers &amp; Master Cheat Sheets</h2>
+      </div>
+      <div class="grid-2" id="vaultSamplePapersGrid"></div>
+    </section>
+
+    <!-- 2. INTERACTIVE MCQ MOCK TESTS SECTION -->
+    <section id="mockTestsContainer" style="margin-bottom:38px;">
+      <div style="margin-bottom:14px;">
+        <span class="badge badge-pro">📝 LIVE MCQ MOCK TEST ENGINE</span>
+        <h2 style="margin:6px 0 0;" id="mtHeading">Chapter-Wise &amp; Full Syllabus Mock Tests</h2>
+      </div>
+      <div class="grid-2" id="vaultMockTestsGrid"></div>
+
+      <!-- Active Quiz Runner Box (Opens when student clicks Start Test) -->
+      <div id="activeTestRunner" class="card" style="display:none;margin-top:20px;border:2px solid var(--cyan-electric);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <div>
+            <span class="badge badge-pro" id="runnerSubjectBadge">SUBJECT</span>
+            <h3 id="runnerTestTitle" style="margin:4px 0 0;">Mock Test Title</h3>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge badge-topper" id="runnerScoreBadge" style="font-size:0.85rem;">Score: 0 / 0</span>
+            <button class="btn btn-outline" style="padding:6px 12px;" onclick="closeActiveTestRunner()">✕ Close Test</button>
+          </div>
+        </div>
+        <div id="runnerQuestionsList" style="display:grid;gap:18px;"></div>
+      </div>
+    </section>
+
+    <!-- 3. 5-MIN BEFORE EXAM TOPPER VIP NOTES SECTION -->
+    <section id="topperNotesContainer" style="margin-bottom:38px;">
+      <div style="margin-bottom:14px;">
+        <span class="badge badge-topper">👑 TOPPER VIP RAPID REVISION</span>
+        <h2 style="margin:6px 0 0;" id="tnHeading">5-Minute Before Exam Revision Notes</h2>
+      </div>
+      <div class="grid-2" id="vaultTopperNotesGrid"></div>
+    </section>
+  </main>
 
   <script src="js/waves.js"></script>
   <script src="js/study-data.js"></script>
   <script src="js/app.js"></script>
   <script>
-    const user = getCurrentUser();
-    const isPro = user && (user.tier === "pro" || user.tier === "topper");
-    const isTopper = user && user.tier === "topper";
-
-    function calcGoal() {
-      const pre = Number(document.getElementById("prePct").value || 0);
-      const goal = Number(document.getElementById("goalPct").value || 0);
-      document.getElementById("marksNeededOut").textContent = `${Math.round((goal / 100) * 500)} / 500`;
-      document.getElementById("jumpTextOut").textContent = `You need +${Math.max(0, goal - pre)} marks per subject to hit your goal.`;
-    }
-
-    // 1. Render 10-Mark MCQ Mock Tests (Pro Feature)
-    function renderMockTests() {
-      const tests = getMockTests();
-      document.getElementById("mockTestGrid").innerHTML = tests.map((t, idx) => `
-        <div class="card">
-          <span class="badge badge-pro">${t.subject} · 10 MARKS MCQ</span>
-          <h3 style="margin:10px 0;">${t.title}</h3>
-          <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;">10 Board-level MCQs with instant auto-grading & answer explanations.</p>
-          ${isPro
-            ? `<button class="btn btn-electric" onclick="startMockTest(${idx})">▶ Start 10-Mark Test</button>`
-            : `<a href="pricing.html" class="btn btn-outline">🔒 Unlock in Pro (₹29) →</a>`}
-        </div>
-      `).join("");
-    }
-
-    // 2. Render Pro Cheat Sheets
-    document.getElementById("cheatSheetGrid").innerHTML = STUDY_DATA.cheatSheets.map((cs, i) => `
-      <div class="card">
-        <span class="badge badge-pro">${cs.badge}</span>
-        <h3 style="margin:10px 0;">${cs.title}</h3>
-        ${isPro
-          ? `<button class="btn btn-electric" onclick="openDocReader('cs', ${i})">📖 Read & Download PDF</button>`
-          : `<a href="pricing.html" class="btn btn-outline">🔒 Unlock in Pro (₹29) →</a>`}
-      </div>
-    `).join("");
-
-  // Replace Section 3 rendering in vault.html with this function:
-function renderTopperFiveMinNotes() {
-  const allNotes = getTopperNotes();
-  document.getElementById("fiveMinNotesGrid").innerHTML = allNotes.map((n, i) => `
-    <div class="card">
-      <span class="badge badge-topper">TOPPER VIP · ${n.subject || '5-MIN REVISION'}</span>
-      <h3 style="margin:10px 0;">${n.title}</h3>
-      ${isTopper
-        ? `<ul style="padding-left:18px;font-size:0.88rem;color:#e2e8f0;margin-bottom:12px;">${(n.bullets || []).map(b => `<li>${b}</li>`).join("")}</ul>
-           <button class="btn btn-outline" onclick="openDocReader('5min', ${i})">📥 Print Pocket Note</button>`
-        : `<p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:12px;">🔒 Ultra-crisp 5-minute exam-center revision points unlocked in Topper VIP (₹49).</p>
-           <a href="pricing.html" class="btn btn-electric">Unlock VIP (₹49) →</a>`}
- 
-// Also inside openDocReader(type, idx), update the '5min' line to:
-if (type === "5min") {
-  const n = getTopperNotes()[idx];
-  html = `<h2>${n.title}</h2><ul>${n.bullets.map(b => `<li style="margin:8px 0;">${b}</li>`).join("")}</ul>`;
-}
-
-      </div>
-    `).join("");
-
-    // 4. Render Topper Solved Sample Papers
-    document.getElementById("samplePaperGrid").innerHTML = STUDY_DATA.samplePapers.map((sp, i) => `
-      <div class="card">
-        <span class="badge badge-topper">${sp.badge}</span>
-        <h3 style="margin:10px 0;">${sp.title}</h3>
-        ${isTopper
-          ? `<button class="btn btn-electric" onclick="openDocReader('sp', ${i})">🏆 Open Solved Paper & PDF</button>`
-          : `<a href="pricing.html" class="btn btn-electric">🔒 Unlock in Topper VIP (₹49) →</a>`}
-      </div>
-    `).join("");
-
-    // Reader Modal Logic
-    function openDocReader(type, idx) {
-      document.getElementById("printPdfBtn").style.display = "inline-flex";
-      let html = "";
-      if (type === "cs") html = STUDY_DATA.cheatSheets[idx].content;
-      if (type === "sp") html = STUDY_DATA.samplePapers[idx].content;
-      if (type === "5min") {
-        const n = STUDY_DATA.fiveMinNotes[idx];
-        html = `<h2>${n.title}</h2><ul>${n.bullets.map(b => `<li style="margin:8px 0;">${b}</li>`).join("")}</ul>`;
+    // Built-in Starter Mock Tests & Notes for Every Class so Vault is NEVER empty!
+    var BUILTIN_CLASS_VAULT = {
+      "Class 8": {
+        papers: [
+          { id: "d8_sp1", title: "Ganita Prakash (New NCERT) All Formulas & Identities Sheet", subject: "Maths", requiredTier: "pro", content: "• Square of (a+b) = a² + 2ab + b²\n• Baudhayana-Pythagoras Theorem: a² + b² = c²\n• Compound Interest: A = P(1 + R/100)^n" },
+          { id: "d8_sp2", title: "Curiosity Science Solved Model Paper 2026-27", subject: "Science", requiredTier: "topper", content: "• Microorganisms & Health\n• Heating & Magnetic Effects of Electric Current\n• Particulate Nature of Matter & Light Mirrors/Lenses" }
+        ],
+        mocks: [
+          {
+            id: "d8_mt1", title: "Class 8 Curiosity Science & Ganita Prakash Rapid Test", subject: "Science & Maths",
+            questions: [
+              { q: "Which microorganism converts milk into curd?", options: ["Amoeba", "Lactobacillus", "Rhizobium", "Yeast"], answer: 1 },
+              { q: "In a right triangle with legs 6 cm and 8 cm, the hypotenuse is:", options: ["12 cm", "10 cm", "14 cm", "9 cm"], answer: 1 },
+              { q: "Which effect of electric current is used in an electric fuse?", options: ["Magnetic effect", "Heating effect", "Chemical effect", "Optical effect"], answer: 1 }
+            ]
+          }
+        ],
+        notes: [
+          { id: "d8_n1", title: "Curiosity Science: Light, Force & Pressure 5-Min Summary", subject: "Science", points: ["Pressure = Force / Area (SI Unit: Pascal)", "Convex mirrors always form diminished, virtual images", "Metals are good conductors;Nichrome is used in heating elements"] }
+        ]
+      },
+      "Class 9": {
+        papers: [
+          { id: "d9_sp1", title: "Ganita Manjari & Science Exploration Master Formula Sheet", subject: "Maths & Science", requiredTier: "pro", content: "• Linear Momentum: p = m × v\n• Mechanical Advantage of Lever = Load / Effort\n• Work Done W = F × s cos(θ)\n• Wave Speed v = ν × λ" },
+          { id: "d9_sp2", title: "Class 9 New NCERT (2026-27) Solved Sample Paper", subject: "All Subjects", requiredTier: "topper", content: "• Section A: 20 Competency MCQs\n• Section B: Simple Machines (Pulleys, Levers) Numericals\n• Section C: Coordinate Geometry & Algebraic Identities" }
+        ],
+        mocks: [
+          {
+            id: "d9_mt1", title: "Class 9 Science Exploration (New NCERT) MCQ Test", subject: "Science",
+            questions: [
+              { q: "Which organelle is known as the powerhouse of the cell?", options: ["Ribosome", "Mitochondria", "Golgi body", "Lysosome"], answer: 1 },
+              { q: "If mass is doubled and velocity is halved, momentum becomes:", options: ["Double", "Half", "Remains same", "Four times"], answer: 2 },
+              { q: "Which simple machine uses a grooved wheel and rope?", options: ["Wedge", "Pulley", "Inclined Plane", "Screw"], answer: 1 }
+            ]
+          }
+        ],
+        notes: [
+          { id: "d9_n1", title: "Work, Energy & Simple Machines (New Syllabus) VIP Note", subject: "Science", points: ["Class 1 Lever: Fulcrum in middle (See-saw, Scissors)", "Class 2 Lever: Load in middle (Wheelbarrow, Nutcracker)", "Kinetic Energy KE = ½ mv²"] }
+        ]
+      },
+      "Class 10": {
+        papers: [
+          { id: "d10_sp1", title: "CBSE Class 10 Maths & Science All-Chapter Formula Sheet", subject: "Maths & Science", requiredTier: "pro", content: "• Mirror Formula: 1/v + 1/u = 1/f\n• Lens Power: P = 100 / f(cm)\n• Quadratic Formula: x = [-b ± √(b² - 4ac)] / 2a\n• Arithmetic Progression: a_n = a + (n-1)d" },
+          { id: "d10_sp2", title: "CBSE Class 10 Board Solved Sample Question Paper", subject: "Science & Maths", requiredTier: "topper", content: "• Full 80-Mark Blueprint Solutions\n• Case-Study Questions + Assertion-Reason Tricks\n• Topper Step-Marking Presentation Guide" }
+        ],
+        mocks: [],
+        notes: []
+      },
+      "Class 11 Science": {
+        papers: [
+          { id: "d11s_sp1", title: "Class 11 Physics & Chemistry Complete Derivations & Formulas", subject: "Physics & Chemistry", requiredTier: "pro", content: "• Projectile Max Range: R_max = u²/g at θ = 45°\n• Escape Velocity: v_e = √(2gR) = 11.2 km/s\n• Gibbs Free Energy: ΔG = ΔH - TΔS (Spontaneous if ΔG < 0)" },
+          { id: "d11s_sp2", title: "Class 11 PCM/PCB Annual Final Exam Solved Paper", subject: "Physics, Chem, Maths/Bio", requiredTier: "topper", content: "• Rotational Motion & Thermodynamics Solved Numericals\n• Chemical Bonding (VSEPR & MOT) & Hydrocarbons Conversions" }
+        ],
+        mocks: [
+          {
+            id: "d11s_mt1", title: "Class 11 Physics & Chemistry Core MCQ Test", subject: "PCM / PCB",
+            questions: [
+              { q: "Horizontal range of a projectile is maximum at angle:", options: ["30°", "45°", "60°", "90°"], answer: 1 },
+              { q: "According to VSEPR theory, the shape of SF6 molecule is:", options: ["Tetrahedral", "Square Planar", "Octahedral", "Trigonal Bipyramidal"], answer: 2 },
+              { q: "Value of Escape Velocity on Earth's surface is approximately:", options: ["9.8 km/s", "11.2 km/s", "8.0 km/s", "15.4 km/s"], answer: 1 }
+            ]
+          }
+        ],
+        notes: [
+          { id: "d11s_n1", title: "Thermodynamics & Chemical Bonding 5-Min Revision", subject: "Physics & Chemistry", points: ["First Law: ΔQ = ΔU + ΔW", "Isochoric Process: ΔV = 0, so Work Done W = 0", "Bond Order = ½ (Bonding e⁻ - Antibonding e⁻)"] }
+        ]
+      },
+      "Class 11 Commerce": {
+        papers: [
+          { id: "d11c_sp1", title: "Class 11 Accountancy Rules, BRS & Depreciation Cheat Sheet", subject: "Accountancy", requiredTier: "pro", content: "• Personal A/c: Debit Receiver, Credit Giver\n• Real A/c: Debit What Comes In, Credit What Goes Out\n• Nominal A/c: Debit All Expenses/Losses, Credit Incomes/Gains" },
+          { id: "d11c_sp2", title: "Class 11 Commerce (Accounts, BST, Eco) Solved Sample Paper", subject: "Commerce", requiredTier: "topper", content: "• Financial Statements with Adjustments Solved Qs\n• Elasticity of Demand & Statistics Correlation Numericals" }
+        ],
+        mocks: [
+          {
+            id: "d11c_mt1", title: "Class 11 Accountancy & Microeconomics Rapid Test", subject: "Commerce",
+            questions: [
+              { q: "'Debit the receiver, Credit the giver' applies to:", options: ["Real A/c", "Nominal A/c", "Personal A/c", "Asset A/c"], answer: 2 },
+              { q: "When price rises and demand falls, the slope of Demand Curve is:", options: ["Upward", "Downward (Negative)", "Vertical", "Horizontal"], answer: 1 }
+            ]
+          }
+        ],
+        notes: [
+          { id: "d11c_n1", title: "BRS & Trial Balance Adjustments 5-Min VIP Note", subject: "Accountancy", points: ["Closing Stock outside Trial Balance is shown in Trading A/c Cr. & Balance Sheet Assets", "Prepaid Expenses: Deduct from Expense & show in Assets"] }
+        ]
+      },
+      "Class 11 Arts": {
+        papers: [
+          { id: "d11a_sp1", title: "Class 11 Pol Science (Constitution) & History Key Dates Sheet", subject: "Humanities", requiredTier: "pro", content: "• Part III (Art 12-35): Fundamental Rights\n• Part IV (Art 36-51): Directive Principles (DPSP)\n• 42nd Amendment (1976): Added Fundamental Duties (Art 51A)" }
+        ],
+        mocks: [
+          {
+            id: "d11a_mt1", title: "Class 11 Political Science & History MCQ Test", subject: "Humanities",
+            questions: [
+              { q: "Which Part of the Indian Constitution contains Fundamental Rights?", options: ["Part II", "Part III", "Part IV", "Part V"], answer: 1 },
+              { q: "Mesopotamian civilization developed between which two rivers?", options: ["Nile & Indus", "Tigris & Euphrates", "Ganga & Yamuna", "Danube & Rhine"], answer: 1 }
+            ]
+          }
+        ],
+        notes: [
+          { id: "d11a_n1", title: "Indian Constitution Articles & Writs 5-Min Note", subject: "Political Science", points: ["Article 32: Right to Constitutional Remedies (5 Writs)", "Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo-Warranto"] }
+        ]
+      },
+      "Class 12 Science": {
+        papers: [
+          { id: "d12s_sp1", title: "Class 12 Physics All Derivations & Organic Chemistry Name Reactions", subject: "Physics & Chemistry", requiredTier: "pro", content: "• Gauss's Law: Φ = q_in / ε₀\n• Lens Maker's Formula: 1/f = (n - 1)(1/R₁ - 1/R₂)\n• Nernst Equation: E = E° - (0.0591/n) log Q\n• Reimer-Tiemann, Cannizzaro, Aldol & Hoffmann Bromamide Reactions" },
+          { id: "d12s_sp2", title: "CBSE Class 12 Science (PCM/PCB) Solved Board Sample Paper 2026", subject: "Physics, Chem, Maths, Bio", requiredTier: "topper", content: "• Complete 70-Mark Physics & Chemistry Step-by-Step Solutions\n• Calculus Integrals/AOD & 3D Geometry Shortest Distance Solved Qs" }
+        ],
+        mocks: [
+          {
+            id: "d12s_mt1", title: "Class 12 Physics, Chemistry & Calculus High-Yield MCQ Test", subject: "Class 12 Science",
+            questions: [
+              { q: "SI unit of Electric Flux is:", options: ["V/m", "N·m²/C", "C/m²", "Tesla"], answer: 1 },
+              { q: "Which reaction converts an amide into a primary amine with one less carbon?", options: ["Wurtz Reaction", "Hoffmann Bromamide Degradation", "Sandmeyer Reaction", "Aldol Condensation"], answer: 1 },
+              { q: "Derivative of sin⁻¹(x) + cos⁻¹(x) with respect to x is:", options: ["1", "π/2", "0", "-1"], answer: 2 }
+            ]
+          }
+        ],
+        notes: [
+          { id: "d12s_n1", title: "Electrostatics, Optics & Modern Physics 5-Min VIP Note", subject: "Physics", points: ["Axial Electric Field of Dipole: E = 2kp / r³", "Total Internal Reflection requires light travelling from Denser to Rarer medium with i > i_c", "Einstein Photoelectric Eq: hν = Φ₀ + K_max"] }
+        ]
+      },
+      "Class 12 Commerce": {
+        papers: [
+          { id: "d12c_sp1", title: "Class 12 Partnership, Share Capital & Accounting Ratios Formula Sheet", subject: "Accountancy", requiredTier: "pro", content: "• Sacrificing Ratio = Old Ratio - New Ratio\n• Current Ratio = Current Assets / Current Liabilities (Ideal 2:1)\n• No Partnership Deed: Interest on Loan = 6% p.a., Profit shared Equally" },
+          { id: "d12c_sp2", title: "CBSE Class 12 Commerce (Accounts, BST, Macro/Indian Eco) Solved Paper", subject: "Commerce Boards", requiredTier: "topper", content: "• Pro-Rata Share Forfeiture & Re-issue Solved Numerical\n• Cash Flow Statement (Operating, Investing, Financing) Format\n• National Income (Value Added, Income & Expenditure Methods)" }
+        ],
+        mocks: [
+          {
+            id: "d12c_mt1", title: "Class 12 Accountancy, BST & Macroeconomics Rapid Test", subject: "Class 12 Commerce",
+            questions: [
+              { q: "In the absence of a Partnership Deed, interest on partner's loan is:", options: ["10% p.a.", "6% p.a.", "12% p.a.", "Nil"], answer: 1 },
+              { q: "Who is known as the Father of Scientific Management?", options: ["Henri Fayol", "F.W. Taylor", "Philip Kotler", "Peter Drucker"], answer: 1 },
+              { q: "If MPC = 0.8, the value of Investment Multiplier (k) is:", options: ["4", "5", "2", "8"], answer: 1 }
+            ]
+          }
+        ],
+        notes: [
+          { id: "d12c_n1", title: "Macroeconomics National Income & Money Banking 5-Min VIP Note", subject: "Economics", points: ["Money Multiplier = 1 / LRR", "GDP_MP to NNP_FC (National Income): Subtract Depreciation & Net Indirect Taxes, Add NFIA", "Repo Rate increase reduces money supply (controls inflation)"] }
+        ]
+      },
+      "Class 12 Arts": {
+        papers: [
+          { id: "d12a_sp1", title: "Class 12 History Timelines & Contemporary World Politics Cheat Sheet", subject: "Humanities", requiredTier: "pro", content: "• Harappan Sites: Lothal (Dockyard), Dholavira (Water Reservoirs), Kalibangan (Ploughed Field)\n• 1991: Disintegration of USSR & End of Cold War\n• 1991 Economic Reforms in India: LPG (Liberalisation, Privatisation, Globalisation)" },
+          { id: "d12a_sp2", title: "CBSE Class 12 Humanities (History, Pol Sci, Geography) Solved Sample Paper", subject: "Humanities Boards", requiredTier: "topper", content: "• 8-Mark Source-Based & Map-Work Solutions\n• Mahatma Gandhi Nationalist Movement & Framing the Constitution Answers" }
+        ],
+        mocks: [
+          {
+            id: "d12a_mt1", title: "Class 12 History & Political Science Board MCQ Test", subject: "Class 12 Arts",
+            questions: [
+              { q: "Which Harappan site is famous for rock-cut water reservoirs?", options: ["Kalibangan", "Lothal", "Dholavira", "Ropar"], answer: 2 },
+              { q: "In which year did the Soviet Union (USSR) disintegrate?", options: ["1989", "1991", "1995", "1985"], answer: 1 }
+            ]
+          }
+        ],
+        notes: [
+          { id: "d12a_n1", title: "Harappan Civilization, 1857 Revolt & Cold War 5-Min VIP Note", subject: "History & Pol Sci", points: ["Cunningham was first Director-General of ASI; Marshall announced discovery of Indus Valley in 1924", "Subsidiary Alliance was introduced by Lord Wellesley in 1798"] }
+        ]
       }
-      document.getElementById("readerBody").innerHTML = html;
-      document.getElementById("readerModal").classList.add("active");
-    }
+    };
 
-    // Interactive 10-Mark Mock Test Engine
-    let activeTest = null;
-    function startMockTest(idx) {
-      activeTest = getMockTests()[idx];
-      document.getElementById("printPdfBtn").style.display = "none";
-      const qHtml = activeTest.questions.map((qObj, qIdx) => `
-        <div style="margin-bottom:16px;padding:12px;background:rgba(0,242,254,0.05);border-radius:10px;">
-          <p style="font-weight:700;margin-bottom:8px;">${qObj.q}</p>
-          ${qObj.options.map((opt, oIdx) => `
-            <label style="display:block;font-size:0.88rem;cursor:pointer;margin:4px 0;">
-              <input type="radio" name="mcq_${qIdx}" value="${oIdx}" style="width:auto;margin-right:8px;" /> ${opt}
-            </label>
-          `).join("")}
-        </div>
-      `).join("");
+    var _activeTestObj = null;
+    var _currentScore = 0;
+    var _answeredCount = 0;
 
-      document.getElementById("readerBody").innerHTML = `
-        <h2>📝 ${activeTest.title} (10 Marks)</h2>
-        <div style="margin-top:14px;">${qHtml}</div>
-        <button class="btn btn-electric" style="width:100%;" onclick="submitMockTest()">Submit Test & Check Score →</button>
-        <div id="mockResultBox" style="margin-top:14px;"></div>
-      `;
-      document.getElementById("readerModal").classList.add("active");
-    }
+    async function loadAndRenderVaultPage() {
+      // Prevent duplicate auto-injector from app.js
+      var oldDup = document.getElementById("uploadedPapersSection");
+      if (oldDup) oldDup.remove();
 
-    function submitMockTest() {
-      let score = 0;
-      activeTest.questions.forEach((qObj, qIdx) => {
-        const chosen = document.querySelector(`input[name="mcq_${qIdx}"]:checked`);
-        if (chosen && Number(chosen.value) === Number(qObj.ans)) score++;
-      });
-      document.getElementById("mockResultBox").innerHTML = `
-        <div style="padding:16px;border-radius:12px;background:rgba(16,185,129,0.18);border:1px solid #10b981;text-align:center;">
-          <h3>🎉 You Scored ${score} / ${activeTest.questions.length} Marks!</h3>
-        </div>
-      `;
-      if (user) {
-        user.mockScores = user.mockScores || [];
-        user.mockScores.push({ title: activeTest.title, score: `${score}/10`, date: new Date().toLocaleDateString() });
-        saveCurrentUser(user);
-        syncUserToBackend({ mockScore: { title: activeTest.title, score: `${score}/10` } });
-      }
-    }
-
-    function closeReaderModal() {
-      document.getElementById("readerModal").classList.remove("active");
-    }
-
-    // Load Affiliate Books & Sync Public Data from Backend
-    async function initPublicData() {
-      let offers = JSON.parse(localStorage.getItem("bp_offers") || "null") || DEFAULT_OFFERS;
+      // Pull latest cloud content from MongoDB first
       try {
-        const res = await fetch(`${CONFIG.API_BASE_URL}/public/data`);
-        const data = await res.json();
-        if (data.success) {
-          if (data.offers?.length) offers = data.offers;
-          if (data.mockTests?.length) localStorage.setItem("bp_mocktests", JSON.stringify(data.mockTests));
-          if (data.coupons?.length) localStorage.setItem("bp_coupons", JSON.stringify(data.coupons));
+        var res = await fetch(CONFIG.API_BASE_URL + "/portal/content");
+        var data = await res.json();
+        if (data && data.success && data.data) {
+          if (Array.isArray(data.data.mockTests)) localStorage.setItem("bp_mocktests", JSON.stringify(data.data.mockTests));
+          if (Array.isArray(data.data.topperNotes)) localStorage.setItem("bp_toppernotes", JSON.stringify(data.data.topperNotes));
+          if (Array.isArray(data.data.samplePapers)) localStorage.setItem("bp_samplepapers", JSON.stringify(data.data.samplePapers));
         }
-      } catch (e) {}
+      } catch (e) {
+        console.warn("Vault using local cache:", e);
+      }
 
-      renderMockTests();
-      document.getElementById("bookOffersGrid").innerHTML = offers.map(o => `
-        <div class="card">
-          <span class="badge badge-pro">${o.badge || 'DEAL'}</span>
-          <h3 style="margin:10px 0;">${o.title}</h3>
-          <p style="color:#00f2fe;font-weight:800;margin-bottom:14px;">${o.priceText}</p>
-          <a href="${o.link}" target="_blank" rel="noopener" class="btn btn-electric">Check Best Price ↗</a>
-        </div>
-      `).join("");
+      var currentCls = getSelectedStudentClass() || "Class 10";
+      var clsCfg = MULTI_CLASS_CATALOG[currentCls] || MULTI_CLASS_CATALOG["Class 10"];
+      var user = getCurrentUser();
+      var activeTier = getActiveClassTier(user);
+      var prices = getClassPricing(currentCls);
+      var builtin = BUILTIN_CLASS_VAULT[currentCls] || BUILTIN_CLASS_VAULT["Class 10"];
+
+      document.getElementById("vaultClassBadge").textContent = "⚡ " + clsCfg.label.toUpperCase() + " · ACTIVE TIER: " + activeTier.toUpperCase();
+      document.getElementById("vaultHeroTitle").innerHTML = clsCfg.label + ' <span class="text-gradient">Exam Vault &amp; Mock Tests</span>';
+
+      // 1. Render Sample Papers & Cheat Sheets (Admin Uploaded + Class Built-in)
+      var adminPapers = JSON.parse(localStorage.getItem("bp_samplepapers") || "[]").filter(function (sp) {
+        return !sp.targetClass || sp.targetClass === "All" || sp.targetClass === currentCls;
+      });
+      var allPapers = adminPapers.concat(builtin.papers || []);
+      var spHtml = "";
+
+      for (var i = 0; i < allPapers.length; i++) {
+        var sp = allPapers[i];
+        var reqTier = sp.requiredTier || "pro";
+        var isUnlocked = (reqTier === "free") || (reqTier === "pro" && (activeTier === "pro" || activeTier === "topper")) || (reqTier === "topper" && activeTier === "topper");
+        var badgeCls = reqTier === "topper" ? "badge-topper" : "badge-pro";
+        var badgeTxt = reqTier === "topper" ? "👑 TOPPER VIP SAMPLE PAPER" : "⚡ PRO MASTER CHEAT SHEET";
+        var unlockCost = reqTier === "topper" ? prices.topper : prices.pro;
+
+        var bodyAction = "";
+        if (isUnlocked) {
+          if (sp.pdfLink) {
+            bodyAction += '<a href="' + sp.pdfLink + '" target="_blank" rel="noopener" class="btn btn-electric" style="width:100%;margin-top:10px;">📄 Open / Download Full PDF →</a>';
+          }
+          if (sp.content) {
+            bodyAction += '<div style="margin-top:10px;padding:12px;background:rgba(0,242,254,0.06);border:1px solid rgba(0,242,254,0.2);border-radius:10px;font-size:0.84rem;white-space:pre-line;color:#e2e8f0;">' + sp.content + '</div>';
+          }
+        } else {
+          bodyAction = '<p style="font-size:0.82rem;color:var(--text-muted);margin:8px 0;">Locked for Free tier in ' + clsCfg.label + '.</p>' +
+            '<a href="pricing.html" class="btn btn-outline" style="width:100%;">🔒 Unlock ' + clsCfg.label + ' ' + reqTier.toUpperCase() + ' (Rs ' + unlockCost + ') →</a>';
+        }
+
+        spHtml += '<div class="card">' +
+          '<span class="badge ' + badgeCls + '">' + badgeTxt + '</span>' +
+          '<h3 style="margin:8px 0 4px;">' + sp.title + '</h3>' +
+          '<small style="color:var(--cyan-electric);font-weight:700;">' + (sp.subject || clsCfg.label) + '</small>' +
+          bodyAction +
+        '</div>';
+      }
+      document.getElementById("vaultSamplePapersGrid").innerHTML = spHtml;
+
+      // 2. Render Interactive MCQ Mock Tests (Admin Uploaded + Class Built-in + Class 10 study-data.js)
+      var adminMocks = JSON.parse(localStorage.getItem("bp_mocktests") || "[]").filter(function (m) {
+        return !m.targetClass || m.targetClass === "All" || m.targetClass === currentCls;
+      });
+      var studyDataMocks = (currentCls === "Class 10" && typeof STUDY_DATA !== "undefined" && STUDY_DATA.defaultMockTests) ? STUDY_DATA.defaultMockTests : [];
+      var allMocks = adminMocks.concat(builtin.mocks || []).concat(studyDataMocks);
+      window._loadedVaultMocks = allMocks;
+
+      var mtHtml = "";
+      for (var m = 0; m < allMocks.length; m++) {
+        var test = allMocks[m];
+        var qLen = (test.questions && test.questions.length) ? test.questions.length : 0;
+        mtHtml += '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<span class="badge badge-pro">🎯 ' + (test.subject || clsCfg.label) + '</span>' +
+            '<small style="color:#a5f3fc;font-weight:700;">' + qLen + ' MCQs</small>' +
+          '</div>' +
+          '<h3 style="margin:8px 0 6px;">' + test.title + '</h3>' +
+          '<p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:12px;">Instant evaluation with live score calculation &amp; answer key.</p>' +
+          '<button class="btn btn-electric" style="width:100%;" onclick="startInteractiveMockTest(' + m + ')">▶ Start MCQ Mock Test (' + qLen + ' Qs) →</button>' +
+        '</div>';
+      }
+      document.getElementById("vaultMockTestsGrid").innerHTML = mtHtml || '<div class="card">No mock tests found for this class.</div>';
+
+      // 3. Render 5-Min Before Exam VIP Notes (Admin Uploaded + Class Built-in + Class 10 study-data.js)
+      var adminNotes = JSON.parse(localStorage.getItem("bp_toppernotes") || "[]").filter(function (n) {
+        return !n.targetClass || n.targetClass === "All" || n.targetClass === currentCls;
+      });
+      var studyDataNotes = (currentCls === "Class 10" && typeof STUDY_DATA !== "undefined" && STUDY_DATA.fiveMinNotes) ? STUDY_DATA.fiveMinNotes : [];
+      var allNotes = adminNotes.concat(builtin.notes || []).concat(studyDataNotes);
+
+      var tnHtml = "";
+      for (var n = 0; n < allNotes.length; n++) {
+        var note = allNotes[n];
+        var pts = note.points || [];
+        var listHtml = "";
+        if (activeTier === "topper" || activeTier === "pro") {
+          listHtml = '<ul style="padding-left:18px;margin-top:10px;font-size:0.85rem;color:#e2e8f0;display:grid;gap:6px;">' +
+            pts.map(function (pt) { return '<li>' + pt + '</li>'; }).join("") +
+          '</ul>';
+        } else {
+          listHtml = '<p style="font-size:0.83rem;color:#cbd5e1;margin:8px 0;">• ' + (pts[0] || "High-yield revision point...") + '</p>' +
+            '<a href="pricing.html" class="btn btn-outline" style="width:100%;margin-top:6px;">🔒 Unlock Full 5-Min VIP Note (Rs ' + prices.topper + ') →</a>';
+        }
+
+        tnHtml += '<div class="card">' +
+          '<span class="badge badge-topper">👑 5-MIN VIP REVISION · ' + (note.subject || clsCfg.label) + '</span>' +
+          '<h3 style="margin:8px 0 4px;">' + note.title + '</h3>' +
+          listHtml +
+        '</div>';
+      }
+      document.getElementById("vaultTopperNotesGrid").innerHTML = tnHtml;
     }
-    initPublicData();
-if (data.topperNotes?.length) localStorage.setItem("bp_toppernotes", JSON.stringify(data.topperNotes));
-renderTopperFiveMinNotes();
+
+    function startInteractiveMockTest(index) {
+      var test = (window._loadedVaultMocks || [])[index];
+      if (!test || !test.questions) return;
+
+      _activeTestObj = test;
+      _currentScore = 0;
+      _answeredCount = 0;
+
+      var runner = document.getElementById("activeTestRunner");
+      document.getElementById("runnerSubjectBadge").textContent = test.subject || "MOCK TEST";
+      document.getElementById("runnerTestTitle").textContent = test.title;
+      document.getElementById("runnerScoreBadge").textContent = "Score: 0 / " + test.questions.length;
+
+      var qHtml = "";
+      for (var i = 0; i < test.questions.length; i++) {
+        var qObj = test.questions[i];
+        var opts = qObj.options || [];
+        var btns = "";
+        for (var j = 0; j < opts.length; j++) {
+          btns += '<button type="button" class="mcq-option-btn" data-qidx="' + i + '" data-optidx="' + j + '" onclick="answerVaultMcq(this, ' + i + ', ' + j + ', ' + Number(qObj.answer) + ')">' +
+            opts[j] +
+          '</button>';
+        }
+
+        qHtml += '<div style="padding:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;">' +
+          '<p style="font-weight:700;margin-bottom:10px;color:#fff;">Q' + (i + 1) + '. ' + qObj.q + '</p>' +
+          '<div id="qBox_' + i + '">' + btns + '</div>' +
+        '</div>';
+      }
+
+      document.getElementById("runnerQuestionsList").innerHTML = qHtml;
+      runner.style.display = "block";
+      runner.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function answerVaultMcq(btnEl, qIdx, pickedIdx, correctIdx) {
+      var box = document.getElementById("qBox_" + qIdx);
+      if (!box) return;
+      var allBtns = box.querySelectorAll("button");
+      for (var i = 0; i < allBtns.length; i++) {
+        allBtns[i].disabled = true;
+        if (i === correctIdx) {
+          allBtns[i].classList.add("correct-choice");
+        }
+      }
+
+      if (pickedIdx === correctIdx) {
+        _currentScore++;
+      } else {
+        btnEl.classList.add("wrong-choice");
+      }
+
+      _answeredCount++;
+      var total = _activeTestObj.questions.length;
+      document.getElementById("runnerScoreBadge").textContent = "Score: " + _currentScore + " / " + total;
+
+      if (_answeredCount === total) {
+        syncUserToBackend({
+          newMockScore: {
+            testTitle: _activeTestObj.title,
+            score: _currentScore,
+            total: total,
+            date: new Date().toISOString()
+          }
+        });
+      }
+    }
+
+    function closeActiveTestRunner() {
+      document.getElementById("activeTestRunner").style.display = "none";
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadAndRenderVaultPage();
+    });
   </script>
 </body>
 </html>
