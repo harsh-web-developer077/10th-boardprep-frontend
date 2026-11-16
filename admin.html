@@ -111,7 +111,7 @@
       </div>
     </div>
 
-    <!-- KPI Stats (Now with 5th Card: Live Website Views & Online Users!) -->
+    <!-- 5 KPI Stats Cards -->
     <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:28px;">
       <div class="card" style="border-color:rgba(16,185,129,0.45);">
         <small style="color:var(--text-muted);">WEBSITE VIEWS &amp; LIVE USERS</small>
@@ -122,16 +122,6 @@
         <small style="color:var(--text-muted);">STUDENTS IN VIEW</small>
         <h2 id="kpiStudents" style="font-size:1.85rem;color:var(--cyan-electric);margin:6px 0;">0</h2>
         <small id="kpiClassLabel" style="color:#a5f3fc;">Across selected filter</small>
-        <!-- LIVE ONLINE USERS LIST (SHOWS EXACT STUDENT NAME, CLASS & CURRENT PAGE) -->
-    <section class="card" style="margin-bottom:28px;border:1px solid rgba(16,185,129,0.4);">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <h3>🟢 Live Users Online Right Now (Real-Time Activity)</h3>
-        <span class="badge badge-pro" id="liveUsersCountBadge">0 Active Now</span>
-      </div>
-      <div id="liveUsersListContainer" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:12px;">
-        <small style="color:var(--text-muted);">Waiting for live visitors...</small>
-      </div>
-    </section>
       </div>
       <div class="card">
         <small style="color:var(--text-muted);">ACTIVE PAID MEMBERSHIPS</small>
@@ -150,7 +140,18 @@
       </div>
     </section>
 
-    <!-- 1. Pending UPI Payments Table (Unlocks ONLY the Paid Class!) -->
+    <!-- LIVE ONLINE USERS LIST (Fixed Full-Width Layout) -->
+    <section class="card" style="margin-bottom:28px;border:1px solid rgba(16,185,129,0.4);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3>🟢 Live Users Online Right Now (Real-Time Activity)</h3>
+        <span class="badge badge-pro" id="liveUsersCountBadge" style="background:rgba(16,185,129,0.15);border-color:#10b981;color:#10b981;">0 Active Now</span>
+      </div>
+      <div id="liveUsersListContainer" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:16px;max-height:350px;overflow-y:auto;padding-right:8px;">
+        <small style="color:var(--text-muted);">Waiting for live visitors...</small>
+      </div>
+    </section>
+
+    <!-- 1. Pending UPI Payments Table -->
     <section class="card" style="margin-bottom:28px;">
       <h3>💳 UPI Payment Requests (Unlocks Membership Strictly for That Class)</h3>
       <div style="overflow-x:auto;margin-top:12px;">
@@ -170,7 +171,7 @@
       </div>
     </section>
 
-    <!-- 2. Registered Students Table (Per-Class Membership Control) -->
+    <!-- 2. Registered Students Table -->
     <section class="card" style="margin-bottom:28px;">
       <h3>🎓 Registered Students (Per-Class Membership &amp; Class Switcher)</h3>
       <p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">
@@ -531,7 +532,7 @@
       }
     }
 
-  async function refreshLiveTrafficCard() {
+    async function refreshLiveTrafficCard() {
       try {
         var res = await fetch(CONFIG.API_BASE_URL + "/admin/live-stats");
         var data = await res.json();
@@ -579,7 +580,7 @@
       alert("AI Prompt Copied! Paste it into ChatGPT or Gemini, copy the 10 questions it generates, and paste them into the box below.");
     }
 
-// Super Smart Auto-Parser: Accepts normal copy-pasted MCQs (Q1... A) B) C) D) Answer: B) OR pipe format!
+    // Super Smart Auto-Parser: Accepts normal copy-pasted MCQs (Q1... A) B) C) D) Answer: B) OR pipe format!
     function parseSmartMcqText(rawText) {
       var parsed = [];
 
@@ -615,7 +616,6 @@
         }
         // Answer Line (e.g., Answer: B or Ans: Option C)
         else if (currentQ && /^(ans|answer|correct)/i.test(ln)) {
-          // Strip "Answer:" to avoid matching 'A' from the word itself!
           var ansStr = ln.replace(/^(ans|answer|correct)[\s:\-]*/i, "").replace(/option\s*/i, "").trim();
           var ch = ansStr.charAt(0).toUpperCase();
           if (ch === "A" || ch === "0") currentQ.answer = currentQ.ans = 0;
