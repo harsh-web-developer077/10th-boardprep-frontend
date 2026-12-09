@@ -665,45 +665,75 @@ async function requestAndVerifyEmailOtp(email) {
     throw new Error("Please enter a valid email address.");
   }
 
-  const sendResponse = await fetch(CONFIG.API_BASE_URL + "/auth/send-otp", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: email })
-  });
+  // Open the tab immediately during the signup click, before awaiting fetch.
+  const otpTab = window.open("about:blank", "_blank");
 
-  const sendData = await sendResponse.json().catch(function () {
-    return {};
-  });
-
-  if (!sendResponse.ok || !sendData.success) {
-    throw new Error(sendData.error || "Could not send OTP.");
+  if (!otpTab) {
+    throw new Error("OTP page was blocked by your browser. Please allow pop-ups for BoardPrep and try again.");
   }
 
-  const code = prompt("A verification code has been sent to " + email +
-    ". Enter your 6-digit OTP:");
+  let messageHandler;
+  let timeoutId;
+  let pollId;
 
-  if (!code) {
-    throw new Error("OTP verification cancelled.");
-  }
+  const verificationPromise = new Promise(function(resolve, reject) {
+    messageHandler = function(event) {
+      if (event.origin !== window.location.origin) return;
 
-  const verifyResponse = await fetch(CONFIG.API_BASE_URL + "/auth/verify-otp", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      email: email,
-      code: String(code).trim()
-    })
+      const data = event.data || {};
+      if (
+        data.type === "BOARDPREP_EMAIL_OTP_VERIFIED" &&
+        String(data.email || "").toLowerCase() === email
+      ) {
+        resolve(true);
+      }
+    };
+
+    window.addEventListener("message", messageHandler);
+
+    timeoutId = setTimeout(function() {
+      reject(new Error("OTP verification timed out. Please try signup again."));
+    }, 10 * 60 * 1000);
+
+    pollId = setInterval(function() {
+      if (otpTab.closed) {
+        reject(new Error("OTP page was closed before verification."));
+      }
+    }, 1000);
   });
 
-  const verifyData = await verifyResponse.json().catch(function () {
-    return {};
-  });
+  try {
+    const sendResponse = await fetch(CONFIG.API_BASE_URL + "/auth/send-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email })
+    });
 
-  if (!verifyResponse.ok || !verifyData.verified) {
-    throw new Error(verifyData.error || "Incorrect or expired OTP.");
+    const sendData = await sendResponse.json().catch(function() {
+      return {};
+    });
+
+    if (!sendResponse.ok || !sendData.success) {
+      throw new Error(sendData.error || "Could not send OTP.");
+    }
+
+    const otpUrl = new URL("verify-email.html", window.location.href);
+    otpUrl.searchParams.set("email", email);
+    otpTab.location.href = otpUrl.toString();
+
+    await verificationPromise;
+    return true;
+  } catch (error) {
+    try {
+      if (!otpTab.closed) otpTab.close();
+    } catch (_) {}
+
+    throw error;
+  } finally {
+    window.removeEventListener("message", messageHandler);
+    clearTimeout(timeoutId);
+    clearInterval(pollId);
   }
-
-  return true;
 }
 
 async function handleStudentSignIn(e) {

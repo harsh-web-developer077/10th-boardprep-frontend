@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030812">
+  <title>Verify Email | Sparsh BoardPrep</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(0,242,254,.13), transparent 55%),
+        var(--bg-navy);
+    }
+    .verify-nav {
+      padding: 18px 7%;
+      border-bottom: 1px solid var(--border-cyan);
+      background: rgba(3,8,18,.78);
+      backdrop-filter: blur(16px);
+    }
+    .verify-brand {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .verify-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: #030812;
+      background: linear-gradient(135deg,var(--cyan-electric),var(--blue-neon));
+      box-shadow: var(--glow-shadow);
+    }
+    .verify-main {
+      width: 100%;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 35px 18px;
+    }
+    .verify-card {
+      width: 100%;
+      max-width: 475px;
+      padding: clamp(24px,5vw,42px);
+      border-radius: 22px;
+      background: rgba(9,20,42,.88);
+      border: 1px solid var(--border-cyan);
+      box-shadow: 0 20px 70px rgba(0,0,0,.45),var(--glow-shadow);
+      backdrop-filter: blur(18px);
+      text-align: center;
+    }
+    .verify-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      background: rgba(0,242,254,.10);
+      border: 1px solid var(--border-cyan);
+    }
+    .verify-card h1 {
+      font-size: clamp(1.65rem,5vw,2.15rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .verify-card p {
+      color: var(--text-muted);
+      font-size: .92rem;
+    }
+    .verify-email {
+      color: var(--cyan-electric);
+      font-weight: 800;
+      overflow-wrap: anywhere;
+      margin: 10px 0 22px;
+    }
+    .verify-input {
+      text-align: center;
+      letter-spacing: 12px;
+      font-size: 1.55rem !important;
+      font-weight: 900;
+      padding: 15px !important;
+      border: 1px solid var(--border-cyan) !important;
+      background: rgba(3,8,18,.8) !important;
+      color: var(--text-main) !important;
+    }
+    .verify-input:focus {
+      outline: none;
+      border-color: var(--cyan-electric) !important;
+      box-shadow: 0 0 0 3px rgba(0,242,254,.12);
+    }
+    .verify-submit {
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px;
+    }
+    .verify-status {
+      min-height: 25px;
+      margin-top: 15px;
+      font-size: .88rem;
+      font-weight: 700;
+    }
+    .verify-resend {
+      margin-top: 18px;
+      color: var(--cyan-electric);
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+    .verify-resend:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+    .verify-foot {
+      color: var(--text-muted);
+      font-size: .78rem;
+      margin-top: 25px;
+    }
+    .verify-footer {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 18px;
+      font-size: .8rem;
+    }
+    @media(max-width:480px) {
+      .verify-card { border-radius: 16px; }
+      .verify-input { letter-spacing: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="verify-nav">
+    <a class="verify-brand" href="index.html">
+      <span class="verify-logo">S</span>
+      <span>Sparsh BoardPrep</span>
+    </a>
+  </header>
+
+  <main class="verify-main">
+    <section class="verify-card">
+      <div class="verify-icon">✉️</div>
+      <span class="eyebrow">ACCOUNT SECURITY</span>
+      <h1>Verify your <span class="gradient-text">email address.</span></h1>
+      <p>We've sent a one-time verification code to:</p>
+      <div class="verify-email" id="emailDisplay">Loading email...</div>
+
+      <form id="verifyForm">
+        <label for="otpCode" style="display:block;text-align:left;font-weight:700;margin-bottom:7px;">
+          Enter 6-digit verification code
+        </label>
+        <input
+          id="otpCode"
+          class="verify-input"
+          type="text"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          placeholder="••••••"
+          required
+        >
+        <button class="btn btn-electric verify-submit" id="verifyBtn" type="submit">
+          Verify Email & Continue →
+        </button>
+      </form>
+
+      <div class="verify-status" id="verifyStatus" role="status" aria-live="polite"></div>
+
+      <button type="button" class="verify-resend" id="resendBtn" disabled>
+        Resend code in 60s
+      </button>
+
+      <p class="verify-foot">
+        Keep this page open while checking your inbox in another tab.
+        The code expires after 10 minutes.
+      </p>
+    </section>
+  </main>
+
+  <footer class="verify-footer">
+    © 2026 Sparsh Digital Engineering · Secure Student Registration
+  </footer>
+
+  <script>
+    (function() {
+      const API = "https://one0th-boardprep-backend.onrender.com/api";
+      const email = new URLSearchParams(window.location.search).get("email") || "";
+      const display = document.getElementById("emailDisplay");
+      const form = document.getElementById("verifyForm");
+      const input = document.getElementById("otpCode");
+      const button = document.getElementById("verifyBtn");
+      const status = document.getElementById("verifyStatus");
+      const resend = document.getElementById("resendBtn");
+
+      let resendSeconds = 60;
+      let resendTimer = null;
+
+      display.textContent = email || "Email not provided";
+
+      function setStatus(message, success) {
+        status.textContent = message;
+        status.style.color = success ? "#10b981" : "#f43f5e";
+      }
+
+      function startResendTimer() {
+        resend.disabled = true;
+        resendSeconds = 60;
+        resend.textContent = "Resend code in 60s";
+        clearInterval(resendTimer);
+
+        resendTimer = setInterval(function() {
+          resendSeconds--;
+          if (resendSeconds <= 0) {
+            clearInterval(resendTimer);
+            resend.disabled = false;
+            resend.textContent = "Resend verification code";
+          } else {
+            resend.textContent = "Resend code in " + resendSeconds + "s";
+          }
+        }, 1000);
+      }
+
+      if (!email || !email.includes("@")) {
+        setStatus("Invalid email link. Return to signup and try again.", false);
+        button.disabled = true;
+        return;
+      }
+
+      startResendTimer();
+
+      input.focus();
+
+      input.addEventListener("input", function() {
+        input.value = input.value.replace(/[^0-9]/g, "").slice(0, 6);
+      });
+
+      form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const code = input.value.trim();
+        if (!/^[0-9]{6}$/.test(code)) {
+          setStatus("Please enter the complete 6-digit code.", false);
+          return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Verifying securely...";
+        setStatus("Checking your verification code...", true);
+
+        try {
+          const response = await fetch(API + "/auth/verify-otp", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email, code: code })
+          });
+
+          const data = await response.json().catch(function() {
+            return {};
+          });
+
+          if (!response.ok || !data.verified) {
+            throw new Error(data.error || "Incorrect or expired code.");
+          }
+
+          setStatus("Email verified successfully! Returning to signup...", true);
+          input.disabled = true;
+          resend.disabled = true;
+          button.textContent = "✓ Email Verified";
+
+          if (window.opener && !window.opener.closed) {
+            window.opener.postMessage({
+              type: "BOARDPREP_EMAIL_OTP_VERIFIED",
+              email: email
+            }, window.location.origin);
+          } else {
+            setStatus("Email verified. Please return to your signup tab.", true);
+          }
+        } catch(error) {
+          setStatus(error.message || "Verification failed.", false);
+          button.disabled = false;
+          button.textContent = "Verify Email & Continue →";
+          input.focus();
+        }
+      });
+
+      resend.addEventListener("click", async function() {
+        resend.disabled = true;
+        resend.textContent = "Sending...";
+
+        try {
+          const response = await fetch(API + "/auth/send-otp", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email })
+          });
+
+          const data = await response.json().catch(function() {
+            return {};
+          });
+
+          if (!response.ok || !data.success) {
+            throw new Error(data.error || "Could not resend code.");
+          }
+
+          setStatus("A new verification code has been sent.", true);
+          startResendTimer();
+        } catch(error) {
+          setStatus(error.message || "Could not resend code.", false);
+          resend.disabled = false;
+          resend.textContent = "Try resending";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
