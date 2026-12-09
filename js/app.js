@@ -656,6 +656,56 @@ async function sendInstantEmail(subject, payloadObj) {
   }
 }
 
+
+// BOARDPREP_EMAIL_OTP_PATCH
+async function requestAndVerifyEmailOtp(email) {
+  email = String(email || "").trim().toLowerCase();
+
+  if (!email || !email.includes("@")) {
+    throw new Error("Please enter a valid email address.");
+  }
+
+  const sendResponse = await fetch(CONFIG.API_BASE_URL + "/auth/send-otp", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: email })
+  });
+
+  const sendData = await sendResponse.json().catch(function () {
+    return {};
+  });
+
+  if (!sendResponse.ok || !sendData.success) {
+    throw new Error(sendData.error || "Could not send OTP.");
+  }
+
+  const code = prompt("A verification code has been sent to " + email +
+    ". Enter your 6-digit OTP:");
+
+  if (!code) {
+    throw new Error("OTP verification cancelled.");
+  }
+
+  const verifyResponse = await fetch(CONFIG.API_BASE_URL + "/auth/verify-otp", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: email,
+      code: String(code).trim()
+    })
+  });
+
+  const verifyData = await verifyResponse.json().catch(function () {
+    return {};
+  });
+
+  if (!verifyResponse.ok || !verifyData.verified) {
+    throw new Error(verifyData.error || "Incorrect or expired OTP.");
+  }
+
+  return true;
+}
+
 async function handleStudentSignIn(e) {
   e.preventDefault();
   var name = document.getElementById("loginName").value.trim();
@@ -663,6 +713,13 @@ async function handleStudentSignIn(e) {
   var phone = document.getElementById("loginPhone").value.trim();
   var currentClass = getSelectedStudentClass() || "Class 10";
   var classConfig = MULTI_CLASS_CATALOG[currentClass] || MULTI_CLASS_CATALOG["Class 10"];
+
+  try {
+    await requestAndVerifyEmailOtp(email);
+  } catch (otpError) {
+    alert(otpError.message || "Email verification failed.");
+    return;
+  }
 
   var existingChaps = JSON.parse(localStorage.getItem("bp_chapters") || "[]");
   var existingDates = JSON.parse(localStorage.getItem("bp_examdates") || "{}");
@@ -700,12 +757,17 @@ async function handleStudentSignIn(e) {
       })
     });
     var data = await res.json();
+    if (!res.ok || !data || !data.success || !data.student) {
+      throw new Error(data.error || "Cloud sign-in failed.");
+    }
     if (data && data.success && data.student) {
       userObj = data.student;
       localStorage.setItem("bp_subjects", JSON.stringify(userObj.selectedSubjects || classConfig.defaultSubs));
     }
   } catch (err) {
-    console.warn("Offline fallback during sign-in:", err);
+    console.error("Sign-in failed:", err);
+    alert(err.message || "Unable to sign in. Please try again.");
+    return;
   }
 
   saveCurrentUser(userObj);
@@ -856,6 +918,15 @@ function showDatabaseClassModal(forceOpen, preselectedClass) {
     var nameVal = document.getElementById("obName").value.trim();
     var emailVal = document.getElementById("obEmail").value.trim().toLowerCase();
     var phoneVal = document.getElementById("obPhone").value.trim();
+
+    try {
+      await requestAndVerifyEmailOtp(emailVal);
+    } catch (otpError) {
+      alert(otpError.message || "Email verification failed.");
+      btn.disabled = false;
+      btn.textContent = "Save Class to Database & Open My Study Hub â†’";
+      return;
+    }
     var chosenCfg = MULTI_CLASS_CATALOG[_pickedOnboardingClass] || MULTI_CLASS_CATALOG["Class 10"];
 
     var existingMap = (u && u.classMemberships) ? u.classMemberships : {};
@@ -892,6 +963,9 @@ function showDatabaseClassModal(forceOpen, preselectedClass) {
         })
       });
       var data = await res.json();
+      if (!res.ok || !data || !data.success || !data.student) {
+        throw new Error(data.error || "Cloud registration failed.");
+      }
       if (data && data.success && data.student) {
         newProfile = data.student;
         newProfile.studentClass = _pickedOnboardingClass;
@@ -907,7 +981,11 @@ function showDatabaseClassModal(forceOpen, preselectedClass) {
         });
       }
     } catch (err) {
-      console.warn("Saved with fallback:", err);
+      console.error("Onboarding registration failed:", err);
+      alert(err.message || "Registration failed. Please try again.");
+      btn.disabled = false;
+      btn.textContent = "Save Class to Database & Open My Study Hub â†’";
+      return;
     }
 
     localStorage.setItem("bp_subjects", JSON.stringify(chosenCfg.defaultSubs));
