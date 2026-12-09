@@ -714,7 +714,14 @@ async function requestAndVerifyEmailOtp(email) {
     });
 
     if (!sendResponse.ok || !sendData.success) {
-      throw new Error(sendData.error || "Could not send OTP.");
+      let message = sendData.error || "Could not send OTP.";
+
+      const waitSeconds = Number(sendData.retryAfter);
+      if (Number.isFinite(waitSeconds) && waitSeconds > 0) {
+        message += " Please try again in " + waitSeconds + " seconds.";
+      }
+
+      throw new Error(message);
     }
 
     const otpUrl = new URL("verify-email.html", window.location.href);
